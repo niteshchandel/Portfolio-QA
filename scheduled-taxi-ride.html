@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="description" content="Interactive QA workflow documentation for Scheduled Taxi Ride: future booking, multiple driver bidding, dynamic admin driver preferences, configurable search radius radar, and pre/post-payment driver access & live tracking." />
+  <meta name="author" content="Nitesh Kumar" />
+  <title>Scheduled Taxi Ride — Interactive Workflow &amp; QA Documentation | Nitesh Kumar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/scheduled-taxi-ride.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Scheduled Ride documentation navigation">
+      <a class="brand" href="index.html" aria-label="Back to Nitesh Kumar Portfolio">
+        <span class="brand-mark">NK</span>
+        <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#ride-overview">Overview</a>
+        <a href="#booking-flow">1. Booking</a>
+        <a href="#driver-bidding">2. Bidding</a>
+        <a href="#preferences-radius">3–4. Admin &amp; Radius</a>
+        <a href="#payment-access">5. Payment Access</a>
+        <a href="#ride-qa-cases">QA Scenarios</a>
+        <a class="nav-cta" href="logibids-customer.html">Logibids Docs</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / Feature Overview -->
+    <section class="doc-hero shell" id="ride-overview">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Portfolio</a>
+        <span aria-hidden="true">/</span>
+        <a href="logibids-customer.html">Logibids – Customer App</a>
+        <span aria-hidden="true">/</span>
+        <span>Feature: Scheduled Taxi Ride</span>
+      </nav>
+
+      <div class="doc-hero-grid">
+        <div class="doc-hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>INTERACTIVE FEATURE WORKFLOW · QA DOCUMENTATION</span>
+          </div>
+          <h1>Scheduled <span class="gradient-text">Taxi Ride</span></h1>
+          <p class="doc-subtitle">End-to-End Customer Booking, Multi-Driver Bidding, Admin Filtering &amp; Payment-Gated Tracking</p>
+          <p class="hero-description">
+            An interactive walkthrough explaining how customers schedule future taxi rides, how Admin-controlled preferences and search radius filter eligible nearby drivers, how customers compare multiple driver bids without being forced to pick the lowest fare, and how payment completion unlocks chat, calling, and real-time pickup tracking.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#preferences-radius">
+              <span>Try Interactive Radius &amp; Preference Simulator</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-ghost" href="#ride-qa-cases">View QA Test Scenarios</a>
+          </div>
+
+          <div class="live-platforms-row" style="margin-top: 22px;" aria-label="Logibids Live Customer Platforms">
+            <span class="strip-label" style="margin-bottom:0;">LIVE CUSTOMER APPS:</span>
+            <a class="platform-pill-link" href="https://client.logibids.com/" target="_blank" rel="noopener noreferrer">Customer Web ↗</a>
+            <a class="platform-pill-link" href="https://play.google.com/store/apps/details?id=com.globosoft.logibids&hl=en_IN" target="_blank" rel="noopener noreferrer">Android App ↗</a>
+            <a class="platform-pill-link" href="https://apps.apple.com/us/app/logibids/id1446381858" target="_blank" rel="noopener noreferrer">iOS App ↗</a>
+          </div>
+        </div>
+
+        <aside class="journey-card" aria-label="5-Stage Scheduled Ride Flow">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title">scheduled-ride-lifecycle.flow</span>
+            <span class="live-badge"><b></b> 5 KEY STAGES</span>
+          </div>
+          <div class="journey-steps">
+            <div class="journey-step"><span>01</span><div><strong>Scheduled Ride Booking</strong><p>Customer picks future date &amp; time; request broadcasts to eligible nearby drivers.</p></div></div>
+            <div class="journey-step"><span>02</span><div><strong>Multiple Driver Bidding</strong><p>Drivers submit individual bids (e.g., ₹300, ₹200, ₹100); customer chooses any bid.</p></div></div>
+            <div class="journey-step"><span>03</span><div><strong>Dynamic Driver Preferences</strong><p>Admin controls preferences (e.g., Female Driver) filtering matching drivers.</p></div></div>
+            <div class="journey-step"><span>04</span><div><strong>Configurable Search Radius</strong><p>Admin sets search radius; only drivers inside radius receive the booking request.</p></div></div>
+            <div class="journey-step"><span>05</span><div><strong>Driver Details &amp; Payment Access</strong><p>Name &amp; phone visible before payment; chat, call &amp; live tracking unlock after payment.</p></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FEATURE 1: SCHEDULED RIDE BOOKING -->
+    <section class="section section-alt" id="booking-flow">
+      <div class="shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow">FEATURE 01 / FUTURE SCHEDULING</p>
+            <h2>Scheduled Ride <span class="muted">Booking.</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Customers schedule a taxi for a future date and time, broadcasting the booking request only to eligible nearby drivers.
+          </p>
+        </div>
+
+        <div class="feature-split-grid">
+          <article class="panel-card">
+            <h3>How Future Ride Scheduling Works</h3>
+            <ul class="bullet-list">
+              <li><strong>Future Date &amp; Time Selection:</strong> Customer selects pickup location, drop-off location, and a future pickup date and time slot.</li>
+              <li><strong>Eligibility Validation:</strong> Past dates/times are blocked, ensuring scheduled requests represent valid upcoming rides.</li>
+              <li><strong>Targeted Request Broadcast:</strong> The backend evaluates Admin-configured <strong>search radius</strong> and any selected <strong>driver preferences</strong> before dispatching the booking request to nearby eligible drivers.</li>
+            </ul>
+
+            <div class="flow-mini-diagram" aria-label="Booking broadcast sequence">
+              <div class="flow-pill">Customer Schedules Future Ride</div>
+              <span aria-hidden="true">→</span>
+              <div class="flow-pill">Apply Admin Radius + Preferences</div>
+              <span aria-hidden="true">→</span>
+              <div class="flow-pill accent">Broadcast to Eligible Drivers</div>
+            </div>
+          </article>
+
+          <article class="interactive-card" aria-label="Interactive Future Ride Scheduler Preview">
+            <div class="sim-header">
+              <span class="proficiency-pill strong">INTERACTIVE SCHEDULER PREVIEW</span>
+              <span class="sim-sub">Test future vs. past date validation</span>
+            </div>
+            <div class="scheduler-form">
+              <div class="field-row">
+                <div class="field">
+                  <label for="pickupPoint">Pickup Location</label>
+                  <input id="pickupPoint" type="text" value="Sector 17 Plaza, Chandigarh" readonly />
+                </div>
+                <div class="field">
+                  <label for="dropPoint">Drop-off Location</label>
+                  <input id="dropPoint" type="text" value="Mohali IT Park, Phase 8" readonly />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="schedDate">Scheduled Date</label>
+                  <input id="schedDate" type="date" />
+                </div>
+                <div class="field">
+                  <label for="schedTime">Scheduled Time</label>
+                  <input id="schedTime" type="time" value="18:30" />
+                </div>
+              </div>
+              <div class="sim-action-bar">
+                <button class="button button-primary btn-sm" type="button" id="validateScheduleBtn">Validate &amp; Broadcast Request</button>
+                <button class="button button-ghost btn-sm" type="button" id="testPastDateBtn">Simulate Past Date</button>
+              </div>
+              <div class="sim-feedback" id="scheduleFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 2: MULTIPLE DRIVER BIDDING -->
+    <section class="section shell" id="driver-bidding">
+      <div class="section-heading heading-split">
+        <div>
+          <p class="eyebrow">FEATURE 02 / COMPETITIVE BIDS</p>
+          <h2>Multiple Driver <span class="muted">Bidding &amp; Customer Choice.</span></h2>
+        </div>
+        <p class="section-subtitle">
+          Multiple drivers receive the same request and submit individual bids. Customers can select <strong>any driver based on preference</strong> — not necessarily the lowest bid.
+        </p>
+      </div>
+
+      <div class="bidding-layout">
+        <div class="bid-cards-grid" id="bidCardsGrid" role="radiogroup" aria-label="Compare and select a driver bid">
+          <!-- Driver A -->
+          <button class="bid-card" type="button" data-driver="A" role="radio" aria-checked="false">
+            <div class="bid-card-top">
+              <span class="driver-avatar">DA</span>
+              <div>
+                <strong>Driver A</strong>
+                <small>4.9 ★ · Sedan · 1.8 km away</small>
+              </div>
+              <span class="bid-price">₹300</span>
+            </div>
+            <p class="bid-meta">Highest rating · Earliest ETA · Female Driver option available</p>
+            <span class="bid-select-label">Select Driver A (₹300)</span>
+          </button>
+
+          <!-- Driver B -->
+          <button class="bid-card active" type="button" data-driver="B" role="radio" aria-checked="true">
+            <div class="bid-card-top">
+              <span class="driver-avatar">DB</span>
+              <div>
+                <strong>Driver B</strong>
+                <small>4.7 ★ · Compact · 2.4 km away</small>
+              </div>
+              <span class="bid-price">₹200</span>
+            </div>
+            <p class="bid-meta">Balanced fare &amp; vehicle comfort · Mid-range bid</p>
+            <span class="bid-select-label">Selected: Driver B (₹200)</span>
+          </button>
+
+          <!-- Driver C -->
+          <button class="bid-card" type="button" data-driver="C" role="radio" aria-checked="false">
+            <div class="bid-card-top">
+              <span class="driver-avatar">DC</span>
+              <div>
+                <strong>Driver C</strong>
+                <small>4.4 ★ · Hatchback · 4.1 km away</small>
+              </div>
+              <span class="bid-price">₹100</span>
+            </div>
+            <p class="bid-meta">Lowest bid submitted · Furthest distance within radius</p>
+            <span class="bid-select-label">Select Driver C (₹100)</span>
+          </button>
+        </div>
+
+        <aside class="bid-selection-summary" id="bidSummaryPanel" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- FEATURES 3 & 4: DYNAMIC DRIVER PREFERENCES + CONFIGURABLE SEARCH RADIUS -->
+    <section class="section section-alt" id="preferences-radius">
+      <div class="shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow">FEATURES 03 &amp; 04 / ADMIN CONFIGURATION &amp; DISPATCH</p>
+            <h2>Dynamic Driver Preferences <span class="muted">&amp; Configurable Search Radius.</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Interact with the Admin controls below to see how Admin configuration dynamically changes customer booking options and filters eligible nearby drivers in real time.
+          </p>
+        </div>
+
+        <div class="radar-workbench">
+          <!-- Left Controls: Admin Panel + Customer Booking -->
+          <div class="radar-controls-stack">
+            <article class="control-box admin-box">
+              <div class="control-box-head">
+                <span class="proficiency-pill strong">ADMIN PANEL CONFIGURATION</span>
+                <h3>Dispatch Rules Controlled by Admin</h3>
+              </div>
+
+              <div class="control-item">
+                <div class="control-label-row">
+                  <label for="radiusSlider"><strong>Driver Search Radius</strong></label>
+                  <span class="mono-value" id="radiusValueLabel">5 km</span>
+                </div>
+                <input id="radiusSlider" type="range" min="2" max="12" step="1" value="5" />
+                <div class="range-ticks"><span>2 km</span><span>5 km</span><span>8 km</span><span>12 km</span></div>
+                <p class="control-help">Only drivers located within the configured radius receive the scheduled booking request.</p>
+              </div>
+
+              <div class="control-item toggle-row">
+                <div>
+                  <strong>Enable "Female Driver" Preference Option</strong>
+                  <p class="control-help">Admin dynamically controls whether driver preferences appear on the Customer booking screen.</p>
+                </div>
+                <label class="switch">
+                  <input id="adminPrefToggle" type="checkbox" checked />
+                  <span class="slider-round"></span>
+                </label>
+              </div>
+            </article>
+
+            <article class="control-box customer-box">
+              <div class="control-box-head">
+                <span class="proficiency-pill modern">CUSTOMER BOOKING SCREEN</span>
+                <h3>Live Impact on Customer Options</h3>
+              </div>
+
+              <div class="control-item toggle-row" id="customerPrefRow">
+                <div>
+                  <strong>Request Female Driver Only</strong>
+                  <p class="control-help">When selected, only eligible nearby female drivers within radius receive the booking request.</p>
+                </div>
+                <label class="switch">
+                  <input id="customerFemaleToggle" type="checkbox" checked />
+                  <span class="slider-round"></span>
+                </label>
+              </div>
+
+              <div class="customer-pref-disabled" id="customerPrefDisabledMsg" hidden>
+                <strong>Driver Preference Option Hidden</strong>
+                <p>Admin disabled the "Female Driver" preference in the Admin Panel, so all eligible drivers within the search radius receive the request.</p>
+              </div>
+
+              <div class="eligible-driver-list" id="eligibleDriverSummary"></div>
+            </article>
+          </div>
+
+          <!-- Right Visual: Interactive SVG Radius Radar -->
+          <article class="radar-stage-card" aria-label="Visual representation of radius-based driver filtering">
+            <div class="terminal-bar">
+              <span class="terminal-title">radius-dispatch-visualizer.svg</span>
+              <span class="live-badge"><b></b> LIVE FILTERING</span>
+            </div>
+
+            <div class="radar-canvas-wrap">
+              <svg class="radar-svg" viewBox="0 0 420 420" role="img" aria-label="Search radius radar showing customer pickup at center and nearby drivers filtered by radius and preference">
+                <!-- Background reference rings (2km, 5km, 8km, 12km) -->
+                <circle cx="210" cy="210" r="175" class="radar-grid-ring" />
+                <circle cx="210" cy="210" r="130" class="radar-grid-ring" />
+                <circle cx="210" cy="210" r="85" class="radar-grid-ring" />
+                <circle cx="210" cy="210" r="45" class="radar-grid-ring" />
+                <line x1="210" y1="25" x2="210" y2="395" class="radar-axis" />
+                <line x1="25" y1="210" x2="395" y2="210" class="radar-axis" />
+
+                <!-- Active Admin Configured Radius Circle -->
+                <circle id="activeRadiusCircle" cx="210" cy="210" r="78" class="radar-active-ring" />
+                <text id="activeRadiusText" x="210" y="122" text-anchor="middle" class="radar-radius-label">Radius: 5 km</text>
+
+                <!-- Customer Pickup Center -->
+                <circle cx="210" cy="210" r="11" class="radar-customer-pulse" />
+                <circle cx="210" cy="210" r="6" class="radar-customer-dot" />
+                <text x="210" y="232" text-anchor="middle" class="radar-center-label">PICKUP</text>
+
+                <!-- Driver Nodes injected/updated by JS -->
+                <g id="radarDriversLayer"></g>
+              </svg>
+            </div>
+
+            <div class="radar-legend">
+              <span><i class="dot-eligible"></i> Eligible (Receives Request)</span>
+              <span><i class="dot-pref-filtered"></i> Excluded by Preference</span>
+              <span><i class="dot-out-radius"></i> Outside Radius</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 5: DRIVER DETAILS AND PAYMENT ACCESS -->
+    <section class="section shell" id="payment-access">
+      <div class="section-heading heading-split">
+        <div>
+          <p class="eyebrow">FEATURE 05 / PAYMENT-GATED ACCESS</p>
+          <h2>Driver Details &amp; <span class="muted">Payment Access Control.</span></h2>
+        </div>
+        <div class="payment-sim-controls">
+          <button class="filter-btn active" type="button" id="beforePayBtn">Before Payment</button>
+          <button class="filter-btn" type="button" id="afterPayBtn">After Successful Payment</button>
+        </div>
+      </div>
+
+      <div class="payment-access-grid">
+        <!-- Left: Access Matrix Comparison -->
+        <div class="access-comparison-cards">
+          <article class="access-card" id="accessBeforeCard">
+            <div class="access-card-head">
+              <span class="proficiency-pill learning">BEFORE SUCCESSFUL PAYMENT</span>
+              <h3>Limited Contact Visibility</h3>
+            </div>
+            <ul class="access-list">
+              <li class="allowed"><span>ALLOWED</span> View Driver Name &amp; Phone Number</li>
+              <li class="restricted"><span>RESTRICTED</span> In-App Chat with Driver</li>
+              <li class="restricted"><span>RESTRICTED</span> Direct Calling Access</li>
+              <li class="restricted"><span>RESTRICTED</span> Live Driver Tracking &amp; Pickup Route</li>
+            </ul>
+          </article>
+
+          <article class="access-card" id="accessAfterCard">
+            <div class="access-card-head">
+              <span class="proficiency-pill strong">AFTER SUCCESSFUL PAYMENT</span>
+              <h3>Full Communication &amp; Live Tracking</h3>
+            </div>
+            <ul class="access-list">
+              <li class="allowed"><span>UNLOCKED</span> View Driver Name &amp; Phone Number</li>
+              <li class="allowed"><span>UNLOCKED</span> In-App Chat with Selected Driver</li>
+              <li class="allowed"><span>UNLOCKED</span> Call Selected Driver</li>
+              <li class="allowed"><span>UNLOCKED</span> Live Driver Tracking Towards Pickup Point</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Right: Interactive Customer Ride Screen Simulator -->
+        <aside class="ride-phone-sim" id="ridePhoneSim" aria-live="polite">
+          <!-- Rendered dynamically by JS based on selected driver & payment state -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- QA VALIDATION MATRIX FOR SCHEDULED TAXI RIDE -->
+    <section class="section section-alt" id="ride-qa-cases">
+      <div class="shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow">QA VERIFICATION MATRIX</p>
+            <h2>Scheduled Taxi Ride <span class="muted">Test Scenarios &amp; Rules.</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Key functional, negative, boundary, and integration checks verifying the complete Scheduled Ride lifecycle.
+          </p>
+        </div>
+
+        <div class="tc-table-wrap">
+          <div class="tc-table-header">
+            <h4>Scheduled Taxi Ride — QA Test Case Matrix</h4>
+            <span>Scroll horizontally on smaller screens →</span>
+          </div>
+          <div class="table-scroll">
+            <table class="tc-table">
+              <thead>
+                <tr>
+                  <th>TC ID</th>
+                  <th>Test Scenario</th>
+                  <th>Preconditions</th>
+                  <th>Test Steps</th>
+                  <th>Expected Result</th>
+                  <th>Actual Result</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tc-id-cell"><strong>SCH-01</strong><span class="cov-pill confirmed">Confirmed</span></td>
+                  <td>Schedule ride with valid future date &amp; time</td>
+                  <td>Customer is logged in; eligible nearby drivers online.</td>
+                  <td>Enter pickup/drop-off → choose future date &amp; time → submit booking request.</td>
+                  <td>Scheduled booking is created and dispatched only to eligible drivers within configured radius.</td>
+                  <td class="placeholder-cell">[Execution evidence archived — confidential]</td>
+                  <td><span class="status-placeholder">Pending Evidence</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id-cell"><strong>SCH-02</strong><span class="cov-pill confirmed">Confirmed</span></td>
+                  <td>Block past date/time on scheduled booking</td>
+                  <td>Customer is on Scheduled Ride date/time picker.</td>
+                  <td>Select a past date or past time on current day → attempt to submit booking.</td>
+                  <td>Validation error blocks submission; past scheduled rides cannot be created.</td>
+                  <td class="placeholder-cell">[Execution evidence archived — confidential]</td>
+                  <td><span class="status-placeholder">Pending Evidence</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id-cell"><strong>SCH-03</strong><span class="cov-pill confirmed">Confirmed</span></td>
+                  <td>Multiple driver bids &amp; non-lowest bid selection</td>
+                  <td>Driver A bids ₹300, Driver B bids ₹200, Driver C bids ₹100 on the same request.</td>
+                  <td>Compare all 3 bids → select Driver A (₹300) or Driver B (₹200) instead of lowest bid ₹100.</td>
+                  <td>Customer can select any preferred driver; checkout total reflects selected driver's exact bid amount.</td>
+                  <td class="placeholder-cell">[Execution evidence archived — confidential]</td>
+                  <td><span class="status-placeholder">Pending Evidence</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id-cell"><strong>SCH-04</strong><span class="cov-pill confirmed">Confirmed</span></td>
+                  <td>Dynamic Admin preference (Female Driver) impact on dispatch</td>
+                  <td>Admin enables Female Driver preference; both male and female drivers are within radius.</td>
+                  <td>Customer enables Female Driver preference → submit scheduled ride → check driver apps.</td>
+                  <td>Only eligible nearby female drivers receive the request; disabling in Admin hides/updates customer option.</td>
+                  <td class="placeholder-cell">[Execution evidence archived — confidential]</td>
+                  <td><span class="status-placeholder">Pending Evidence</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id-cell"><strong>SCH-05</strong><span class="cov-pill confirmed">Confirmed</span></td>
+                  <td>Admin-configured search radius boundary filtering</td>
+                  <td>Admin sets radius to 5 km; Driver 1 is at 4.9 km and Driver 2 is at 5.2 km.</td>
+                  <td>Create scheduled booking → verify request receipt on Driver 1 vs. Driver 2 → update Admin radius to 8 km and retest.</td>
+                  <td>At 5 km, only Driver 1 receives request; after changing Admin radius to 8 km, Driver 2 also receives requests.</td>
+                  <td class="placeholder-cell">[Execution evidence archived — confidential]</td>
+                  <td><span class="status-placeholder">Pending Evidence</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id-cell"><strong>SCH-06</strong><span class="cov-pill confirmed">Confirmed</span></td>
+                  <td>Pre-payment vs. post-payment driver access &amp; live tracking</td>
+                  <td>Customer selected Driver B (₹200) and reached booking confirmation before payment.</td>
+                  <td>1) Before payment: inspect driver card, chat, call, and tracking. 2) Complete payment successfully → recheck chat, call, and live tracking.</td>
+                  <td>Before payment: name &amp; phone visible, chat/call/tracking restricted. After payment: chat, call, and live tracking towards pickup unlock.</td>
+                  <td class="placeholder-cell">[Execution evidence archived — confidential]</td>
+                  <td><span class="status-placeholder">Pending Evidence</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="doc-bottom-cta" style="margin-top: 32px;">
+          <div>
+            <h3>Explore Complete Logibids Documentation</h3>
+            <p>Return to the 7-module Logibids Customer Application QA Case Study or main portfolio.</p>
+          </div>
+          <div class="hero-actions" style="margin-top: 0;">
+            <a class="button button-primary" href="logibids-customer.html">Logibids Customer App QA Docs</a>
+            <a class="button button-ghost" href="index.html#projects">Main Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-left">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">NK</span>
+        <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
+      </a>
+      <p>Scheduled Taxi Ride — Interactive Workflow &amp; QA Documentation.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#booking-flow">Booking</a>
+      <a href="#driver-bidding">Bidding</a>
+      <a href="#preferences-radius">Admin &amp; Radius</a>
+      <a href="#payment-access">Payment Access</a>
+      <a href="logibids-customer.html">Logibids QA Docs</a>
+    </nav>
+    <div class="footer-right">
+      <span>© <span id="year"></span> Nitesh Kumar</span>
+      <a href="#top" class="back-top" aria-label="Back to top">↑ Top</a>
+    </div>
+  </footer>
+</body>
+</html>

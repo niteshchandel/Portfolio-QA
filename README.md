@@ -14,10 +14,14 @@ A dark-themed, responsive personal portfolio website built with semantic **HTML5
 ```text
 QA-Portfolio/
 ├── index.html                  # Complete 15-section semantic portfolio
+├── logibids-customer.html      # Dedicated Logibids – Customer Application QA documentation page
+├── scheduled-taxi-ride.html    # Interactive Scheduled Taxi Ride workflow & QA documentation
 ├── css/
 │   └── style.css               # Dark UI theme, responsive grid & animations
 ├── js/
-│   └── script.js               # Navigation, scroll-spy, domain filters, 10 case studies, contact form
+│   ├── script.js               # Navigation, scroll-spy, domain filters, 10 case studies, contact form
+│   ├── logibids-customer.js    # Module-wise QA documentation & 7-column test case tables
+│   └── scheduled-taxi-ride.js  # Interactive scheduler, bidding, radar radius & payment gate JS
 ├── assets/
 │   ├── images/
 │   │   └── favicon.svg         # Custom NK monogram SVG favicon

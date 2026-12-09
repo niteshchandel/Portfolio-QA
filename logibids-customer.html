@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="description" content="Complete Senior QA Engineer project documentation for Logibids – Customer Application: Authentication, Referral Discounts, My Trips, Loyalty Tiers, My Wallet, Payment Gateway & Webhook Validation, and Arabic/Malayalam Localization Testing." />
+  <meta name="author" content="Nitesh Kumar" />
+  <title>Logibids – Customer Application | Complete QA Project Documentation — Nitesh Kumar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/logibids-customer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Project documentation navigation">
+      <a class="brand" href="index.html" aria-label="Back to Nitesh Kumar Portfolio">
+        <span class="brand-mark">NK</span>
+        <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#overview">Overview</a>
+        <a href="#scope">Scope</a>
+        <a href="#modules">Modules</a>
+        <a href="#contributions">Detailed QA</a>
+        <a href="#integration">Integration</a>
+        <a href="#payment-gateway">Payments</a>
+        <a href="#localization">Localization</a>
+        <a href="#skills-demonstrated">Skills</a>
+        <a class="nav-cta" href="index.html#projects">
+          ← Main Portfolio
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. PROJECT OVERVIEW -->
+    <section class="doc-hero shell" id="overview">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Portfolio</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html#projects">Major Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>Logibids – Customer Application</span>
+      </nav>
+
+      <div class="doc-hero-grid">
+        <div class="doc-hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>QA CASE STUDY · CUSTOMER APPLICATION ONLY</span>
+          </div>
+          <h1>Logibids – <span class="gradient-text">Customer Application</span></h1>
+          <p class="doc-subtitle">Complete QA Project Documentation &amp; End-to-End Business Logic Validation</p>
+          <p class="hero-description">
+            Logibids is a B2B and B2C bid-based mobility and logistics platform. This dedicated case study documents my QA ownership strictly for the <strong>Customer Application</strong> — validating how customers register, apply referral discounts, book trips, track trip history, progress across loyalty tiers, manage wallet balances, complete online gateway payments, and use the app in English, Arabic (RTL), and Malayalam.
+          </p>
+
+          <div class="doc-meta-grid">
+            <div class="doc-meta-box">
+              <small>PROJECT</small>
+              <strong>Logibids</strong>
+            </div>
+            <div class="doc-meta-box">
+              <small>APPLICATION</small>
+              <strong>Customer Application</strong>
+            </div>
+            <div class="doc-meta-box">
+              <small>ROLE</small>
+              <strong>Senior QA Engineer</strong>
+            </div>
+            <div class="doc-meta-box">
+              <small>MODULES DOCUMENTED</small>
+              <strong>7 Core Customer Modules</strong>
+            </div>
+          </div>
+
+          <div class="doc-testing-types">
+            <span class="strip-label">TESTING TYPES PERFORMED</span>
+            <div class="chip-row">
+              <span>Manual Testing</span>
+              <span>Functional Testing</span>
+              <span>UI/UX Testing</span>
+              <span>Integration Testing</span>
+              <span>Negative Testing</span>
+              <span>Regression Testing</span>
+              <span>Payment Gateway Testing</span>
+              <span>Localization Testing</span>
+              <span>End-to-End Testing</span>
+            </div>
+          </div>
+
+          <div class="live-platforms-row" style="margin-top: 16px;" aria-label="Logibids Live Customer Platforms">
+            <span class="strip-label" style="margin-bottom:0;">LIVE CUSTOMER APPS:</span>
+            <a class="platform-pill-link" href="https://client.logibids.com/" target="_blank" rel="noopener noreferrer">Customer Web (client.logibids.com) ↗</a>
+            <a class="platform-pill-link" href="https://play.google.com/store/apps/details?id=com.globosoft.logibids&hl=en_IN" target="_blank" rel="noopener noreferrer">User Android App (Google Play) ↗</a>
+            <a class="platform-pill-link" href="https://apps.apple.com/us/app/logibids/id1446381858" target="_blank" rel="noopener noreferrer">iOS App (App Store) ↗</a>
+          </div>
+        </div>
+
+        <aside class="journey-card" aria-label="Customer Application End-to-End Journey">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title">customer-journey-flow.md</span>
+            <span class="live-badge"><b></b> E2E COVERAGE</span>
+          </div>
+          <div class="journey-steps">
+            <div class="journey-step"><span>01</span><div><strong>Onboarding &amp; Auth</strong><p>Signup, Login, OTP verification, Forgot Password &amp; session security.</p></div></div>
+            <div class="journey-step"><span>02</span><div><strong>Referral &amp; Tier Initialization</strong><p>Apply referral code (first 2 eligible bookings) &amp; start at Basic loyalty tier.</p></div></div>
+            <div class="journey-step"><span>03</span><div><strong>Booking, Wallet &amp; Payment</strong><p>Book rides/transport, redeem wallet or pay via card gateway + webhook sync.</p></div></div>
+            <div class="journey-step"><span>04</span><div><strong>My Trips &amp; Tier Progression</strong><p>Verify completed trip fare breakdown, tier upgrade eligibility &amp; Admin sync.</p></div></div>
+            <div class="journey-step"><span>05</span><div><strong>Multi-Language Experience</strong><p>Validate Arabic RTL mirroring, Malayalam script rendering &amp; UI accuracy.</p></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. APPLICATION SCOPE -->
+    <section class="section section-alt" id="scope">
+      <div class="shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow">02 / APPLICATION SCOPE</p>
+            <h2>Strict Customer Scope <span class="muted">&amp; Verification Boundaries.</span></h2>
+          </div>
+          <p class="section-subtitle">
+            This documentation focuses exclusively on the Customer Application. Driver, Service Provider, and standalone Admin operations are intentionally excluded.
+          </p>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope-card scope-in">
+            <div class="scope-head">
+              <span class="proficiency-pill strong">IN SCOPE · CUSTOMER APPLICATION</span>
+              <h3>What This Case Study Covers</h3>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Customer-Facing Flows:</strong> Account registration, login/OTP, password reset, referral discount application, booking payments, wallet management, completed trip records, and loyalty tier progression.</li>
+              <li><strong>Customer Business Rules:</strong> Referral percentage calculation on the first two eligible bookings, Basic-to-Platinum tier eligibility thresholds, and wallet debit/credit balances.</li>
+              <li><strong>External Touchpoints Used for Customer Verification:</strong> Admin Panel configurations (referral %, tier limits, manual wallet adjustments, trip/payment records) and the Payment Gateway Merchant Dashboard (reconciling transaction IDs, amounts, timestamps, and callback statuses).</li>
+              <li><strong>Multilingual Customer Experience:</strong> English, Arabic (RTL layout), and Malayalam localization accuracy across customer screens.</li>
+            </ul>
+          </article>
+
+          <article class="scope-card scope-out">
+            <div class="scope-head">
+              <span class="proficiency-pill learning">OUT OF SCOPE · SEPARATE APPS</span>
+              <h3>Boundary &amp; Documentation Honesty</h3>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Excluded Applications:</strong> Service Provider bidding workflows, Driver app trip-acceptance/navigation flows, and general Admin back-office management are kept out of this page.</li>
+              <li><strong>Application Behavior vs. QA Contribution:</strong> Each module separates what the Customer Application provides from what I personally tested and verified.</li>
+              <li><strong>Confirmed vs. Recommended Scenarios:</strong> Test case tables explicitly distinguish between <em>Confirmed Testing Scope</em> and <em>Additional Recommended Scenarios</em>, using clear placeholders where execution logs are confidential.</li>
+              <li><strong>Configurable Rules:</strong> Where business rules depend on admin settings (such as AND vs. OR logic between loyalty spending and booking count), this documentation records them as configurable rules to verify against the active build rather than making assumptions.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODULES TESTED -->
+    <section class="section shell" id="modules">
+      <div class="section-heading heading-split">
+        <div>
+          <p class="eyebrow">03 / MODULES TESTED</p>
+          <h2>Seven Customer Modules <span class="muted">Under QA Ownership.</span></h2>
+        </div>
+        <p class="section-subtitle">
+          Click any module card below to jump directly to its complete 12-part QA documentation and structured test case table.
+        </p>
+      </div>
+
+      <div class="module-cards-grid">
+        <a class="module-summary-card" href="#module-auth">
+          <span class="mod-code">MODULE A</span>
+          <h3>Authentication Module</h3>
+          <p>Signup, login methods, OTP verification, forgot/reset password, mandatory fields, and session logout.</p>
+          <span class="mod-link">Explore Module A →</span>
+        </a>
+        <a class="module-summary-card" href="#module-referral">
+          <span class="mod-code">MODULE B</span>
+          <h3>Referral Code &amp; Discount</h3>
+          <p>Admin-configured % discount applied strictly on first two eligible bookings, summary &amp; edge cases.</p>
+          <span class="mod-link">Explore Module B →</span>
+        </a>
+        <a class="module-summary-card" href="#module-trips">
+          <span class="mod-code">MODULE C</span>
+          <h3>My Trips Module</h3>
+          <p>Completed trips, booking IDs, fare breakdown, pickup/drop-off accuracy, status &amp; Admin parity.</p>
+          <span class="mod-link">Explore Module C →</span>
+        </a>
+        <a class="module-summary-card" href="#module-loyalty">
+          <span class="mod-code">MODULE D</span>
+          <h3>Loyalty &amp; Membership Tiers</h3>
+          <p>Basic, Silver, Gold &amp; Platinum tiers, configurable spending &amp; booking limits, and upgrade checks.</p>
+          <span class="mod-link">Explore Module D →</span>
+        </a>
+        <a class="module-summary-card" href="#module-wallet">
+          <span class="mod-code">MODULE E</span>
+          <h3>My Wallet Module</h3>
+          <p>Gateway top-ups, Admin manual credit/debit, booking payments, insufficient balance &amp; ledger sync.</p>
+          <span class="mod-link">Explore Module E →</span>
+        </a>
+        <a class="module-summary-card" href="#module-payment">
+          <span class="mod-code">MODULE F</span>
+          <h3>Payment Gateway Testing</h3>
+          <p>Card validation, timeouts, duplicate attempts, webhook/callback verification &amp; dashboard audit.</p>
+          <span class="mod-link">Explore Module F →</span>
+        </a>
+        <a class="module-summary-card" href="#module-localization">
+          <span class="mod-code">MODULE G</span>
+          <h3>Localization (Arabic &amp; Malayalam)</h3>
+          <p>Translation accuracy via reference cross-checks, Arabic RTL mirroring &amp; Malayalam glyph rendering.</p>
+          <span class="mod-link">Explore Module G →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4 & 5. DETAILED QA CONTRIBUTIONS & TEST SCENARIOS / COVERAGE -->
+    <section class="section section-alt" id="contributions">
+      <div class="shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow">04 &amp; 05 / DETAILED QA CONTRIBUTIONS &amp; TEST COVERAGE</p>
+            <h2>Module-Wise QA Documentation <span class="muted">&amp; Test Case Suites.</span></h2>
+          </div>
+          <div class="doc-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter test cases by coverage type">
+              <button class="filter-btn active" type="button" data-coverage-filter="all">All Scenarios</button>
+              <button class="filter-btn" type="button" data-coverage-filter="confirmed">Confirmed Scope</button>
+              <button class="filter-btn" type="button" data-coverage-filter="recommended">Recommended</button>
+            </div>
+            <div class="expand-group">
+              <button class="button button-ghost btn-sm" type="button" id="expandAllModulesBtn">Expand All Modules</button>
+              <button class="button button-ghost btn-sm" type="button" id="collapseAllModulesBtn">Collapse All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Module Pill Bar -->
+        <nav class="module-pill-nav" aria-label="Module quick navigation">
+          <a href="#module-auth">A. Auth</a>
+          <a href="#module-referral">B. Referral</a>
+          <a href="#module-trips">C. My Trips</a>
+          <a href="#module-loyalty">D. Loyalty Tiers</a>
+          <a href="#module-wallet">E. My Wallet</a>
+          <a href="#module-payment">F. Payment Gateway</a>
+          <a href="#module-localization">G. Localization</a>
+        </nav>
+
+        <p class="table-notice">
+          <strong>Execution Evidence Notice:</strong> Actual execution logs and client defect IDs remain confidential. In accordance with portfolio accuracy standards, test case tables display clearly marked placeholders for <em>Actual Result</em> and <em>Status</em> rather than fabricated pass/fail results.
+        </p>
+
+        <!-- Container populated by js/logibids-customer.js -->
+        <div class="modules-accordion" id="modulesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. INTEGRATION TESTING -->
+    <section class="section shell" id="integration">
+      <div class="section-heading">
+        <p class="eyebrow">06 / INTEGRATION TESTING</p>
+        <h2>Cross-System Data Flow <span class="muted">&amp; Reconciliation.</span></h2>
+      </div>
+
+      <div class="integration-pipeline">
+        <article class="int-node">
+          <span class="step-num">SURFACE 01</span>
+          <h3>Customer Application</h3>
+          <p>Submits signup/OTP, referral codes, wallet top-ups, card checkouts, booking requests, and displays trip history &amp; loyalty progress.</p>
+        </article>
+        <div class="int-arrow" aria-hidden="true">⇄</div>
+        <article class="int-node">
+          <span class="step-num">SURFACE 02</span>
+          <h3>Backend &amp; Webhooks</h3>
+          <p>Processes eligibility rules, calculates discounts/tiers, validates payment gateway callbacks/webhooks, and prevents duplicate ledger writes.</p>
+        </article>
+        <div class="int-arrow" aria-hidden="true">⇄</div>
+        <article class="int-node">
+          <span class="step-num">SURFACE 03</span>
+          <h3>Payment Gateway</h3>
+          <p>Handles card authorization, 3DS/timeout/cancellation states, emits webhooks, and logs transactions in the Merchant Dashboard.</p>
+        </article>
+        <div class="int-arrow" aria-hidden="true">⇄</div>
+        <article class="int-node">
+          <span class="step-num">SURFACE 04</span>
+          <h3>Admin Panel (Verification)</h3>
+          <p>Configures referral % and loyalty tier thresholds, executes manual wallet credit/debit, and serves as the audit source for trips and payments.</p>
+        </article>
+      </div>
+
+      <div class="integration-checks-grid">
+        <article class="detail-box">
+          <h4>Admin Config → Customer App Sync</h4>
+          <ul>
+            <li>Changing referral percentage in Admin updates discount computation on new eligible customer bookings.</li>
+            <li>Updating Silver/Gold/Platinum spending or booking thresholds in Admin updates tier qualification rules.</li>
+            <li>Manual wallet credit or debit by Admin reflects accurately in Customer Wallet balance and transaction history.</li>
+          </ul>
+        </article>
+        <article class="detail-box">
+          <h4>Payment Gateway → Backend → Customer &amp; Admin</h4>
+          <ul>
+            <li>Successful card payment webhook updates booking/wallet status in both Customer App and Admin Panel.</li>
+            <li>Cancelled, declined, or timed-out payment never creates a paid booking or phantom wallet credit.</li>
+            <li>Merchant Dashboard reference ID, amount, and timestamp match Admin and Customer records 1:1.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. PAYMENT GATEWAY VALIDATION -->
+    <section class="section section-alt" id="payment-gateway">
+      <div class="shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow">07 / PAYMENT GATEWAY VALIDATION</p>
+            <h2>End-to-End Payment, Webhook <span class="muted">&amp; Dashboard Auditing.</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Payment testing went beyond UI screens — verifying backend webhooks/callbacks and auditing every test transaction inside the Payment Gateway Merchant Dashboard.
+          </p>
+        </div>
+
+        <div class="payment-pillars">
+          <article class="panel-card">
+            <span class="proficiency-pill strong">LAYER 01 · CLIENT &amp; CARD FLOWS</span>
+            <h3>Card Input &amp; Transaction States</h3>
+            <ul class="bullet-list">
+              <li><strong>Card Validation:</strong> Valid card numbers, invalid/malformed card numbers, expired cards, invalid CVV, and incorrect expiry dates.</li>
+              <li><strong>Outcome Handling:</strong> Successful payment, failed payment, user-cancelled flow, bank-declined transactions, and session timeout.</li>
+              <li><strong>Resilience:</strong> Duplicate payment taps, double-submit prevention, and network drop/reconnection mid-checkout.</li>
+              <li><strong>Post-Payment Sync:</strong> Immediate transaction ID display and accurate booking/wallet status transition.</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <span class="proficiency-pill modern">LAYER 02 · WEBHOOK &amp; CALLBACK</span>
+            <h3>Webhook &amp; Callback Validation</h3>
+            <ul class="bullet-list">
+              <li><strong>Callback Delivery:</strong> Verified whether the gateway fires webhooks/callbacks to the backend after transaction completion.</li>
+              <li><strong>Status Accuracy:</strong> Validated both success and failure callback payloads and mapped status codes.</li>
+              <li><strong>Backend State Update:</strong> Confirmed backend updates the exact booking ID or wallet top-up record with the paid/failed status.</li>
+              <li><strong>Idempotency:</strong> Checked duplicate webhook replay handling to prevent double wallet credits or duplicate booking payments.</li>
+              <li><strong>Amount &amp; Reference Parity:</strong> Verified callback amount and transaction reference match the initiated order.</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <span class="proficiency-pill learning">LAYER 03 · MERCHANT RECONCILIATION</span>
+            <h3>Gateway Dashboard Verification</h3>
+            <ul class="bullet-list">
+              <li><strong>Dashboard Audit:</strong> Logged into the Payment Gateway Merchant Dashboard after executing test payments.</li>
+              <li><strong>Record Lookup:</strong> Located each test transaction using transaction reference/ID.</li>
+              <li><strong>Field Verification:</strong> Verified payment amount, currency, transaction status, and exact date/time.</li>
+              <li><strong>3-Way Reconciliation:</strong> Compared Gateway Dashboard records against Customer App receipts and Admin Panel logs to surface any status mismatches.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LOCALIZATION TESTING -->
+    <section class="section shell" id="localization">
+      <div class="section-heading heading-split">
+        <div>
+          <p class="eyebrow">08 / LOCALIZATION TESTING</p>
+          <h2>Arabic (RTL) &amp; Malayalam <span class="muted">Language Validation.</span></h2>
+        </div>
+        <p class="section-subtitle">
+          Cross-verified translations using Google Translate and external translation reference platforms to catch inaccurate, untranslated, or inconsistent copy across every customer screen.
+        </p>
+      </div>
+
+      <div class="localization-grid">
+        <article class="panel-card">
+          <div class="panel-badge-row">
+            <span class="proficiency-pill strong">RTL LAYOUT &amp; LANGUAGE</span>
+          </div>
+          <h3>Arabic (RTL) Testing</h3>
+          <ul class="bullet-list">
+            <li><strong>Right-to-Left (RTL) Mirroring:</strong> Verified navigation bars, back/forward chevrons, form labels, input alignment, and icons mirror properly in Arabic mode.</li>
+            <li><strong>Screen Coverage:</strong> Checked signup/login, booking details, payment screens, My Wallet, My Trips, loyalty tiers, buttons, and navigation menus.</li>
+            <li><strong>Error &amp; Validation Copy:</strong> Verified server errors and inline form validation messages translate cleanly without breaking layout alignment.</li>
+            <li><strong>Numeric &amp; Mixed-Direction Text:</strong> Checked currency symbols, booking IDs, dates, and phone numbers inside RTL sentences.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card">
+          <div class="panel-badge-row">
+            <span class="proficiency-pill modern">INDIC SCRIPT &amp; RENDERING</span>
+          </div>
+          <h3>Malayalam Testing</h3>
+          <ul class="bullet-list">
+            <li><strong>Character &amp; Glyph Rendering:</strong> Verified complex Malayalam conjuncts and vowel signs render crisply without broken boxes or clipped ascenders/descenders.</li>
+            <li><strong>Text Expansion &amp; Clipping:</strong> Checked longer Malayalam button labels and headings for truncation, overlap, or container overflow across mobile screen sizes.</li>
+            <li><strong>Consistency Across Screens:</strong> Cross-checked shared terms (e.g., Fare, Discount, Wallet, Cancel, Confirm) for consistent terminology throughout the app.</li>
+            <li><strong>Reference Cross-Verification:</strong> Used Google Translate and additional translation reference platforms to flag literal, awkward, or English fallback strings.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. QA SKILLS DEMONSTRATED -->
+    <section class="section section-alt" id="skills-demonstrated">
+      <div class="shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow">09 / QA SKILLS DEMONSTRATED</p>
+            <h2>Engineering &amp; QA Competencies <span class="muted">Applied in Logibids.</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Skills directly applied during Customer Application testing, with clear notes where backend/API or reconciliation checks were performed.
+          </p>
+        </div>
+
+        <div class="skills-badge-wall">
+          <div class="skill-wall-item"><strong>Requirement Analysis</strong><span>Breaking down referral, tier, wallet, and booking rules into testable criteria.</span></div>
+          <div class="skill-wall-item"><strong>Test Scenario Design</strong><span>Mapping customer journeys, edge cases, and multi-state payment flows.</span></div>
+          <div class="skill-wall-item"><strong>Test Case Creation</strong><span>Authoring structured positive, negative, boundary, and integration test cases.</span></div>
+          <div class="skill-wall-item"><strong>Functional Testing</strong><span>Validating customer features across auth, trips, wallet, referral, and tiers.</span></div>
+          <div class="skill-wall-item"><strong>Positive &amp; Negative Testing</strong><span>Testing valid inputs alongside invalid cards, expired OTPs, and blocked actions.</span></div>
+          <div class="skill-wall-item"><strong>Boundary Value Analysis</strong><span>Testing tier spending limits (e.g., ₹500–₹600), booking counts, and wallet minimums.</span></div>
+          <div class="skill-wall-item"><strong>Integration Testing</strong><span>Validating Customer App ↔ Backend ↔ Payment Gateway ↔ Admin sync.</span></div>
+          <div class="skill-wall-item"><strong>End-to-End Testing</strong><span>Executing full customer flows from registration to completed trip and payout audit.</span></div>
+          <div class="skill-wall-item"><strong>Payment Gateway Testing</strong><span>Card validations, declines, timeouts, cancellations, and duplicate taps.</span></div>
+          <div class="skill-wall-item"><strong>Webhook &amp; Callback Validation</strong><span>Verifying callback statuses, backend updates, and duplicate webhook handling.</span></div>
+          <div class="skill-wall-item"><strong>API / Backend Response Verification</strong><span>Applied via Postman &amp; backend callback payload inspection for booking/payment states.</span></div>
+          <div class="skill-wall-item"><strong>Admin Panel Validation</strong><span>Verifying Admin configs (referral %, tiers), manual wallet edits, and trip records.</span></div>
+          <div class="skill-wall-item"><strong>Data Consistency Verification</strong><span>Reconciling records across Customer App, Admin Panel, and Gateway Dashboard.</span></div>
+          <div class="skill-wall-item"><strong>Localization Testing</strong><span>Verifying English, Arabic, and Malayalam copy accuracy and UI fit.</span></div>
+          <div class="skill-wall-item"><strong>Arabic RTL Testing</strong><span>Validating right-to-left layout mirroring, icons, and mixed LTR/RTL text.</span></div>
+          <div class="skill-wall-item"><strong>Regression Testing</strong><span>Re-testing core flows after tier, referral, or payment configuration changes.</span></div>
+          <div class="skill-wall-item"><strong>Bug Reporting &amp; Tracking</strong><span>Logging reproducible steps, severity, screenshots, and verifying fixes to closure.</span></div>
+        </div>
+
+        <div class="doc-bottom-cta">
+          <div>
+            <h3>Explore the Rest of My QA Portfolio</h3>
+            <p>View Geolah, UTG Web Application, Multi-Domain SaaS experience, or download my resume.</p>
+          </div>
+          <div class="hero-actions" style="margin-top: 0;">
+            <a class="button button-primary" href="scheduled-taxi-ride.html">Scheduled Taxi Ride Interactive Flow</a>
+            <a class="button button-secondary" href="index.html#projects">Back to Major Projects</a>
+            <a class="button button-ghost" href="assets/resume.pdf" download="Nitesh-Kumar-Senior-QA-Engineer-Resume.pdf">Download Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-left">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">NK</span>
+        <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
+      </a>
+      <p>Logibids – Customer Application QA Case Study.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#overview">Overview</a>
+      <a href="#scope">Scope</a>
+      <a href="#modules">Modules</a>
+      <a href="#contributions">Test Cases</a>
+      <a href="#payment-gateway">Payments</a>
+      <a href="#localization">Localization</a>
+    </nav>
+    <div class="footer-right">
+      <span>© <span id="year"></span> Nitesh Kumar</span>
+      <a href="#top" class="back-top" aria-label="Back to top">↑ Top</a>
+    </div>
+  </footer>
+</body>
+</html>
