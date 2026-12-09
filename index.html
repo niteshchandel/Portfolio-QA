@@ -1,1211 +1,3418 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080c14" />
-  <meta name="description" content="Nitesh Kumar — Senior QA Engineer with 5 years of experience across Web, Android, iOS, Admin Panels, and Postman API Testing in Food Delivery, Grocery, Ride-Hailing, Laundry, E-commerce, and Pharmacy SaaS platforms." />
-  <meta name="keywords" content="Nitesh Kumar, Senior QA Engineer, Manual QA, Software Quality Assurance, API Testing, Postman, Geolah, LogiBids, UTG, Multi-Domain SaaS Testing, Mobile QA, Web QA" />
-  <meta name="author" content="Nitesh Kumar" />
-  <meta property="og:title" content="Nitesh Kumar | Senior QA Engineer" />
-  <meta property="og:description" content="Ensuring Quality, Reliability and Seamless User Experiences Across Multi-Domain SaaS Products. 5 Years QA Experience across Web, Android, iOS & APIs." />
-  <meta property="og:type" content="website" />
-  <title>Nitesh Kumar | Senior QA Engineer — Multi-Domain SaaS Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <title>Nitesh Kumar — Senior QA Engineer Portfolio</title>
+  <meta
+    name="description"
+    content="Nitesh Kumar — Senior QA Engineer with 5 years of experience across Web, Android, iOS, Admin Panels, and Postman API Testing in Food Delivery, Grocery, Ride-Hailing, Laundry, E-commerce, and Pharmacy SaaS platforms."
+  />
+
+  <!-- Google Fonts: Poppins (headings), Inter (body), Anonymous Pro (mono/code accents) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <script defer src="js/script.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS (Dark & Light Themes)
+       ========================================================= */
+    :root {
+      --font-primary: "Poppins", system-ui, -apple-system, sans-serif;
+      --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "Anonymous Pro", ui-monospace, SFMono-Regular, monospace;
+
+      /* Light theme (exact reference palette) */
+      --color-primary: #faf8f1;
+      --color-surface: rgba(255, 255, 255, 0.72);
+      --color-surface-border: rgba(34, 40, 49, 0.12);
+      --color-secondary: #034c53;
+      --color-secondary-hover: #036973;
+      --color-third: #536493;
+      --color-third-hover: #6377b0;
+      --color-cfgray: #44444e;
+      --color-header: #222831;
+      --color-btn-text: #faf8f1;
+      --dot-color: rgba(34, 40, 49, 0.22);
+      --aurora-opacity: 0.1;
+    }
+
+    html.dark {
+      /* Dark theme (exact reference palette) */
+      --color-primary: #070c0f;
+      --color-surface: rgba(14, 18, 22, 0.86);
+      --color-surface-border: rgba(255, 255, 255, 0.1);
+      --color-secondary: #89ecff;
+      --color-secondary-hover: #6ad6eb;
+      --color-third: #c6d2ff;
+      --color-third-hover: #a3b3ff;
+      --color-cfgray: #cfcfcf;
+      --color-header: #ffffff;
+      --color-btn-text: #070c0f;
+      --dot-color: #404040;
+      --aurora-opacity: 0.15;
+    }
+
+    /* =========================================================
+       BASE RESET & TYPOGRAPHY
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--color-primary);
+      color: var(--color-cfgray);
+      font-family: var(--font-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    strong {
+      color: var(--color-header);
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       AMBIENT BACKGROUNDS (Aurora + Dotted Grid)
+       ========================================================= */
+    .bg-aurora-wrap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--aurora-opacity);
+      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    }
+
+    .bg-aurora {
+      position: absolute;
+      inset: -20%;
+      background-image: repeating-linear-gradient(
+        100deg,
+        #3b82f6 10%,
+        #a5b4fc 15%,
+        #93c5fd 20%,
+        #ddd6fe 25%,
+        #60a5fa 30%
+      );
+      background-size: 250% 150%;
+      filter: blur(48px);
+      animation: auroraMove 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraMove {
+      0% {
+        background-position: 0% 50%;
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        background-position: 100% 50%;
+        transform: translate3d(-3%, 2%, 0);
+      }
+    }
+
+    .bg-dots {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 36px 36px;
+      -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+    }
+
+    /* =========================================================
+       FIXED CHROME: DESKTOP RAIL, MOBILE PILL, CV, SOCIALS, THEME
+       ========================================================= */
+    .nav-desktop {
+      position: fixed;
+      top: 1.75rem;
+      left: 1.5rem;
+      width: 48px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      color: var(--color-primary);
+      background: var(--color-header);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .brand-mark:hover {
+      transform: scale(1.06);
+      background: var(--color-secondary);
+      color: var(--color-btn-text);
+    }
+
+    .nav-vertical-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.35rem;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+    }
+
+    .nav-vertical-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--color-header);
+      padding: 0.35rem 0.25rem;
+      transition: color 0.25s ease;
+    }
+
+    .nav-vertical-links a:hover,
+    .nav-vertical-links a.active {
+      color: var(--color-secondary);
+    }
+
+    /* Mobile Floating Pill Navbar */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      right: 1rem;
+      z-index: 60;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.05rem;
+      border-radius: 9999px;
+      border: 1px solid var(--color-surface-border);
+      background: color-mix(in srgb, var(--color-primary) 88%, transparent);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .nav-mobile .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+    }
+
+    .nav-mobile-links {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+    }
+
+    .nav-mobile-links a {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-header);
+      transition: color 0.2s ease;
+    }
+
+    .nav-mobile-links a:hover {
+      color: var(--color-secondary);
+    }
+
+    /* Top-Right CV Button (Desktop) */
+    .cv-fixed {
+      position: fixed;
+      top: 1.75rem;
+      right: 1.75rem;
+      z-index: 50;
+    }
+
+    /* Fixed Socials (Bottom Right) */
+    .socials-fixed {
+      position: fixed;
+      right: 1.75rem;
+      bottom: 1.75rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      color: var(--color-cfgray);
+    }
+
+    .socials-fixed a {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .socials-fixed a:hover {
+      transform: scale(1.15);
+      color: var(--color-secondary);
+    }
+
+    /* Fixed Theme Toggle (Bottom Left) */
+    .theme-toggle-fixed {
+      position: fixed;
+      left: 1.65rem;
+      bottom: 1.75rem;
+      z-index: 50;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      color: var(--color-cfgray);
+      background: transparent;
+      transition: transform 0.3s ease, color 0.25s ease;
+    }
+
+    .theme-toggle-fixed:hover {
+      transform: rotate(25deg) scale(1.1);
+      color: var(--color-secondary);
+    }
+
+    /* Right-edge Section Dot Indicator */
+    .section-dots {
+      position: fixed;
+      right: 2.35rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .section-dots a {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--color-cfgray);
+      opacity: 0.32;
+      transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+    }
+
+    .section-dots a.active,
+    .section-dots a:hover {
+      opacity: 1;
+      background: var(--color-secondary);
+      transform: scale(1.45);
+    }
+
+    /* =========================================================
+       CHAMFERED BUTTONS WITH SLIDE-FILL HOVER
+       ========================================================= */
+    .btn-chamfer {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-width: 13.5rem;
+      min-height: 3rem;
+      padding: 0.75rem 1.35rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+      transition: transform 0.2s ease, color 0.25s ease;
+    }
+
+    .btn-chamfer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      z-index: 0;
+      transition: width 0.3s ease;
+    }
+
+    .btn-chamfer:hover::before {
+      width: 100%;
+    }
+
+    .btn-chamfer > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: var(--color-secondary);
+      color: var(--color-btn-text);
+    }
+
+    .btn-primary::before {
+      background: var(--color-secondary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--color-third);
+      color: var(--color-btn-text);
+    }
+
+    .btn-secondary::before {
+      background: var(--color-third-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-header);
+      min-width: 12.5rem;
+      justify-content: flex-end;
+    }
+
+    .btn-ghost::before {
+      background: var(--color-secondary-hover);
+    }
+
+    .btn-ghost:hover {
+      color: var(--color-btn-text);
+    }
+
+    /* =========================================================
+       MAIN LAYOUT CONTAINERS
+       ========================================================= */
+    main {
+      width: 100%;
+    }
+
+    .section-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 7rem;
+    }
+
+    #home.section-screen {
+      min-height: 92vh;
+      padding: 3.5rem 7rem 2.5rem;
+    }
+
+    .section-block {
+      padding: 4rem 7rem;
+      max-width: 78rem;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 600;
+      color: var(--color-header);
+      text-align: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-sub {
+      font-family: var(--font-inter);
+      text-align: center;
+      max-width: 42rem;
+      margin: 0 auto 2.25rem;
+      font-size: 1rem;
+      color: var(--color-cfgray);
+    }
+
+    /* =========================================================
+       1. HERO SECTION (#home)
+       ========================================================= */
+    .hero-inner {
+      width: 100%;
+      max-width: 56rem;
+    }
+
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.4rem 0.95rem;
+      border-radius: 9999px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-border);
+      color: var(--color-header);
+      margin-bottom: 1.4rem;
+    }
+
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+    }
+
+    .hero-name {
+      font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--color-header);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.8vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--color-header);
+      letter-spacing: -0.015em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.32em;
+      min-height: 1.25em;
+    }
+
+    .flip-slot {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .flip-word {
+      display: inline-block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+
+    .flip-word.is-exiting {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .flip-word.is-entering {
+      opacity: 0;
+      transform: translateY(-40px);
+      transition: none;
+    }
+
+    .flip-accent {
+      color: var(--color-header);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-inter);
+      font-size: clamp(1rem, 1.38vw, 1.18rem);
+      color: var(--color-cfgray);
+      line-height: 1.75;
+      max-width: 48rem;
+      margin-top: 1.35rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2.25rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-surface-border);
+    }
+
+    .hero-stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--color-secondary);
+      line-height: 1.2;
+    }
+
+    .hero-stat-item span {
+      font-family: var(--font-inter);
+      font-size: 0.84rem;
+      color: var(--color-cfgray);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Tech Stack Icon Marquee (like reference hero) */
+    .marquee-wrap {
+      margin-top: 1.75rem;
+      overflow: hidden;
+      width: 100%;
+      max-width: 50rem;
+      padding: 0.35rem 0 1.45rem;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 1.85rem;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .tech-icon-item {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .tech-icon-item:hover {
+      transform: translateY(-4px) scale(1.12);
+    }
+
+    .tech-icon-item svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
+    .tech-icon-item::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: -1.45rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--color-secondary);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .tech-icon-item:hover::after {
+      opacity: 1;
+    }
+
+    /* =========================================================
+       2–5. PROJECT SHOWCASE SECTIONS (#project1 - #project4)
+       ========================================================= */
+    .project-grid {
+      width: 100%;
+      max-width: 74rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 3.5rem;
+    }
+
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      user-select: none;
+    }
+
+    .project-index .slash {
+      color: var(--color-secondary);
+      margin-right: 0.45rem;
+    }
+
+    .project-index .num {
+      color: var(--color-header);
+    }
+
+    .project-index .company-tag {
+      font-size: 0.84rem;
+      color: var(--color-cfgray);
+      margin-left: 0.75rem;
+      font-weight: 400;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: center;
+      gap: 1.05rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--color-btn-text);
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-third));
+      flex-shrink: 0;
+    }
+
+    .project-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--color-header);
+    }
+
+    .project-domain-line {
+      font-family: var(--font-inter);
+      font-size: 0.9rem;
+      color: var(--color-cfgray);
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    .project-desc {
+      font-family: var(--font-inter);
+      font-size: clamp(0.98rem, 1.28vw, 1.15rem);
+      line-height: 1.7;
+      color: var(--color-cfgray);
+    }
+
+    .project-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .pill {
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.32rem 0.9rem;
+      border-radius: 9999px;
+      border: 2px solid currentColor;
+      background: transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      cursor: default;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      background: color-mix(in srgb, currentColor 12%, transparent);
+      box-shadow: 0 4px 14px color-mix(in srgb, currentColor 20%, transparent);
+    }
+
+    .pill-indigo { color: #a5b4fc; }
+    .pill-blue { color: #60a5fa; }
+    .pill-emerald { color: #34d399; }
+    .pill-orange { color: #fb923c; }
+    .pill-yellow { color: #facc15; }
+    .pill-pink { color: #f472b6; }
+    .pill-purple { color: #c084fc; }
+    .pill-cyan { color: #67e8f9; }
+
+    html:not(.dark) .pill-indigo { color: #4338ca; }
+    html:not(.dark) .pill-blue { color: #1d4ed8; }
+    html:not(.dark) .pill-emerald { color: #047857; }
+    html:not(.dark) .pill-orange { color: #c2410c; }
+    html:not(.dark) .pill-yellow { color: #a16207; }
+    html:not(.dark) .pill-pink { color: #be185d; }
+    html:not(.dark) .pill-purple { color: #7e22ce; }
+    html:not(.dark) .pill-cyan { color: #0e7490; }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* QA Scope Preview Card (Right Column of Each Project) */
+    .project-preview {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      padding: 1.15rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .project-preview:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--color-secondary) 55%, transparent);
+    }
+
+    .preview-browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--color-surface-border);
+    }
+
+    .preview-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .preview-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      opacity: 0.8;
+    }
+
+    .preview-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--color-secondary);
+    }
+
+    .project-preview-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--color-surface-border);
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .project-preview:hover .project-preview-img {
+      transform: scale(1.015);
+    }
+
+    /* Project Swipe Slider (3s Auto-Play + Touch/Drag) */
+    .project-slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--color-surface-border);
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .project-slider:active {
+      cursor: grabbing;
+    }
+
+    .project-slides {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .project-slide {
+      min-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      background: rgba(7, 12, 15, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 1rem;
+      line-height: 1;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .slider-btn:hover {
+      background: var(--color-secondary);
+      color: var(--color-btn-text);
+    }
+
+    .slider-btn.prev { left: 0.6rem; }
+    .slider-btn.next { right: 0.6rem; }
+
+    .slider-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 0.65rem;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.28rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(7, 12, 15, 0.68);
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.42);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .slider-dot.active {
+      width: 20px;
+      background: var(--color-secondary);
+    }
+
+    .qa-scope-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .qa-scope-group {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--color-surface-border);
+      background: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    }
+
+    .qa-scope-group h4 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .qa-scope-group ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+      color: var(--color-cfgray);
+    }
+
+    .qa-scope-group li::before {
+      content: "✓ ";
+      color: var(--color-secondary);
+      font-weight: 700;
+    }
+
+    .store-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+
+    .store-link {
+      font-family: var(--font-inter);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--color-surface-border);
+      color: var(--color-header);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .store-link:hover {
+      border-color: var(--color-secondary);
+      color: var(--color-secondary);
+    }
+
+    /* =========================================================
+       6. SAAS DOMAINS, SKILLS & QA PROCESS (#skills)
+       ========================================================= */
+    .domain-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .domain-tab {
+      font-family: var(--font-inter);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      color: var(--color-cfgray);
+      transition: all 0.2s ease;
+    }
+
+    .domain-tab.active,
+    .domain-tab:hover {
+      background: var(--color-secondary);
+      color: var(--color-btn-text);
+      border-color: var(--color-secondary);
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .domain-card {
+      padding: 1.35rem;
+      border-radius: 14px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .domain-card.is-hidden {
+      display: none;
+    }
+
+    .domain-card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--color-secondary) 50%, transparent);
+    }
+
+    .domain-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--color-secondary);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .domain-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-header);
+      margin-bottom: 0.75rem;
+    }
+
+    .domain-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-family: var(--font-inter);
+      font-size: 0.87rem;
+      color: var(--color-cfgray);
+    }
+
+    .domain-card li::before {
+      content: "• ";
+      color: var(--color-secondary);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .skill-box {
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+    }
+
+    .skill-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-box-head h3 {
+      font-size: 1.12rem;
+      color: var(--color-header);
+    }
+
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 9999px;
+      border: 1px solid var(--color-secondary);
+      color: var(--color-secondary);
+      white-space: nowrap;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .skill-chips span {
+      font-family: var(--font-inter);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.34rem 0.82rem;
+      border-radius: 9999px;
+      border: 2px solid currentColor;
+      background: transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .skill-chips span:hover {
+      transform: translateY(-2px);
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+
+    .case-studies-banner {
+      padding: 1.75rem;
+      border-radius: 16px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .case-studies-banner h3 {
+      font-size: 1.25rem;
+      color: var(--color-header);
+      margin-bottom: 0.35rem;
+    }
+
+    .case-studies-banner p {
+      font-family: var(--font-inter);
+      font-size: 0.94rem;
+      max-width: 38rem;
+    }
+
+    /* =========================================================
+       7. EXPERIENCE & AWARDS TIMELINE (#experience)
+       ========================================================= */
+    .timeline-list {
+      position: relative;
+      border-left: 2px solid var(--color-surface-border);
+      margin-left: 8rem;
+      padding-left: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -3.07rem;
+      top: 0.35rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--color-secondary);
+      border: 4px solid var(--color-primary);
+    }
+
+    .timeline-year {
+      position: absolute;
+      left: -9.8rem;
+      top: 0;
+      width: 6.25rem;
+      text-align: right;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+    }
+
+    .timeline-year-mobile {
+      display: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .timeline-title {
+      font-size: clamp(1.18rem, 1.9vw, 1.45rem);
+      font-weight: 600;
+      color: var(--color-header);
+      line-height: 1.3;
+    }
+
+    .timeline-company {
+      font-family: var(--font-inter);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-third);
+      margin: 0.25rem 0 0.75rem;
+    }
+
+    .timeline-desc {
+      font-family: var(--font-inter);
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--color-cfgray);
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-family: var(--font-inter);
+      font-size: 0.9rem;
+    }
+
+    .timeline-bullets li::before {
+      content: "→ ";
+      color: var(--color-secondary);
+      font-weight: 700;
+    }
+
+    .timeline-side-card {
+      padding: 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      font-family: var(--font-inter);
+      font-size: 0.86rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .timeline-side-card:hover {
+      border-color: var(--color-secondary);
+      transform: translateY(-2px);
+    }
+
+    .timeline-side-card strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--color-secondary);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-side-card.has-media {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .timeline-side-media {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .timeline-side-card.has-media:hover .timeline-side-media {
+      transform: scale(1.04);
+    }
+
+    .timeline-side-caption {
+      padding: 0.9rem 1.05rem;
+      border-top: 1px solid var(--color-surface-border);
+    }
+
+    /* =========================================================
+       8. ABOUT & CONTACT SECTION (#contact)
+       ========================================================= */
+    .contact-grid {
+      width: 100%;
+      max-width: 72rem;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-card {
+      width: 100%;
+      max-width: 370px;
+      border-radius: 18px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      padding: 2rem 1.75rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .portrait-monogram {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-btn-text);
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-third));
+      margin-bottom: 1.25rem;
+    }
+
+    .portrait-card h3 {
+      font-size: 1.35rem;
+      color: var(--color-header);
+      margin-bottom: 0.25rem;
+    }
+
+    .portrait-role {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--color-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .portrait-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-surface-border);
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+    }
+
+    .portrait-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .portrait-meta span {
+      color: var(--color-cfgray);
+    }
+
+    .portrait-meta strong {
+      text-align: right;
+    }
+
+    .contact-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--color-header);
+      margin-bottom: 1.15rem;
+    }
+
+    .contact-bio {
+      font-family: var(--font-inter);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--color-cfgray);
+      margin-bottom: 1.15rem;
+    }
+
+    .code-tag {
+      font-family: var(--font-mono);
+      padding: 0.1rem 0.45rem;
+      border: 1px solid var(--color-header);
+      color: var(--color-header);
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+
+    .direct-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 1.25rem 0 1.65rem;
+    }
+
+    .direct-pill {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      padding: 0.52rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      color: var(--color-header);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .direct-pill:hover {
+      border-color: var(--color-secondary);
+      color: var(--color-secondary);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    footer {
+      text-align: center;
+      padding: 2.25rem 1.5rem 3rem;
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+      color: var(--color-cfgray);
+      border-top: 1px solid var(--color-surface-border);
+    }
+
+    /* =========================================================
+       MODALS (Project Story + Case Studies + Contact Form)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 46rem;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 2rem;
+      background: var(--color-primary);
+      border: 1px solid var(--color-surface-border);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--color-header);
+      font-size: 1.35rem;
+      background: var(--color-surface);
+    }
+
+    .modal-close:hover {
+      color: var(--color-secondary);
+    }
+
+    .modal-label {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--color-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-heading {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--color-header);
+      margin-bottom: 1rem;
+    }
+
+    .modal-body {
+      font-family: var(--font-inter);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: var(--color-cfgray);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+    }
+
+    .modal-list li::before {
+      content: "✓ ";
+      color: var(--color-secondary);
+      font-weight: 700;
+    }
+
+    .case-studies-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .proof-stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .proof-stat-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 9999px;
+      border: 1px solid var(--color-surface-border);
+      background: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+      color: var(--color-header);
+    }
+
+    .proof-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .proof-tab {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: 9999px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      color: var(--color-cfgray);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .proof-tab:hover {
+      border-color: var(--color-secondary);
+      color: var(--color-header);
+    }
+
+    .proof-tab.active {
+      background: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+      border-color: var(--color-secondary);
+      color: var(--color-secondary);
+    }
+
+    .proof-pane {
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .proof-pane.active {
+      display: flex;
+    }
+
+    .proof-card {
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .proof-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .proof-id {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+    }
+
+    .proof-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-header);
+      line-height: 1.4;
+    }
+
+    .proof-rows {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--color-cfgray);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .proof-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 9999px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .proof-badge.pass { color: #34d399; }
+    .proof-badge.fail { color: #fb7185; }
+    .proof-badge.fixed { color: #89ecff; }
+    .proof-badge.critical { color: #fbbf24; }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+      color: var(--color-header);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--color-surface-border);
+      background: var(--color-surface);
+      color: var(--color-header);
+      font-family: var(--font-inter);
+      font-size: 0.95rem;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid var(--color-secondary);
+      border-color: transparent;
+    }
+
+    /* =========================================================
+       PROGRESSIVE SCROLL REVEAL
+       ========================================================= */
+    .reveal {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .js-ready .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-height: 680px) {
+      .nav-desktop {
+        gap: 1.5rem;
+      }
+
+      .nav-vertical-links {
+        gap: 0.9rem;
+      }
+
+      .section-dots {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .section-screen,
+      .section-block {
+        padding: 3.75rem 6rem;
+      }
+
+      #home.section-screen {
+        min-height: auto;
+        padding: 4rem 6rem 3rem;
+      }
+
+      .project-grid,
+      .contact-grid,
+      .timeline-row,
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .domains-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-desktop,
+      .cv-fixed,
+      .section-dots {
+        display: none;
+      }
+
+      .nav-mobile {
+        display: flex;
+      }
+
+      .section-screen,
+      .section-block,
+      #home.section-screen {
+        min-height: auto;
+        padding: 5.25rem 2rem 3rem;
+      }
+
+      .timeline-list {
+        margin-left: 0.5rem;
+        padding-left: 1.75rem;
+      }
+
+      .timeline-node {
+        left: -2.3rem;
+      }
+
+      .timeline-year {
+        display: none;
+      }
+
+      .timeline-year-mobile {
+        display: block;
+      }
+
+      .socials-fixed {
+        left: 1.25rem;
+        right: auto;
+        bottom: 1.15rem;
+        flex-direction: row;
+        gap: 0.65rem;
+        padding: 0.3rem 0.55rem;
+        border-radius: 9999px;
+        background: var(--color-surface);
+        border: 1px solid var(--color-surface-border);
+        backdrop-filter: blur(8px);
+      }
+
+      .theme-toggle-fixed {
+        left: auto;
+        right: 1.25rem;
+        bottom: 1.15rem;
+      }
+
+      footer {
+        padding-bottom: 5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-screen,
+      .section-block,
+      #home.section-screen {
+        padding: 4.75rem 1.15rem 2.5rem;
+      }
+
+      .domains-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-mobile-links {
+        gap: 0.52rem;
+      }
+
+      .nav-mobile-links a {
+        font-size: 0.64rem;
+        letter-spacing: 0.05em;
+      }
+
+      .btn-chamfer {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <!-- Ambient Aurora + Dotted Grid Backgrounds -->
+  <div class="bg-aurora-wrap" aria-hidden="true">
+    <div class="bg-aurora"></div>
+  </div>
+  <div class="bg-dots" aria-hidden="true"></div>
 
-  <!-- Sticky Navigation -->
-  <header class="site-header" id="top">
-    <nav class="nav shell" aria-label="Primary navigation">
-      <a class="brand" href="#home" aria-label="Nitesh Kumar Home">
-        <span class="brand-mark">NK</span>
-        <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
-      </a>
+  <!-- Desktop Left Vertical Navigation Rail -->
+  <nav class="nav-desktop" aria-label="Primary Navigation">
+    <a href="#home" class="brand-mark" aria-label="Nitesh Kumar Home">NK</a>
+    <div class="nav-vertical-links">
+      <a href="#contact">CONTACT</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#project1">PROJECTS</a>
+    </div>
+  </nav>
 
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
+  <!-- Mobile Top Floating Pill Navbar -->
+  <nav class="nav-mobile" aria-label="Mobile Navigation">
+    <a href="#home" class="brand-mark" aria-label="Nitesh Kumar Home">NK</a>
+    <div class="nav-mobile-links">
+      <a href="#project1">PROJECTS</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#experience">EXP</a>
+      <a href="#contact">CONTACT</a>
+      <a href="https://niteshchandel.github.io/assets/resume.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </div>
+  </nav>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#domains">SaaS Domains</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#case-studies">Case Studies</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="assets/resume.pdf" download="Nitesh-Kumar-Senior-QA-Engineer-Resume.pdf">
-          Resume
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </nav>
-  </header>
+  <!-- Desktop Top-Right Download CV Button -->
+  <div class="cv-fixed">
+    <a
+      href="https://niteshchandel.github.io/assets/resume.pdf"
+      class="btn-chamfer btn-ghost"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+      </svg>
+      <span>Download CV</span>
+    </a>
+  </div>
 
-  <main id="main-content">
-    <!-- 1. HOME / HERO SECTION -->
-    <section class="hero shell" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>SENIOR QA ENGINEER · 5 YEARS EXPERIENCE</span>
+  <!-- Right-Edge Section Progress Dots -->
+  <aside class="section-dots" aria-label="Section Quick Jump">
+    <a href="#home" title="Home" aria-label="Home"></a>
+    <a href="#project1" title="Project 1: LogiBids" aria-label="Project 1: LogiBids"></a>
+    <a href="#project2" title="Project 2: Geolah" aria-label="Project 2: Geolah"></a>
+    <a href="#project3" title="Project 3: UTG" aria-label="Project 3: UTG"></a>
+    <a href="#project4" title="Project 4: SaaS Suite" aria-label="Project 4: SaaS Suite"></a>
+    <a href="#skills" title="Skills & Domains" aria-label="Skills and Domains"></a>
+    <a href="#experience" title="Experience & Awards" aria-label="Experience and Awards"></a>
+    <a href="#contact" title="Contact" aria-label="Contact"></a>
+  </aside>
+
+  <!-- Fixed Social Links -->
+  <div class="socials-fixed" aria-label="Social Links">
+    <a
+      href="https://www.linkedin.com/in/nitesh-chandel-559b11210/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="LinkedIn"
+    >
+      <svg width="21" height="21" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+        <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/>
+      </svg>
+    </a>
+    <a
+      href="https://github.com/niteshchandel"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub"
+    >
+      <svg width="21" height="21" viewBox="0 0 496 512" fill="currentColor" aria-hidden="true">
+        <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/>
+      </svg>
+    </a>
+    <a href="mailto:nchandel100@gmail.com" aria-label="Email Nitesh Kumar">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Fixed Theme Toggle Button -->
+  <button
+    id="themeToggle"
+    class="theme-toggle-fixed"
+    type="button"
+    aria-label="Toggle light or dark theme"
+    title="Toggle theme"
+  >
+    <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 1 1-1.41 1.41L4.22 5.64zm12.73 12.73a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 0 1-1.42 1.42l-1.41-1.42zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 19.78a1 1 0 0 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42zm12.72-12.73a1 1 0 0 1-1.41-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41z"/>
+    </svg>
+    <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+
+  <main>
+    <!-- =======================================================
+         1. HERO SECTION (#home)
+         ======================================================= -->
+    <section id="home" class="section-screen">
+      <div class="hero-inner reveal in-view">
+        <div class="availability-badge">
+          <span class="availability-dot"></span>
+          <span>SENIOR QA ENGINEER · 5 YEARS EXPERIENCE (DEC 2021 – PRESENT)</span>
         </div>
 
-        <h1 class="hero-title">
-          <span class="hero-name">Nitesh Kumar</span>
-          <span class="hero-role gradient-text">Senior QA Engineer</span>
+        <p class="hero-name" data-scramble="Nitesh Kumar">Nitesh Kumar</p>
+        <h1 class="hero-title" aria-label="Senior QA Engineer">
+          <span class="flip-slot"><span id="heroWord1" class="flip-word">Senior QA</span></span>
+          <span class="flip-slot"><span id="heroWord2" class="flip-word flip-accent">Engineer.</span></span>
         </h1>
-
         <p class="hero-tagline">
           "Ensuring Quality, Reliability and Seamless User Experiences Across Multi-Domain SaaS Products."
+          Validating complex business rules, multi-role workflows, REST APIs, and cross-platform releases
+          across <strong>Web, Android, iOS, and Admin Panels</strong>.
         </p>
 
-        <p class="hero-description">
-          Quality Assurance specialist with <strong>5 years of hands-on experience</strong> across the full STLC and SDLC — validating complex business rules, multi-role workflows, REST APIs, and cross-platform releases across <strong>Web, Android, iOS, and Admin Panels</strong>.
-        </p>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <strong>5 Years</strong>
+            <span>Full STLC / SDLC Ownership</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>6+ Domains</strong>
+            <span>Food · Grocery · Taxi · Laundry · Retail · Pharma</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>4 Platforms</strong>
+            <span>Web · Android · iOS · Admin Panels</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>Postman API</strong>
+            <span>Fare, Wallet, Commission &amp; Order Validation</span>
+          </div>
+        </div>
 
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">
-            <span>View My Work</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="#project1" class="btn-chamfer btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M5 12H3v9h9v-2H5zm7-7h7v7h2V3h-9z"/>
+            </svg>
+            <span>View Featured Projects</span>
           </a>
-          <a class="button button-secondary" href="assets/resume.pdf" download="Nitesh-Kumar-Senior-QA-Engineer-Resume.pdf">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Download Resume</span>
+          <a
+            href="https://niteshchandel.github.io/assets/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-chamfer btn-secondary"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 20h16"/>
+            </svg>
+            <span>Download Resume (PDF)</span>
           </a>
-          <a class="button button-ghost" href="#contact">
-            <span>Contact Me</span>
-          </a>
         </div>
 
-        <div class="hero-meta" aria-label="Key QA profile highlights">
-          <span><i class="meta-line" aria-hidden="true"></i> 5 Years STLC / SDLC</span>
-          <span><i class="meta-line" aria-hidden="true"></i> 6+ SaaS Domains</span>
-          <span><i class="meta-line" aria-hidden="true"></i> Web · Android · iOS · Admin</span>
-          <span><i class="meta-line" aria-hidden="true"></i> Postman REST API</span>
-        </div>
-      </div>
-
-      <aside class="hero-visual" aria-label="QA Verification Telemetry Overview">
-        <div class="terminal-bar">
-          <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span class="terminal-title">qa-verification-matrix.json</span>
-          <span class="live-badge"><b></b> RELEASE READY</span>
-        </div>
-
-        <div class="matrix-body">
-          <div class="matrix-stat-row">
-            <div class="matrix-stat">
-              <small>EXPERIENCE</small>
-              <strong>5 Years</strong>
-              <span>Manual · E2E · API</span>
-            </div>
-            <div class="matrix-stat">
-              <small>SURFACES</small>
-              <strong>4 Platforms</strong>
-              <span>Web · iOS · Android · Admin</span>
-            </div>
-          </div>
-
-          <div class="domain-pulse-box">
-            <div class="box-label">ACTIVE SAAS DOMAIN COVERAGE</div>
-            <div class="pulse-chips">
-              <span>Food Delivery</span>
-              <span>Grocery</span>
-              <span>Taxi &amp; Ride-Hailing</span>
-              <span>Laundry</span>
-              <span>E-commerce</span>
-              <span>Pharmacy</span>
-            </div>
-          </div>
-
-          <div class="checklist-card">
-            <div class="box-label">CRITICAL RELEASE GATES</div>
-            <ul>
-              <li><span class="check-pass">PASS</span> Fare, Surge, Commission &amp; Tax Rules</li>
-              <li><span class="check-pass">PASS</span> Wallet, Cash, Online &amp; Refund Flows</li>
-              <li><span class="check-pass">PASS</span> Customer · Merchant · Driver · Admin Sync</li>
-              <li><span class="check-pass">PASS</span> Postman Request/Response Validation</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="terminal-footer">
-          <span>TOOLS: JIRA · BASECAMP · TRELLO · MANTIS · POSTMAN</span>
-          <span class="mono-accent">AGILE / SCRUM</span>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 2. ABOUT ME -->
-    <section class="section shell" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">01 / ABOUT ME</p>
-        <h2>Quality mindset driven by <span class="muted">business logic &amp; user trust.</span></h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-copy">
-          <p class="lead-text">
-            I am a <strong>Senior QA Engineer</strong> with <strong>5 years of professional experience</strong> ensuring end-to-end software quality across complex web and hybrid mobile applications.
-          </p>
-          <p>
-            Over the course of my career across multi-tenant SaaS platforms and e-commerce systems, I have owned test planning, test case design, functional and regression cycles, cross-browser checks, mobile validation on Android and iOS, and backend verification using Postman.
-          </p>
-          <p>
-            My strength lies in understanding interconnected business workflows — where customer apps, merchant panels, driver apps, payment gateways, loyalty engines, and dynamic admin configurations must stay synchronized under real-world edge cases. While my 5-year core foundation is deep manual, API, and workflow QA, I am actively building practical hands-on familiarity with Selenium, Java, TestNG, Maven, and Playwright, alongside structured AI-assisted testing practices.
-          </p>
-          <div class="about-badges">
-            <span>Full STLC &amp; SDLC Ownership</span>
-            <span>Client &amp; PO Appreciated</span>
-            <span>Agile &amp; Scrum Collaborator</span>
-            <span>UAT &amp; Release Sign-off</span>
-          </div>
-        </div>
-
-        <div class="about-metrics">
-          <div class="metric-card">
-            <strong>05<span> Yrs</span></strong>
-            <h3>QA Engineering Experience</h3>
-            <p>Mar 2020 – Present across SaaS product engineering and service-based delivery.</p>
-          </div>
-          <div class="metric-card">
-            <strong>06<span>+</span></strong>
-            <h3>SaaS Business Domains</h3>
-            <p>Food Delivery, Grocery, Ride-Hailing, Laundry, E-commerce, and Pharmacy.</p>
-          </div>
-          <div class="metric-card">
-            <strong>04</strong>
-            <h3>Application Layers</h3>
-            <p>Customer Web, Android/iOS Hybrid Apps, Service Provider/Driver Apps &amp; Admin Panels.</p>
-          </div>
-          <div class="metric-card">
-            <strong>E2E</strong>
-            <h3>API &amp; Business Validation</h3>
-            <p>Postman request/response checks paired with frontend &amp; admin configuration verification.</p>
+        <!-- Tech Stack Icon Marquee -->
+        <div class="marquee-wrap" aria-label="Technologies and QA Stack">
+          <div class="marquee-track" id="techMarqueeTrack">
+            <!-- PHP -->
+            <span class="tech-icon-item" data-label="PHP" title="PHP">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <ellipse cx="24" cy="24" rx="22" ry="13" fill="#777BB4"/>
+                <text x="24" y="28.5" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="13.5" font-style="italic">php</text>
+              </svg>
+            </span>
+            <!-- Android -->
+            <span class="tech-icon-item" data-label="Android" title="Android">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#3DDC84" d="M32.6 18.6l2.8-4.8a.9.9 0 1 0-1.6-.9l-2.9 4.9A16.5 16.5 0 0 0 24 16.3c-2.5 0-4.9.5-6.9 1.5l-2.9-4.9a.9.9 0 1 0-1.6.9l2.8 4.8C10.9 21 7.8 25.5 7.5 31h33c-.3-5.5-3.4-10-7.9-12.4zM17 26.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm14 0a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z"/>
+              </svg>
+            </span>
+            <!-- iOS / Apple -->
+            <span class="tech-icon-item" data-label="iOS" title="iOS">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="currentColor" style="color:var(--color-header)" d="M31.7 25.2c0-4.3 3.5-6.4 3.7-6.5-2-2.9-5.1-3.3-6.2-3.4-2.6-.3-5.1 1.5-6.5 1.5-1.3 0-3.4-1.5-5.6-1.4-2.9 0-5.5 1.7-7 4.2-3 5.2-.8 12.9 2.1 17.1 1.4 2.1 3.1 4.4 5.3 4.3 2.1-.1 2.9-1.4 5.5-1.4s3.3 1.4 5.6 1.3c2.3 0 3.8-2.1 5.2-4.2 1.6-2.4 2.3-4.7 2.3-4.8-.1-.1-4.4-1.7-4.4-6.7zM27.4 12.6c1.2-1.4 2-3.4 1.8-5.4-1.7.1-3.8 1.1-5 2.6-1.1 1.3-2.1 3.3-1.8 5.2 1.9.2 3.8-.9 5-2.4z"/>
+              </svg>
+            </span>
+            <!-- JMeter -->
+            <span class="tech-icon-item" data-label="JMeter" title="Apache JMeter">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="19" fill="#D22128"/>
+                <path fill="#fff" d="M26 11l-9 14h7l-2 12 9-14h-7l2-12z"/>
+              </svg>
+            </span>
+            <!-- Maestro -->
+            <span class="tech-icon-item" data-label="Maestro" title="Maestro Mobile UI Testing">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="6" width="36" height="36" rx="10" fill="#7C3AED"/>
+                <path fill="#fff" d="M13 33V15h4.5L24 25.5 30.5 15H35v18h-4V21.5L25.4 30h-2.8L17 21.5V33h-4z"/>
+              </svg>
+            </span>
+            <!-- React -->
+            <span class="tech-icon-item" data-label="React" title="React">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="3.6" fill="#61DAFB"/>
+                <ellipse cx="24" cy="24" rx="19" ry="7.5" fill="none" stroke="#61DAFB" stroke-width="2.2"/>
+                <ellipse cx="24" cy="24" rx="19" ry="7.5" fill="none" stroke="#61DAFB" stroke-width="2.2" transform="rotate(60 24 24)"/>
+                <ellipse cx="24" cy="24" rx="19" ry="7.5" fill="none" stroke="#61DAFB" stroke-width="2.2" transform="rotate(120 24 24)"/>
+              </svg>
+            </span>
+            <!-- Angular -->
+            <span class="tech-icon-item" data-label="Angular" title="Angular Websites">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#DD0031" d="M24 4L6 10.5l2.8 23.8L24 43l15.2-8.7L42 10.5 24 4z"/>
+                <path fill="#C3002F" d="M24 4v39l15.2-8.7L42 10.5 24 4z"/>
+                <path fill="#fff" d="M24 10.2L13.6 33.4h3.9l2.1-5.2h8.8l2.1 5.2h3.9L24 10.2zm2.9 14.7h-5.8L24 17.8l2.9 7.1z"/>
+              </svg>
+            </span>
+            <!-- Website Testing -->
+            <span class="tech-icon-item" data-label="Website" title="Website Testing">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="18" fill="none" stroke="#38BDF8" stroke-width="2.6"/>
+                <ellipse cx="24" cy="24" rx="8.5" ry="18" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+                <path fill="none" stroke="#38BDF8" stroke-width="2.2" d="M7 18h34M7 30h34"/>
+              </svg>
+            </span>
+            <!-- Admin Panel -->
+            <span class="tech-icon-item" data-label="Admin Panel" title="Admin Panel Testing">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="8" width="36" height="32" rx="6" fill="#0F172A" stroke="#89ECFF" stroke-width="2.4"/>
+                <rect x="11" y="14" width="10" height="10" rx="2" fill="#89ECFF"/>
+                <rect x="25" y="14" width="12" height="4" rx="1.5" fill="#C6D2FF"/>
+                <rect x="25" y="20" width="12" height="4" rx="1.5" fill="#C6D2FF" opacity="0.7"/>
+                <rect x="11" y="28" width="26" height="6" rx="2" fill="#34D399"/>
+              </svg>
+            </span>
+            <!-- Postman Testing -->
+            <span class="tech-icon-item" data-label="Postman Testing" title="Postman API Testing">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="19" fill="#FF6C37"/>
+                <path fill="#fff" d="M31.5 16.5l-12 7 3.5 3.5-5.5 5.5 2 2 5.5-5.5 3.5 3.5 7-12-4-4z"/>
+              </svg>
+            </span>
+            <!-- JIRA -->
+            <span class="tech-icon-item" data-label="JIRA" title="JIRA">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#2684FF" d="M38.5 8H22.2a7.3 7.3 0 0 0 7.3 7.3h3v2.9a7.3 7.3 0 0 0 7.3 7.3V9.3A1.3 1.3 0 0 0 38.5 8z"/>
+                <path fill="#0052CC" d="M30.5 16H14.2a7.3 7.3 0 0 0 7.3 7.3h3v2.9a7.3 7.3 0 0 0 7.3 7.3V17.3A1.3 1.3 0 0 0 30.5 16z"/>
+                <path fill="#4C9AFF" d="M22.5 24H6.2a7.3 7.3 0 0 0 7.3 7.3h3v2.9a7.3 7.3 0 0 0 7.3 7.3V25.3A1.3 1.3 0 0 0 22.5 24z"/>
+              </svg>
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. PROFESSIONAL EXPERIENCE -->
-    <section class="section section-alt" id="experience">
-      <div class="shell">
-        <div class="section-heading heading-split">
-          <div>
-            <p class="eyebrow">02 / PROFESSIONAL EXPERIENCE</p>
-            <h2>Five years of <span class="muted">progressive QA ownership.</span></h2>
-          </div>
-          <p class="section-subtitle">
-            Verified career timeline from Mar 2020 to Present across multi-tenant SaaS, e-commerce, and client delivery teams.
-          </p>
-        </div>
-
-        <div class="timeline">
-          <!-- Role 1 -->
-          <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <span class="role-badge current">CURRENT ROLE</span>
-                  <h3>Software Engineer (QA)</h3>
-                  <p class="company-line">Apptunix Technology · Mohali, India</p>
-                </div>
-                <div class="timeline-date">Sep 2023 – Present</div>
-              </div>
-              <p class="domain-summary">
-                <strong>Focus:</strong> Multi-tenant, multi-service SaaS platforms spanning Food Delivery, E-commerce, Ride-Hailing, Grocery, Pickup &amp; Delivery / Laundry, and Pharmacy.
-              </p>
-              <ul class="bullet-list">
-                <li>Executed the full Software Testing Life Cycle (STLC) as a Manual Tester on a hybrid application spanning multiple business domains, ensuring release-ready quality.</li>
-                <li>Authored and optimized test cases and test scenarios aligned to user stories and acceptance criteria, improving pre-release defect detection.</li>
-                <li>Performed Cross-Browser, Regression, Smoke, and Sanity testing across every release cycle to safeguard production stability.</li>
-                <li>Managed the end-to-end defect life cycle — logging, triaging, tracking, and closure — in Basecamp, Trello, and Mantis in close coordination with developers.</li>
-                <li>Led QA testing on <strong>Geolah</strong> (B2B &amp; B2C mobility and logistics platform) and <strong>LogiBids</strong> (bid-based transport and logistics platform).</li>
-              </ul>
-              <div class="chip-row">
-                <span>Multi-Tenant SaaS</span><span>Hybrid Mobile (Android &amp; iOS)</span><span>Admin Panel Testing</span><span>Postman API</span><span>Basecamp · Trello · Mantis</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Role 2 -->
-          <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3>Software Engineer</h3>
-                  <p class="company-line">CQLSYS Technology · India</p>
-                </div>
-                <div class="timeline-date">May 2022 – Sep 2023</div>
-              </div>
-              <p class="domain-summary">
-                <strong>Domain:</strong> E-commerce (UTG Web Application)
-              </p>
-              <ul class="bullet-list">
-                <li>Performed Manual Testing on the <strong>UTG</strong> e-commerce web application across multiple Agile release cycles.</li>
-                <li>Authored and optimized test cases and test scenarios to maximize defect coverage with consistent, structured approaches.</li>
-                <li>Executed Functional, Regression, Smoke, and Sanity testing each sprint, validating every assigned user story against acceptance criteria.</li>
-                <li>Authored and executed test cases for each user story directly in JIRA, maintaining complete requirement-to-test traceability.</li>
-                <li>Owned defect reporting and management in JIRA, including root-cause identification and verification of developer fixes.</li>
-              </ul>
-              <div class="chip-row">
-                <span>E-commerce Web QA</span><span>Functional &amp; Regression</span><span>Smoke &amp; Sanity</span><span>JIRA Traceability</span><span>Agile Sprints</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Role 3 -->
-          <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3>Software QA Engineer</h3>
-                  <p class="company-line">Henceforth Solution · India</p>
-                </div>
-                <div class="timeline-date">Mar 2020 – May 2022</div>
-              </div>
-              <p class="domain-summary">
-                <strong>Focus:</strong> Service-based product enhancements, change requests, Agile delivery &amp; API validation.
-              </p>
-              <ul class="bullet-list">
-                <li>Delivered QA support across product enhancements and change requests for client releases.</li>
-                <li>Participated actively in Sprint planning, backlog refinement, and daily stand-ups, contributing QA effort estimates and risk input.</li>
-                <li>Performed Functional Testing on assigned user stories and delivered detailed functional demos to the Product Owner for sign-off.</li>
-                <li>Developed and executed QA test cases and performed backend/API verification using Postman.</li>
-                <li>Partnered with QA analysts to define and maintain quality assurance thresholds using best-practice processes, debugging regression failures to reduce recurring defects across builds.</li>
-              </ul>
-              <div class="chip-row">
-                <span>Functional Demos to PO</span><span>Postman API Verification</span><span>Backlog Refinement</span><span>Regression Debugging</span><span>Release Validation</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Core Experience Highlights Strip -->
-        <div class="competency-strip">
-          <div class="strip-label">CORE QA EXPERIENCE ACROSS ALL ROLES</div>
-          <div class="competency-pills">
-            <span>Manual Software Testing</span>
-            <span>Functional Testing</span>
-            <span>Regression Testing</span>
-            <span>Smoke &amp; Sanity Testing</span>
-            <span>End-to-End Testing</span>
-            <span>API Testing (Postman)</span>
-            <span>Web Application Testing</span>
-            <span>Android &amp; iOS App Testing</span>
-            <span>Cross-Browser Testing</span>
-            <span>Admin Panel Testing</span>
-            <span>Test Case Creation &amp; Execution</span>
-            <span>Defect Reporting &amp; Verification</span>
-            <span>Agile &amp; Scrum Methodology</span>
-            <span>Release &amp; Build Validation</span>
-            <span>Business Logic &amp; Workflow Validation</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. MULTI-DOMAIN SAAS PRODUCT EXPERIENCE -->
-    <section class="section shell" id="domains">
-      <div class="section-heading heading-split">
+    <!-- =======================================================
+         2. PROJECT #1 — LOGIBIDS (#project1)
+         ======================================================= -->
+    <section id="project1" class="section-screen">
+      <article class="project-grid reveal">
         <div>
-          <p class="eyebrow">03 / SAAS PRODUCT VERTICALS</p>
-          <h2>Multi-Domain SaaS <span class="muted">Product Experience.</span></h2>
+          <div class="project-index">
+            <span class="slash">//</span><span class="num">1</span>
+            <span class="company-tag">APPTUNIX TECHNOLOGY</span>
+          </div>
+          <div class="project-header">
+            <div class="project-icon" aria-hidden="true">LB</div>
+            <div>
+              <h2 class="project-title" data-scramble="LogiBids">LogiBids</h2>
+              <p class="project-domain-line">B2B &amp; B2C Bid-Based Mobility &amp; Logistics</p>
+            </div>
+          </div>
+          <p class="project-desc">
+            Led QA across live Web, Android, iOS, and Admin applications for a competitive bidding
+            transport marketplace—validating multi-drop fare math, SP taxes, platform commissions,
+            loyalty redemptions, and 7-module customer ride workflows.
+          </p>
+          <div class="project-pills">
+            <span class="pill pill-indigo">Web · iOS · Android</span>
+            <span class="pill pill-blue">Admin Panel</span>
+            <span class="pill pill-emerald">Postman API</span>
+            
+          </div>
+          <div class="project-actions">
+            <a
+              href="https://client.logibids.com/"
+              class="btn-chamfer btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 12H3v9h9v-2H5zm7-7h7v7h2V3h-9z"/>
+              </svg>
+              <span>View Live Platform</span>
+            </a>
+            <button type="button" class="btn-chamfer btn-secondary open-story-btn" data-project="1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>
+              </svg>
+              <span>Read Full Story</span>
+            </button>
+          </div>
         </div>
-        <p class="section-subtitle">
-          Extensive QA validation across configurable multi-tenant SaaS platforms supporting six distinct consumer and enterprise verticals.
-        </p>
-      </div>
+
+        <div class="project-preview">
+          <div class="preview-browser-bar">
+            <div class="preview-dots">
+              <span class="preview-dot" style="background:#ef4444;"></span>
+              <span class="preview-dot" style="background:#f59e0b;"></span>
+              <span class="preview-dot" style="background:#10b981;"></span>
+            </div>
+            <span class="preview-badge">logibids · live production apps</span>
+          </div>
+          <div class="qa-scope-box">
+            <div class="project-slider" data-project-slider aria-roledescription="carousel" aria-label="LogiBids showcase slides">
+              <div class="project-slides">
+                <img
+                  src="assets/logibids-preview.jpg"
+                  alt="LogiBids mobile application — Settings and Choose Your Category"
+                  class="project-slide"
+                  draggable="false"
+                />
+                <img
+                  src="assets/logibids-preview-2.jpg"
+                  alt="LogiBids — Easy to Use Transport, Rental and Delivery"
+                  class="project-slide"
+                  draggable="false"
+                />
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="Previous slide">&#8249;</button>
+              <button type="button" class="slider-btn next" aria-label="Next slide">&#8250;</button>
+              <div class="slider-dots">
+                <button type="button" class="slider-dot active" aria-label="Slide 1"></button>
+                <button type="button" class="slider-dot" aria-label="Slide 2"></button>
+              </div>
+            </div>
+            <div class="qa-scope-group">
+              <h4>Live Apps &amp; Deep Documentation</h4>
+              <div class="store-links-row">
+                <a class="store-link" href="https://client.logibids.com/" target="_blank" rel="noopener noreferrer">Customer Web ↗</a>
+                <a class="store-link" href="https://play.google.com/store/apps/details?id=com.globosoft.logibids&hl=en_IN" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+                <a class="store-link" href="https://apps.apple.com/us/app/logibids/id1446381858" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+                <a class="store-link" href="https://niteshchandel.github.io/logibids-customer.html" target="_blank" rel="noopener noreferrer">7-Module QA Doc ↗</a>
+                <a class="store-link" href="https://niteshchandel.github.io/scheduled-taxi-ride.html" target="_blank" rel="noopener noreferrer">Scheduled Ride Flow ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================
+         3. PROJECT #2 — GEOLAH (#project2)
+         ======================================================= -->
+    <section id="project2" class="section-screen">
+      <article class="project-grid reveal">
+        <div>
+          <div class="project-index">
+            <span class="slash">//</span><span class="num">2</span>
+            <span class="company-tag">APPTUNIX TECHNOLOGY</span>
+          </div>
+          <div class="project-header">
+            <div class="project-icon" aria-hidden="true">GL</div>
+            <div>
+              <h2 class="project-title" data-scramble="Geolah">Geolah</h2>
+              <p class="project-domain-line">B2B &amp; B2C Mobility and Logistics Platform</p>
+            </div>
+          </div>
+          <p class="project-desc">
+            Led QA testing for a comprehensive mobility and logistics ecosystem connecting passengers,
+            senders, drivers, and service providers—validating dynamic surge pricing, shared rides,
+            vehicle rentals, live tracking, and backend fare/booking APIs.
+          </p>
+          <div class="project-pills">
+            <span class="pill pill-indigo">Android &amp; iOS</span>
+            <span class="pill pill-blue">Web &amp; Admin</span>
+            <span class="pill pill-emerald">Postman API</span>
+            <span class="pill pill-orange">Fare &amp; Surge QA</span>
+          </div>
+          <div class="project-actions">
+            <a
+              href="https://geolah.com/"
+              class="btn-chamfer btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 12H3v9h9v-2H5zm7-7h7v7h2V3h-9z"/>
+              </svg>
+              <span>View Live Platform</span>
+            </a>
+            <button type="button" class="btn-chamfer btn-secondary open-story-btn" data-project="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>
+              </svg>
+              <span>Read Full Story</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="project-preview">
+          <div class="preview-browser-bar">
+            <div class="preview-dots">
+              <span class="preview-dot" style="background:#ef4444;"></span>
+              <span class="preview-dot" style="background:#f59e0b;"></span>
+              <span class="preview-dot" style="background:#10b981;"></span>
+            </div>
+            <span class="preview-badge">geolah.com · qa-verification-matrix</span>
+          </div>
+          <div class="qa-scope-box">
+            <div class="project-slider" data-project-slider aria-roledescription="carousel" aria-label="Geolah showcase slides">
+              <div class="project-slides">
+                <img
+                  src="assets/geolah-slide-1.jpg"
+                  alt="Geolah — One App 24/7 Book a Ride"
+                  class="project-slide"
+                  draggable="false"
+                />
+                <img
+                  src="assets/geolah-slide-2.jpg"
+                  alt="Geolah — One App 24/7 Send a Parcel"
+                  class="project-slide"
+                  draggable="false"
+                />
+              </div>
+              <button type="button" class="slider-btn prev" aria-label="Previous slide">&#8249;</button>
+              <button type="button" class="slider-btn next" aria-label="Next slide">&#8250;</button>
+              <div class="slider-dots">
+                <button type="button" class="slider-dot active" aria-label="Slide 1"></button>
+                <button type="button" class="slider-dot" aria-label="Slide 2"></button>
+              </div>
+            </div>
+            <div class="qa-scope-group">
+              <h4>Live Website &amp; Mobile Apps</h4>
+              <div class="store-links-row">
+                <a class="store-link" href="https://geolah.com/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+                <a class="store-link" href="https://play.google.com/store/apps/details?id=com.geolah&hl=en_IN" target="_blank" rel="noopener noreferrer">Customer App (Google Play) ↗</a>
+                <a class="store-link" href="https://play.google.com/store/apps/details?id=com.drivers.geolah&hl=en_IN" target="_blank" rel="noopener noreferrer">Driver App (Google Play) ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================
+         4. PROJECT #3 — UTG WEB APPLICATION (#project3)
+         ======================================================= -->
+    <section id="project3" class="section-screen">
+      <article class="project-grid reveal">
+        <div>
+          <div class="project-index">
+            <span class="slash">//</span><span class="num">3</span>
+            <span class="company-tag">CQLSYS TECHNOLOGY</span>
+          </div>
+          <div class="project-header">
+            <div class="project-icon" aria-hidden="true">UT</div>
+            <div>
+              <h2 class="project-title" data-scramble="UTG Web App">UTG Web App</h2>
+              <p class="project-domain-line">E-Commerce Storefront &amp; Agile QA</p>
+            </div>
+          </div>
+          <p class="project-desc">
+            Owned sprint-by-sprint manual QA for the UTG e-commerce web application across Agile
+            release cycles—authoring JIRA test cases mapped directly to acceptance criteria and
+            verifying storefront UI, checkout, and regression stability.
+          </p>
+          <div class="project-pills">
+            <span class="pill pill-indigo">E-Commerce Web</span>
+            <span class="pill pill-blue">JIRA Traceability</span>
+            <span class="pill pill-pink">Smoke &amp; Sanity</span>
+            <span class="pill pill-purple">Cross-Browser</span>
+          </div>
+          <div class="project-actions">
+            <a
+              href="https://niteshchandel.github.io/documents/sample-test-cases.csv"
+              class="btn-chamfer btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 12H3v9h9v-2H5zm7-7h7v7h2V3h-9z"/>
+              </svg>
+              <span>Sample Test Cases</span>
+            </a>
+            <button type="button" class="btn-chamfer btn-secondary open-story-btn" data-project="3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>
+              </svg>
+              <span>Read Full Story</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="project-preview">
+          <div class="preview-browser-bar">
+            <div class="preview-dots">
+              <span class="preview-dot" style="background:#ef4444;"></span>
+              <span class="preview-dot" style="background:#f59e0b;"></span>
+              <span class="preview-dot" style="background:#10b981;"></span>
+            </div>
+            <span class="preview-badge">utg-ecommerce · sprint-qa</span>
+          </div>
+          <div class="qa-scope-box">
+            <div class="qa-scope-group">
+              <h4>Execution &amp; Coverage</h4>
+              <ul>
+                <li>Functional testing per sprint user story</li>
+                <li>Regression, smoke &amp; sanity gates on every build</li>
+                <li>End-to-end cart, checkout &amp; UI consistency checks</li>
+              </ul>
+            </div>
+            <div class="qa-scope-group">
+              <h4>JIRA &amp; Defect Governance</h4>
+              <ul>
+                <li>Full requirement-to-test traceability in JIRA</li>
+                <li>Root-cause isolation &amp; fix re-verification</li>
+                <li>Pre-deployment release readiness sign-off</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================
+         5. PROJECT #4 — MULTI-TENANT SAAS SUITE (#project4)
+         ======================================================= -->
+    <section id="project4" class="section-screen">
+      <article class="project-grid reveal">
+        <div>
+          <div class="project-index">
+            <span class="slash">//</span><span class="num">4</span>
+            <span class="company-tag">APPTUNIX TECHNOLOGY</span>
+          </div>
+          <div class="project-header">
+            <div class="project-icon" aria-hidden="true">6X</div>
+            <div>
+              <h2 class="project-title" data-scramble="SaaS Suite (6 Verticals)">SaaS Suite (6 Verticals)</h2>
+              <p class="project-domain-line">Food · Grocery · Taxi · Laundry · E-Commerce · Pharmacy</p>
+            </div>
+          </div>
+          <p class="project-desc">
+            Executed full STLC testing across a configurable multi-tenant hybrid SaaS platform
+            serving six distinct consumer commerce verticals with shared Admin rules, BOGO/promo
+            engines, loyalty wallets, and multi-role handoffs.
+          </p>
+          <div class="project-pills">
+            <span class="pill pill-indigo">Full STLC</span>
+            <span class="pill pill-emerald">6 SaaS Domains</span>
+            <span class="pill pill-orange">Hybrid Mobile</span>
+            <span class="pill pill-yellow">Basecamp · Mantis</span>
+          </div>
+          <div class="project-actions">
+            <a href="#skills" class="btn-chamfer btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 12H3v9h9v-2H5zm7-7h7v7h2V3h-9z"/>
+              </svg>
+              <span>Explore 6 Domains</span>
+            </a>
+            <button type="button" class="btn-chamfer btn-secondary open-story-btn" data-project="4">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>
+              </svg>
+              <span>10 QA Case Studies</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="project-preview">
+          <div class="preview-browser-bar">
+            <div class="preview-dots">
+              <span class="preview-dot" style="background:#ef4444;"></span>
+              <span class="preview-dot" style="background:#f59e0b;"></span>
+              <span class="preview-dot" style="background:#10b981;"></span>
+            </div>
+            <span class="preview-badge">multi-tenant · 6 verticals</span>
+          </div>
+          <div class="qa-scope-box">
+            <div class="qa-scope-group">
+              <h4>Multi-Vertical Commerce Flows</h4>
+              <ul>
+                <li>Food &amp; Grocery catalogues, BOGO offers &amp; refunds</li>
+                <li>Laundry pickup/return &amp; Pharmacy prescriptions</li>
+                <li>Promo codes, loyalty points &amp; dynamic tax rules</li>
+              </ul>
+            </div>
+            <div class="qa-scope-group">
+              <h4>Release Governance</h4>
+              <ul>
+                <li>Cross-browser, smoke &amp; regression release gates</li>
+                <li>Defect triage &amp; closure in Basecamp, Trello &amp; Mantis</li>
+                <li>Customer · Merchant · Driver · Admin synchronization</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================
+         6. SAAS DOMAINS, SKILLS & CASE STUDIES (#skills)
+         ======================================================= -->
+    <section id="skills" class="section-block">
+      <h2 class="section-heading reveal">SaaS Domains, Skills &amp; QA Arsenal</h2>
+      <p class="section-sub reveal">
+        6 configurable SaaS business verticals validated across Customer, Merchant, Driver, and
+        Admin layers—paired with Postman API testing and modern automation growth.
+      </p>
 
       <!-- Interactive Domain Filter Tabs -->
-      <div class="domain-tabs" role="tablist" aria-label="Filter SaaS domains">
+      <div class="domain-tabs reveal" role="tablist" aria-label="Filter SaaS domains">
         <button class="domain-tab active" type="button" data-domain="all" role="tab" aria-selected="true">All 6 Domains</button>
         <button class="domain-tab" type="button" data-domain="food" role="tab" aria-selected="false">Food Delivery</button>
-        <button class="domain-tab" type="button" data-domain="grocery" role="tab" aria-selected="false">Grocery Delivery</button>
+        <button class="domain-tab" type="button" data-domain="grocery" role="tab" aria-selected="false">Grocery</button>
         <button class="domain-tab" type="button" data-domain="taxi" role="tab" aria-selected="false">Taxi &amp; Ride-Hailing</button>
-        <button class="domain-tab" type="button" data-domain="laundry" role="tab" aria-selected="false">Laundry Services</button>
+        <button class="domain-tab" type="button" data-domain="laundry" role="tab" aria-selected="false">Laundry</button>
         <button class="domain-tab" type="button" data-domain="ecommerce" role="tab" aria-selected="false">E-commerce</button>
         <button class="domain-tab" type="button" data-domain="pharmacy" role="tab" aria-selected="false">Pharmacy</button>
       </div>
 
-      <div class="domains-grid" id="domainsGrid">
-        <!-- Food Delivery -->
+      <div class="domains-grid reveal">
         <article class="domain-card" data-domain-card="food">
-          <div class="domain-card-head">
-            <span class="domain-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M6 15h12l-1 5H7l-1-5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div>
-              <span class="domain-kicker">ON-DEMAND VERTICAL 01</span>
-              <h3>Food Delivery</h3>
-            </div>
-          </div>
-          <ul class="domain-list">
-            <li>Customer ordering and checkout flows</li>
-            <li>Restaurant and merchant workflows</li>
-            <li>Product catalogues and menu management</li>
-            <li>Offers, discounts and BOGO functionality</li>
-            <li>Delivery partner assignment</li>
-            <li>Order tracking and status management</li>
-            <li>Payment and refund validation</li>
+          <span class="domain-kicker">// VERTICAL 01</span>
+          <h3>Food Delivery</h3>
+          <ul>
+            <li>Customer ordering &amp; checkout flows</li>
+            <li>Restaurant menus, BOGO &amp; discounts</li>
+            <li>Delivery partner assignment &amp; tracking</li>
+            <li>Payment &amp; refund validation</li>
           </ul>
         </article>
-
-        <!-- Grocery Delivery -->
         <article class="domain-card" data-domain-card="grocery">
-          <div class="domain-card-head">
-            <span class="domain-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6h15l-1.5 9h-12zM6 6L5 3H2m7 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div>
-              <span class="domain-kicker">ON-DEMAND VERTICAL 02</span>
-              <h3>Grocery Delivery</h3>
-            </div>
-          </div>
-          <ul class="domain-list">
-            <li>Product categories and catalogues</li>
-            <li>Product search and filters</li>
-            <li>Inventory and availability validation</li>
-            <li>Cart and checkout calculations</li>
-            <li>Pricing, taxes and discounts</li>
-            <li>Loyalty points and promotional codes</li>
-            <li>Order fulfilment and delivery workflows</li>
+          <span class="domain-kicker">// VERTICAL 02</span>
+          <h3>Grocery Delivery</h3>
+          <ul>
+            <li>Product categories, search &amp; filters</li>
+            <li>Inventory &amp; availability validation</li>
+            <li>Pricing, taxes &amp; promo codes</li>
+            <li>Order fulfilment &amp; loyalty points</li>
           </ul>
         </article>
-
-        <!-- Taxi and Ride-Hailing -->
         <article class="domain-card" data-domain-card="taxi">
-          <div class="domain-card-head">
-            <span class="domain-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 17h14M6 17l-1-5 2-5h10l2 5-1 5M7.5 14h.01M16.5 14h.01M6 17v2m12-2v2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div>
-              <span class="domain-kicker">MOBILITY VERTICAL 03</span>
-              <h3>Taxi and Ride-Hailing</h3>
-            </div>
-          </div>
-          <ul class="domain-list">
-            <li>Immediate and scheduled rides</li>
-            <li>Ride booking and cancellation rules</li>
-            <li>Fare calculations and dynamic pricing</li>
-            <li>Bidding and shared rides</li>
-            <li>Vehicle rental workflows</li>
-            <li>Driver and service provider workflows</li>
-            <li>Live location tracking</li>
-            <li>Wallet, cash and online payments</li>
-            <li>Commission, taxes and loyalty validation</li>
+          <span class="domain-kicker">// VERTICAL 03</span>
+          <h3>Taxi &amp; Ride-Hailing</h3>
+          <ul>
+            <li>Immediate, scheduled &amp; shared rides</li>
+            <li>Fare, surge, bidding &amp; rental rules</li>
+            <li>Live GPS tracking &amp; cancellation logic</li>
+            <li>Wallet, cash, online &amp; SP commission</li>
           </ul>
         </article>
-
-        <!-- Laundry Services -->
         <article class="domain-card" data-domain-card="laundry">
-          <div class="domain-card-head">
-            <span class="domain-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 7h2m4 0h2" stroke-linecap="round"/></svg>
-            </span>
-            <div>
-              <span class="domain-kicker">SERVICE VERTICAL 04</span>
-              <h3>Laundry Services</h3>
-            </div>
-          </div>
-          <ul class="domain-list">
-            <li>Laundry pickup and delivery scheduling</li>
-            <li>Customer order placement</li>
-            <li>Merchant order management</li>
-            <li>Laundry processing and status updates</li>
-            <li>Driver assignment</li>
-            <li>Pickup and return delivery workflows</li>
-            <li>Order pricing and payment validation</li>
+          <span class="domain-kicker">// VERTICAL 04</span>
+          <h3>Laundry Services</h3>
+          <ul>
+            <li>Pickup &amp; return delivery scheduling</li>
+            <li>Merchant processing &amp; status sync</li>
+            <li>Driver assignment workflows</li>
+            <li>Order pricing &amp; payment validation</li>
           </ul>
         </article>
-
-        <!-- E-commerce -->
         <article class="domain-card" data-domain-card="ecommerce">
-          <div class="domain-card-head">
-            <span class="domain-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 7h12l1 13H5L6 7Zm3 0V5a3 3 0 0 1 6 0v2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div>
-              <span class="domain-kicker">RETAIL VERTICAL 05</span>
-              <h3>E-commerce</h3>
-            </div>
-          </div>
-          <ul class="domain-list">
-            <li>Product management</li>
-            <li>Product details and variations</li>
-            <li>Shopping cart and checkout</li>
-            <li>Promotional codes and discounts</li>
-            <li>BOGO offers validation</li>
-            <li>Loyalty points and redemption</li>
-            <li>Taxes, pricing and payment validation</li>
-            <li>Order management and tracking</li>
+          <span class="domain-kicker">// VERTICAL 05</span>
+          <h3>E-commerce</h3>
+          <ul>
+            <li>Product variations &amp; cart checkout</li>
+            <li>Promotional codes &amp; BOGO offers</li>
+            <li>Loyalty redemption &amp; tax rules</li>
+            <li>Order tracking &amp; cross-browser UI</li>
           </ul>
         </article>
-
-        <!-- Pharmacy -->
         <article class="domain-card" data-domain-card="pharmacy">
-          <div class="domain-card-head">
-            <span class="domain-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
-            </span>
-            <div>
-              <span class="domain-kicker">HEALTHCARE RETAIL 06</span>
-              <h3>Pharmacy</h3>
-            </div>
-          </div>
-          <ul class="domain-list">
-            <li>Medicine and product catalogues</li>
-            <li>Product search and categories</li>
-            <li>Cart and checkout</li>
-            <li>Order management</li>
-            <li>Prescription-related workflows (where supported)</li>
-            <li>Payment and delivery management</li>
+          <span class="domain-kicker">// VERTICAL 06</span>
+          <h3>Pharmacy</h3>
+          <ul>
+            <li>Medicine catalogues &amp; search</li>
+            <li>Prescription-related workflows</li>
+            <li>Cart, checkout &amp; order tracking</li>
+            <li>Payment &amp; delivery management</li>
           </ul>
         </article>
       </div>
 
-      <p class="section-note">
-        <strong>Role Scope Note:</strong> These verticals represent multi-tenant SaaS products and domains where I served as a Software QA Engineer validating business workflows, multi-role handoffs, pricing rules, and cross-platform releases.
+      <!-- Skills & Tools Matrix -->
+      <div class="skills-grid reveal">
+        <div class="skill-box">
+          <div class="skill-box-head">
+            <h3>Core QA &amp; Methodologies</h3>
+            <span class="skill-tag">5 YRS CORE</span>
+          </div>
+          <div class="skill-chips">
+            <span class="pill-indigo">Manual Testing</span>
+            <span class="pill-blue">Functional &amp; E2E</span>
+            <span class="pill-emerald">Regression, Smoke &amp; Sanity</span>
+            <span class="pill-cyan">STLC / SDLC</span>
+            <span class="pill-orange">Android &amp; iOS</span>
+            <span class="pill-purple">Website Testing</span>
+            <span class="pill-yellow">Admin Panel</span>
+            <span class="pill-pink">Agile / Scrum</span>
+            <span class="pill-emerald">UAT &amp; PO Demos</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <div class="skill-box-head">
+            <h3>API, Tools, Automation &amp; AI QA</h3>
+            <span class="skill-tag">TOOLING</span>
+          </div>
+          <div class="skill-chips">
+            <span class="pill-orange">Postman Testing</span>
+            <span class="pill-indigo">PHP</span>
+            <span class="pill-emerald">Android &amp; iOS</span>
+            <span class="pill-pink">JMeter</span>
+            <span class="pill-purple">Maestro</span>
+            <span class="pill-cyan">React</span>
+            <span class="pill-orange">Angular Websites</span>
+            <span class="pill-blue">JIRA</span>
+            <span class="pill-emerald">Basecamp</span>
+            <span class="pill-indigo">Trello</span>
+            <span class="pill-pink">Mantis</span>
+            <span class="pill-yellow">Selenium WebDriver (Basic)</span>
+            <span class="pill-purple">Java · TestNG · Maven (Basic)</span>
+            <span class="pill-emerald">Playwright (Learning)</span>
+            <span class="pill-indigo">Claude Code &amp; ChatGPT QA</span>
+            <span class="pill-cyan">AI Voice Assistant Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-studies-banner reveal">
+        <div>
+          <h3>QA Proof: Real Test Cases, Bug Reports &amp; Case Studies</h3>
+          <p>
+            Verified QA artifacts spanning Taxi Cancellation Math, Fintech Wallet Idempotency,
+            XSS/SQLi Security Checks, Multi-Role Bug Triage, and SaaS Commerce Suites.
+          </p>
+          <div class="proof-stat-strip">
+            <span class="proof-stat-pill">394 Geolah &amp; Cancellation TCs</span>
+            <span class="proof-stat-pill">320+ Consumer App TCs</span>
+            <span class="proof-stat-pill">1,000+ Multi-Role Defect Logs</span>
+          </div>
+        </div>
+        <div class="case-studies-actions">
+          <button type="button" class="btn-chamfer btn-primary open-story-btn" data-project="proof">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <span>Inspect Test Cases &amp; Bugs</span>
+          </button>
+          <button type="button" class="btn-chamfer btn-ghost open-story-btn" data-project="4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>
+            </svg>
+            <span>Browse 10 Case Studies</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         7. EXPERIENCE & AWARDS TIMELINE (#experience)
+         ======================================================= -->
+    <section id="experience" class="section-block">
+      <h2 class="section-heading reveal">Experience, Awards &amp; Education</h2>
+      <p class="section-sub reveal">
+        5 years of progressive QA ownership from Dec 2021 to Present across SaaS product
+        engineering and client delivery teams.
       </p>
-    </section>
 
-    <!-- 5. MAJOR PROJECTS -->
-    <section class="section section-alt" id="projects">
-      <div class="shell">
-        <div class="section-heading heading-split">
-          <div>
-            <p class="eyebrow">04 / MAJOR PROJECT PORTFOLIO</p>
-            <h2>Featured Platforms <span class="muted">&amp; QA Ownership.</span></h2>
+      <div class="timeline-list">
+        <!-- Role 1 -->
+        <div class="timeline-item reveal">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <span class="timeline-year">2023 – Now</span>
+          <span class="timeline-year-mobile">Sep 2023 – Present</span>
+          <div class="timeline-row">
+            <div>
+              <h3 class="timeline-title">Software Engineer (QA)</h3>
+              <p class="timeline-company">Apptunix Technology · Mohali, India</p>
+              <p class="timeline-desc">
+                Full STLC ownership across multi-tenant, multi-service hybrid SaaS platforms spanning
+                Food, E-commerce, Ride-Hailing, Grocery, Laundry, and Pharmacy.
+              </p>
+              <ul class="timeline-bullets">
+                <li>Led QA testing on <strong>Geolah</strong> and <strong>LogiBids</strong> across Web, Android, iOS, and Admin panels.</li>
+                <li>Executed Cross-Browser, Regression, Smoke, and Sanity cycles for every release.</li>
+                <li>Managed end-to-end defect triage and closure in Basecamp, Trello, and Mantis.</li>
+              </ul>
+            </div>
+            <div class="timeline-side-card has-media">
+              <img
+                src="assets/apptunix-qa-scope.jpg"
+                alt="Apptunix Technology QA Key Scope — Multi-Tenant SaaS, Hybrid Mobile, Postman REST API, and Fare, Tax & Commission Validation"
+                class="timeline-side-media"
+                loading="lazy"
+              />
+              <div class="timeline-side-caption">
+                <strong>// KEY SCOPE</strong>
+                Multi-Tenant SaaS · Hybrid Mobile (Android &amp; iOS) · Postman REST API · Fare, Tax &amp; Commission Validation
+              </div>
+            </div>
           </div>
-          <p class="section-subtitle">
-            Detailed testing scope across mobility, bid-based logistics, e-commerce, and multi-tenant SaaS applications.
-          </p>
         </div>
 
-        <div class="projects-stack">
-          <!-- Project 1: Geolah -->
-          <article class="project-showcase" id="project-geolah">
-            <div class="project-header">
-              <div>
-                <span class="project-index">PROJECT 01 · APPTUNIX TECHNOLOGY</span>
-                <h3>Geolah</h3>
-                <p class="project-domain">Domain: B2B and B2C Mobility and Logistics</p>
-              </div>
-              <div class="project-badges">
-                <span>Manual Testing</span>
-                <span>Functional &amp; Regression</span>
-                <span>Postman API</span>
-                <span>Android · iOS · Web · Admin</span>
+        <!-- Role 2 -->
+        <div class="timeline-item reveal">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <span class="timeline-year">2022 – 2023</span>
+          <span class="timeline-year-mobile">May 2022 – Sep 2023</span>
+          <div class="timeline-row">
+            <div>
+              <h3 class="timeline-title">Software Engineer</h3>
+              <p class="timeline-company">CQLSYS Technology · India</p>
+              <p class="timeline-desc">
+                Sprint-by-sprint manual QA on the <strong>UTG</strong> e-commerce web application across Agile release cycles.
+              </p>
+              <ul class="timeline-bullets">
+                <li>Authored and executed test cases directly in JIRA mapped to acceptance criteria.</li>
+                <li>Owned Functional, Regression, Smoke, and Sanity testing plus defect root-cause verification.</li>
+              </ul>
+            </div>
+            <div class="timeline-side-card has-media">
+              <img
+                src="assets/cqlsys-qa-scope.jpg"
+                alt="CQLSYS Technology QA Key Scope — E-commerce Web QA, JIRA Requirement Traceability, Agile Sprints, and Release Verification"
+                class="timeline-side-media"
+                loading="lazy"
+              />
+              <div class="timeline-side-caption">
+                <strong>// KEY SCOPE</strong>
+                E-commerce Web QA · JIRA Requirement Traceability · Agile Sprints · Release Verification
               </div>
             </div>
-
-            <p class="project-overview">
-              Led QA testing for Geolah, a comprehensive B2B and B2C mobility and logistics platform connecting passengers, senders, drivers, and service providers across mobile, web, and admin operations.
-            </p>
-
-            <div class="project-detail-grid">
-              <div class="detail-box">
-                <h4>Key Modules &amp; Workflows Tested</h4>
-                <ul>
-                  <li>Ride booking (immediate &amp; scheduled transport)</li>
-                  <li>Shared rides &amp; vehicle rental workflows</li>
-                  <li>Delivery lifecycle &amp; logistics workflows</li>
-                  <li>Live location tracking across active trips</li>
-                  <li>Driver &amp; service provider companion applications</li>
-                </ul>
-              </div>
-              <div class="detail-box">
-                <h4>Business Logic, API &amp; Platform QA</h4>
-                <ul>
-                  <li>Fare calculation: base fare, per-km &amp; per-min rates</li>
-                  <li>Dynamic pricing, surge charges &amp; waiting charges</li>
-                  <li>Wallet, cash &amp; online payment validation</li>
-                  <li>Backend API testing via Postman for fare &amp; booking services</li>
-                  <li>Cross-platform verification across Android, iOS, Web &amp; Admin</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: LogiBids -->
-          <article class="project-showcase" id="project-logibids">
-            <div class="project-header">
-              <div>
-                <span class="project-index">PROJECT 02 · APPTUNIX TECHNOLOGY</span>
-                <h3>LogiBids</h3>
-                <p class="project-domain">Domain: B2B and B2C Bid-Based Mobility and Logistics Platform</p>
-              </div>
-              <div class="project-badges">
-                <span>Manual Testing</span>
-                <span>Functional &amp; Regression</span>
-                <span>API Testing</span>
-                <span>Android · iOS · Web · Admin</span>
-              </div>
-            </div>
-
-            <p class="project-overview">
-              Led testing on LogiBids, a bid-based transport and logistics marketplace supporting competitive service provider bidding, passenger transport, goods delivery, and multi-stop logistics.
-            </p>
-
-            <div class="project-detail-grid">
-              <div class="detail-box">
-                <h4>Transport &amp; Bidding Workflows</h4>
-                <ul>
-                  <li>Transport booking &amp; bid-based booking workflows</li>
-                  <li>Service provider bidding &amp; offer acceptance flows</li>
-                  <li>Shared rides, goods transportation &amp; vehicle rental</li>
-                  <li>Single-drop and multiple-drop location fare scenarios</li>
-                  <li>Driver &amp; service provider app synchronization</li>
-                </ul>
-              </div>
-              <div class="detail-box">
-                <h4>Financial, Tax &amp; Loyalty Validation</h4>
-                <ul>
-                  <li>Fare &amp; commission calculations across bid tiers</li>
-                  <li>Service Provider (SP) taxes &amp; payout verification</li>
-                  <li>Platform commission &amp; commission tax calculations</li>
-                  <li>Loyalty point redemption &amp; payment workflows</li>
-                  <li>End-to-end validation across Android, iOS, Web &amp; Admin</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="live-platforms-row" aria-label="Logibids Live Customer Platforms">
-              <span class="strip-label" style="margin-bottom:0;">LIVE CUSTOMER PLATFORMS:</span>
-              <a class="platform-pill-link" href="https://client.logibids.com/" target="_blank" rel="noopener noreferrer">Customer Web Platform ↗</a>
-              <a class="platform-pill-link" href="https://play.google.com/store/apps/details?id=com.globosoft.logibids&hl=en_IN" target="_blank" rel="noopener noreferrer">Android App (Google Play) ↗</a>
-              <a class="platform-pill-link" href="https://apps.apple.com/us/app/logibids/id1446381858" target="_blank" rel="noopener noreferrer">iOS App (App Store) ↗</a>
-            </div>
-
-            <div class="project-cta-row">
-              <span class="project-cta-note">Explore the standalone 7-module Customer Application QA case study and interactive Scheduled Taxi Ride workflow.</span>
-              <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                <a class="button button-primary btn-sm" href="logibids-customer.html">
-                  <span>View Customer App QA Documentation</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-                <a class="button button-secondary btn-sm" href="scheduled-taxi-ride.html">
-                  <span>Scheduled Taxi Ride Interactive Flow →</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: UTG Web Application -->
-          <article class="project-showcase" id="project-utg">
-            <div class="project-header">
-              <div>
-                <span class="project-index">PROJECT 03 · CQLSYS TECHNOLOGY</span>
-                <h3>UTG Web Application</h3>
-                <p class="project-domain">Domain: E-commerce</p>
-              </div>
-              <div class="project-badges">
-                <span>Manual Testing</span>
-                <span>Functional &amp; Regression</span>
-                <span>Smoke &amp; Sanity</span>
-                <span>JIRA Traceability</span>
-              </div>
-            </div>
-
-            <p class="project-overview">
-              Owned sprint-by-sprint manual QA for the UTG e-commerce web application across multiple Agile release cycles, ensuring clean storefront journeys, UI consistency, and requirement traceability.
-            </p>
-
-            <div class="project-detail-grid">
-              <div class="detail-box">
-                <h4>Testing Execution &amp; Coverage</h4>
-                <ul>
-                  <li>Functional testing on assigned user stories each sprint</li>
-                  <li>Regression, smoke, and sanity testing per release cycle</li>
-                  <li>UI and end-to-end e-commerce workflow validation</li>
-                  <li>Test case preparation mapped directly to acceptance criteria</li>
-                </ul>
-              </div>
-              <div class="detail-box">
-                <h4>Agile QA &amp; Defect Management</h4>
-                <ul>
-                  <li>Requirement-to-test traceability authored directly in JIRA</li>
-                  <li>Defect logging, root-cause identification &amp; fix verification</li>
-                  <li>Cross-browser checks and Agile sprint ceremony collaboration</li>
-                  <li>Release readiness verification before deployment</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: Multi-Tenant Hybrid SaaS Platform Suite (Supported by Resume) -->
-          <article class="project-showcase" id="project-saas-suite">
-            <div class="project-header">
-              <div>
-                <span class="project-index">PROJECT 04 · APPTUNIX TECHNOLOGY</span>
-                <h3>Multi-Tenant Hybrid SaaS Platform Suite</h3>
-                <p class="project-domain">Domains: Food Delivery · Grocery · E-commerce · Laundry / Pickup &amp; Delivery · Pharmacy</p>
-              </div>
-              <div class="project-badges">
-                <span>Full STLC</span>
-                <span>Cross-Browser</span>
-                <span>Hybrid Mobile</span>
-                <span>Basecamp · Trello · Mantis</span>
-              </div>
-            </div>
-
-            <p class="project-overview">
-              Executed full STLC testing on a configurable, multi-tenant hybrid SaaS product serving multiple consumer commerce verticals with shared admin controls and tenant-specific rules.
-            </p>
-
-            <div class="project-detail-grid">
-              <div class="detail-box">
-                <h4>Multi-Vertical Commerce Flows</h4>
-                <ul>
-                  <li>Food &amp; Grocery ordering, menu/inventory availability &amp; BOGO offers</li>
-                  <li>Laundry pickup/processing/return scheduling &amp; Pharmacy catalogue/prescription flows</li>
-                  <li>Promo codes, loyalty points, tax calculation &amp; refund verification</li>
-                </ul>
-              </div>
-              <div class="detail-box">
-                <h4>Release Stability &amp; Defect Governance</h4>
-                <ul>
-                  <li>Cross-browser, smoke, sanity &amp; regression cycles per release</li>
-                  <li>Defect triage, tracking &amp; closure in Basecamp, Trello &amp; Mantis</li>
-                  <li>Coordination with developers and stakeholders for timely fixes</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. QA EXPERTISE -->
-    <section class="section shell" id="expertise">
-      <div class="section-heading">
-        <p class="eyebrow">05 / QA EXPERTISE</p>
-        <h2>Structured quality across <span class="muted">every layer of the stack.</span></h2>
-      </div>
-
-      <div class="expertise-grid">
-        <article class="expertise-card">
-          <div class="card-top">
-            <span class="card-num">01</span>
-            <span class="level-tag core">5 YRS CORE</span>
           </div>
-          <h3>Functional &amp; Business Logic QA</h3>
-          <p>Validating user stories against acceptance criteria with deep attention to pricing, commissions, taxes, offers, BOGO rules, loyalty redemptions, and boundary conditions.</p>
-        </article>
-
-        <article class="expertise-card">
-          <div class="card-top">
-            <span class="card-num">02</span>
-            <span class="level-tag core">5 YRS CORE</span>
-          </div>
-          <h3>Regression, Smoke &amp; Sanity Suites</h3>
-          <p>Safeguarding release stability by executing targeted smoke/sanity gates on new builds and comprehensive regression suites before production sign-off.</p>
-        </article>
-
-        <article class="expertise-card">
-          <div class="card-top">
-            <span class="card-num">03</span>
-            <span class="level-tag core">MULTI-PLATFORM</span>
-          </div>
-          <h3>Web, Android, iOS &amp; Cross-Browser</h3>
-          <p>Identifying platform-specific UI discrepancies, state sync issues, and device behavior differences across hybrid mobile apps (Android &amp; iOS) and desktop/mobile browsers.</p>
-        </article>
-
-        <article class="expertise-card">
-          <div class="card-top">
-            <span class="card-num">04</span>
-            <span class="level-tag core">MULTI-ROLE</span>
-          </div>
-          <h3>End-to-End &amp; Admin Panel Testing</h3>
-          <p>Tracing connected workflows across Customer, Merchant, Service Provider, Driver, and Super Admin panels — ensuring dynamic config changes reflect accurately in client apps.</p>
-        </article>
-
-        <article class="expertise-card">
-          <div class="card-top">
-            <span class="card-num">05</span>
-            <span class="level-tag intermediate">PRODUCTION API</span>
-          </div>
-          <h3>REST API Validation (Postman)</h3>
-          <p>Verifying backend API endpoints, request payloads, HTTP status codes, JSON responses, and error handling for booking, fare, wallet, and order services.</p>
-        </article>
-
-        <article class="expertise-card">
-          <div class="card-top">
-            <span class="card-num">06</span>
-            <span class="level-tag modern">MODERN QA</span>
-          </div>
-          <h3>AI-Assisted &amp; AI Output Testing</h3>
-          <p>Using Claude Code &amp; ChatGPT for LLM-assisted test case generation, plus testing AI voice assistants for response accuracy, consistency, and hallucination detection.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 7. TECHNICAL SKILLS -->
-    <section class="section section-alt" id="skills">
-      <div class="shell">
-        <div class="section-heading heading-split">
-          <div>
-            <p class="eyebrow">06 / TECHNICAL SKILLS</p>
-            <h2>Skills, Tools <span class="muted">&amp; Methodologies.</span></h2>
-          </div>
-          <p class="section-subtitle">
-            Clear distinction between 5-year production QA proficiency and active learning / foundational automation skills.
-          </p>
         </div>
 
-        <div class="skills-categories">
-          <!-- Manual Testing -->
-          <div class="skill-group">
-            <div class="group-header">
-              <h3>Manual Testing</h3>
-              <span class="proficiency-pill strong">Core Expertise · 5 Yrs</span>
+        <!-- Role 3 -->
+        <div class="timeline-item reveal">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <span class="timeline-year">2021 – 2022</span>
+          <span class="timeline-year-mobile">Dec 2021 – May 2022</span>
+          <div class="timeline-row">
+            <div>
+              <h3 class="timeline-title">Software QA Engineer</h3>
+              <p class="timeline-company">Henceforth Solution · India</p>
+              <p class="timeline-desc">
+                Delivered QA across client product enhancements, change requests, Agile ceremonies, and backend API checks.
+              </p>
+              <ul class="timeline-bullets">
+                <li>Delivered functional demos to Product Owners for user story sign-off.</li>
+                <li>Performed backend/API verification using Postman and debugged recurring regression failures.</li>
+              </ul>
             </div>
-            <div class="skill-bars">
-              <div class="skill-meter">
-                <div class="meter-meta"><span>Functional, Regression, Smoke &amp; Sanity</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 96%"></div></div>
+            <div class="timeline-side-card has-media">
+              <img
+                src="assets/henceforth-qa-scope.jpg"
+                alt="Henceforth Solution QA Key Scope — PO Functional Demos, Postman API Verification, Backlog Refinement, and Regression Debugging"
+                class="timeline-side-media"
+                loading="lazy"
+              />
+              <div class="timeline-side-caption">
+                <strong>// KEY SCOPE</strong>
+                PO Functional Demos · Postman API Verification · Backlog Refinement · Regression Debugging
               </div>
-              <div class="skill-meter">
-                <div class="meter-meta"><span>End-to-End &amp; Multi-Role Workflow Testing</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 95%"></div></div>
-              </div>
-              <div class="skill-meter">
-                <div class="meter-meta"><span>Mobile App Testing (Android &amp; iOS)</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 92%"></div></div>
-              </div>
-              <div class="skill-meter">
-                <div class="meter-meta"><span>Web, Cross-Browser &amp; Admin Panel QA</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 94%"></div></div>
-              </div>
-            </div>
-            <div class="chip-row">
-              <span>UAT Support</span><span>Exploratory Testing</span><span>Cross-Platform</span><span>Negative &amp; Edge Cases</span>
             </div>
           </div>
+        </div>
 
-          <!-- Methodologies -->
-          <div class="skill-group">
-            <div class="group-header">
-              <h3>Methodologies &amp; QA Process</h3>
-              <span class="proficiency-pill strong">Core Expertise · 5 Yrs</span>
+        <!-- Awards -->
+        <div class="timeline-item reveal">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <span class="timeline-year">Awards</span>
+          <span class="timeline-year-mobile">Awards &amp; Recognition</span>
+          <div class="timeline-row">
+            <div>
+              <h3 class="timeline-title">Awards &amp; Stakeholder Recognition</h3>
+              <p class="timeline-company">BRAVO Award · Best Team Award · Client &amp; PO Appreciations</p>
+              <ul class="timeline-bullets">
+                <li><strong>BRAVO Award:</strong> Outstanding performance and dedicated project ownership.</li>
+                <li><strong>Best Team Award:</strong> Collaborative engineering and quality execution.</li>
+                <li><strong>Client, PM &amp; PO Appreciations:</strong> Multiple recognitions for reliable delivery and thorough functional demos.</li>
+              </ul>
             </div>
-            <div class="skill-bars">
-              <div class="skill-meter">
-                <div class="meter-meta"><span>STLC, SDLC &amp; Test Case Design</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 95%"></div></div>
+            <div class="timeline-side-card has-media">
+              <img
+                src="assets/awards-recognition.jpg"
+                alt="Awards & Stakeholder Recognition — BRAVO Award, Best Team Award, Client & PM Appreciations, and PO Demo Sign-Off Praise"
+                class="timeline-side-media"
+                loading="lazy"
+              />
+              <div class="timeline-side-caption">
+                <strong>// RECOGNITION</strong>
+                BRAVO Award · Best Team · Client &amp; PM Appreciation Emails · PO Demo Sign-Off Praise
               </div>
-              <div class="skill-meter">
-                <div class="meter-meta"><span>Agile / Scrum Ceremonies &amp; User Story Analysis</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 93%"></div></div>
-              </div>
-              <div class="skill-meter">
-                <div class="meter-meta"><span>Defect Lifecycle &amp; Root Cause Analysis</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 94%"></div></div>
-              </div>
-              <div class="skill-meter">
-                <div class="meter-meta"><span>Release Validation &amp; PO Functional Demos</span><span>Advanced</span></div>
-                <div class="meter-track"><div class="meter-fill" style="width: 92%"></div></div>
-              </div>
-            </div>
-            <div class="chip-row">
-              <span>Sprint Planning</span><span>Backlog Refinement</span><span>Daily Stand-ups</span><span>Retrospectives</span>
             </div>
           </div>
+        </div>
 
-          <!-- Tools & Bug Tracking -->
-          <div class="skill-group">
-            <div class="group-header">
-              <h3>Tools &amp; Defect Tracking</h3>
-              <span class="proficiency-pill strong">Daily Workflow</span>
+        <!-- Education -->
+        <div class="timeline-item reveal">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <span class="timeline-year">Aug 2019</span>
+          <span class="timeline-year-mobile">Aug 2019</span>
+          <div class="timeline-row">
+            <div>
+              <h3 class="timeline-title">B.Tech in Computer Science &amp; Engineering</h3>
+              <p class="timeline-company">Chitkara University · Himachal Pradesh</p>
+              <p class="timeline-desc">
+                Member of Computer Society of India (CSI) Govt. Club (2015–2017), Algorithm 2017 Organizing Committee, Robotics Design Workshop, and Math Pirates Club.
+              </p>
             </div>
-            <div class="tool-grid">
-              <div class="tool-pill"><strong>JIRA</strong><span>Test cases &amp; traceability</span></div>
-              <div class="tool-pill"><strong>Postman</strong><span>REST API verification</span></div>
-              <div class="tool-pill"><strong>Basecamp</strong><span>Defect tracking &amp; comms</span></div>
-              <div class="tool-pill"><strong>Trello</strong><span>Sprint &amp; issue boards</span></div>
-              <div class="tool-pill"><strong>Mantis</strong><span>Bug lifecycle tracking</span></div>
-              <div class="tool-pill"><strong>VS Code</strong><span>Scripts &amp; web inspection</span></div>
-              <div class="tool-pill"><strong>GitHub</strong><span>Repos &amp; Pages hosting</span></div>
-            </div>
-          </div>
-
-          <!-- AI-Assisted Testing -->
-          <div class="skill-group">
-            <div class="group-header">
-              <h3>AI-Assisted Testing &amp; Tools</h3>
-              <span class="proficiency-pill modern">Applied Practice</span>
-            </div>
-            <p class="group-desc">
-              Integrating modern AI workflows with human QA verification to accelerate test coverage and evaluate AI-driven product features.
-            </p>
-            <div class="chip-row">
-              <span>Claude Code</span>
-              <span>ChatGPT</span>
-              <span>LLM-Assisted Test Case Generation</span>
-              <span>AI Voice Assistant Testing</span>
-              <span>AI Response Accuracy</span>
-              <span>Consistency &amp; Hallucination Testing</span>
+            <div class="timeline-side-card has-media">
+              <img
+                src="assets/chitkara-education.jpg"
+                alt="Chitkara University B.Tech CSE Credentials, CSI Member, Algorithm 2017, Robotics Workshop, and Math Pirates Club"
+                class="timeline-side-media"
+                loading="lazy"
+              />
+              <div class="timeline-side-caption">
+                <strong>// CREDENTIALS</strong>
+                Bachelor of Technology (CSE) · CSI Member · Campus Leadership
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. AUTOMATION AND API TESTING -->
-    <section class="section shell" id="automation-api">
-      <div class="section-heading">
-        <p class="eyebrow">07 / AUTOMATION &amp; API TESTING</p>
-        <h2>Backend API Validation <span class="muted">&amp; Automation Growth.</span></h2>
-      </div>
+    <!-- =======================================================
+         8. ABOUT & CONTACT SECTION (#contact)
+         ======================================================= -->
+    <section id="contact" class="section-screen">
+      <div class="contact-grid reveal">
+        <div class="portrait-wrap">
+          <div class="portrait-card">
+            <div class="portrait-monogram">NK</div>
+            <h3>Nitesh Kumar</h3>
+            <p class="portrait-role">Senior QA Engineer · 5 Years</p>
+            <div class="portrait-meta">
+              <div><span>Experience</span><strong>5 Years (Dec 2021 – Present)</strong></div>
+              <div><span>Domains</span><strong>6+ Multi-Tenant SaaS</strong></div>
+              <div><span>Platforms</span><strong>Web · Android · iOS · Admin</strong></div>
+              <div><span>API Testing</span><strong>Postman REST API</strong></div>
+              <div><span>Education</span><strong>B.Tech CSE (Chitkara)</strong></div>
+            </div>
+          </div>
+        </div>
 
-      <div class="split-showcase">
-        <!-- API Testing -->
-        <article class="panel-card">
-          <div class="panel-badge-row">
-            <span class="proficiency-pill strong">PRODUCTION PROJECT EXPERIENCE</span>
-          </div>
-          <h3>API Testing with Postman</h3>
-          <p>
-            Performed backend and REST API testing across service-based and mobility platforms (including Geolah, LogiBids, and Henceforth Solution projects) to isolate server defects before UI integration.
+        <div>
+          <h2 class="contact-title" data-scramble="Hello World!">Hello World!</h2>
+          <p class="contact-bio">
+            I'm <strong>Nitesh Kumar</strong>, a Senior QA Engineer with <strong>5 years of hands-on experience</strong>
+            safeguarding <span class="code-tag">quality</span> across multi-tenant SaaS platforms,
+            e-commerce applications, and mobility ecosystems.
           </p>
-          <ul class="bullet-list">
-            <li><strong>Request &amp; Response Validation:</strong> Verify endpoint payloads, headers, auth tokens, HTTP status codes, and JSON schema fields.</li>
-            <li><strong>Business Logic Verification:</strong> Cross-check fare estimation, surge multipliers, taxes, commissions, and booking state transitions directly at the API layer.</li>
-            <li><strong>Positive &amp; Negative Scenarios:</strong> Test invalid parameters, expired tokens, missing mandatory fields, duplicate submissions, and boundary values.</li>
-            <li><strong>Frontend-to-API Reconciliation:</strong> Confirm mobile and web UI outputs match actual backend API response values.</li>
-          </ul>
-          <div class="chip-row">
-            <span>Postman</span><span>REST APIs</span><span>JSON Payloads</span><span>Status Codes</span><span>Negative Testing</span>
-          </div>
-        </article>
+          <p class="contact-bio">
+            My strength lies in connecting interconnected workflows across <strong>Customer apps,
+            Merchant panels, Driver apps, payment gateways, and Admin configurations</strong>—and I'm
+            actively expanding into <strong>Selenium, Java, TestNG, Playwright, and AI-assisted testing</strong>.
+          </p>
 
-        <!-- Automation -->
-        <article class="panel-card">
-          <div class="panel-badge-row">
-            <span class="proficiency-pill learning">BASIC / LEARNING &amp; PRACTICAL EXPLORATION</span>
-          </div>
-          <h3>Test Automation Skills</h3>
-          <p>
-            Actively building foundational automation expertise alongside my 5 years of manual and API QA experience. Presented transparently as basic/learning proficiency rather than claimed production automation ownership.
-          </p>
-          <div class="auto-stack">
-            <div class="auto-item">
-              <div>
-                <strong>Selenium WebDriver</strong>
-                <span>Web browser interaction, locators &amp; basic UI test scripts</span>
-              </div>
-              <span class="tag-basic">Basic</span>
-            </div>
-            <div class="auto-item">
-              <div>
-                <strong>Java, TestNG &amp; Maven</strong>
-                <span>Core Java syntax, TestNG annotations/assertions &amp; Maven project setup</span>
-              </div>
-              <span class="tag-basic">Basic</span>
-            </div>
-            <div class="auto-item">
-              <div>
-                <strong>Playwright</strong>
-                <span>Learning modern end-to-end browser testing &amp; practical exploration</span>
-              </div>
-              <span class="tag-learning">Learning</span>
-            </div>
-          </div>
-          <div class="panel-footer-action">
-            <a class="text-link" href="documents/sample-test-cases.csv" download>
-              Download Sample QA Test Cases (CSV) →
+          <div class="direct-links">
+            <button
+              id="copyEmailBtn"
+              type="button"
+              class="direct-pill"
+              data-email="nchandel100@gmail.com"
+            >
+              nchandel100@gmail.com (Copy)
+            </button>
+            <a class="direct-pill" href="tel:+918219749127">+91-8219749127</a>
+            <a
+              class="direct-pill"
+              href="https://www.linkedin.com/in/nitesh-chandel-559b11210/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              class="direct-pill"
+              href="https://github.com/niteshchandel"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
             </a>
           </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- 9. REAL-WORLD QA CHALLENGES AND CASE STUDIES -->
-    <section class="section section-alt" id="case-studies">
-      <div class="shell">
-        <div class="section-heading heading-split">
-          <div>
-            <p class="eyebrow">08 / REAL-WORLD QA CASE STUDIES</p>
-            <h2>Real-World QA Challenges <span class="muted">and Case Studies.</span></h2>
-          </div>
-          <div class="case-controls">
-            <p class="section-subtitle">10 practical, anonymized QA scenarios drawn from mobility, logistics, e-commerce, and multi-tenant SaaS testing.</p>
-            <button class="button button-ghost btn-sm" type="button" id="toggleAllCasesBtn">Expand All 10</button>
-          </div>
-        </div>
-
-        <div class="case-workbench">
-          <!-- Left index selector (desktop) -->
-          <div class="case-nav" id="caseNav" role="tablist" aria-label="Select QA Case Study"></div>
-
-          <!-- Right detailed view (desktop) -->
-          <div class="case-detail-pane" id="caseDetailPane" aria-live="polite"></div>
-        </div>
-
-        <!-- Mobile / Expanded All Accordion List -->
-        <div class="case-accordion-list" id="caseAccordionList"></div>
-      </div>
-    </section>
-
-    <!-- 10. MY QA PROCESS -->
-    <section class="section shell" id="process">
-      <div class="section-heading">
-        <p class="eyebrow">09 / MY QA PROCESS</p>
-        <h2>Systematic 8-Stage <span class="muted">Testing Workflow.</span></h2>
-      </div>
-
-      <div class="process-grid">
-        <article class="process-card">
-          <span class="step-num">01</span>
-          <h3>Requirement Analysis</h3>
-          <p>Review user stories, acceptance criteria, edge conditions, and cross-module dependencies before testing begins.</p>
-        </article>
-        <article class="process-card">
-          <span class="step-num">02</span>
-          <h3>Test Planning</h3>
-          <p>Define scope, target platforms (Web, Android, iOS, Admin), test data needs, risks, and sprint QA estimates.</p>
-        </article>
-        <article class="process-card">
-          <span class="step-num">03</span>
-          <h3>Test Case Creation</h3>
-          <p>Author structured positive, negative, boundary, and integration test scenarios in JIRA or test suites.</p>
-        </article>
-        <article class="process-card">
-          <span class="step-num">04</span>
-          <h3>Test Execution</h3>
-          <p>Run functional, UI, multi-role workflow, cross-browser, and Postman API checks against the build.</p>
-        </article>
-        <article class="process-card">
-          <span class="step-num">05</span>
-          <h3>Bug Reporting</h3>
-          <p>Log clear defects with exact steps, environment details, expected vs. actual behavior, and API evidence.</p>
-        </article>
-        <article class="process-card">
-          <span class="step-num">06</span>
-          <h3>Retesting</h3>
-          <p>Verify developer fixes against failed test cases and confirm root causes are resolved without side effects.</p>
-        </article>
-        <article class="process-card">
-          <span class="step-num">07</span>
-          <h3>Regression Testing</h3>
-          <p>Re-validate core customer, merchant, driver, payment, and admin flows to catch unintended regressions.</p>
-        </article>
-        <article class="process-card">
-          <span class="step-num">08</span>
-          <h3>Release Validation</h3>
-          <p>Execute final smoke/sanity checks, support UAT and PO demos, and confirm production release readiness.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 11, 12, 13. ACHIEVEMENTS, EDUCATION & CERTIFICATIONS -->
-    <section class="section section-alt" id="credentials">
-      <div class="shell credentials-layout">
-        <!-- 11. Achievements and Awards -->
-        <article class="credential-block" id="achievements">
-          <p class="eyebrow">10 / ACHIEVEMENTS &amp; AWARDS</p>
-          <h2>Recognition for <span class="muted">quality delivery.</span></h2>
-          <div class="award-list">
-            <div class="award-card">
-              <span class="award-icon" aria-hidden="true">★</span>
-              <div>
-                <h3>BRAVO Award</h3>
-                <p>Received the BRAVO award for outstanding performance and dedicated work on the project.</p>
-              </div>
-            </div>
-            <div class="award-card">
-              <span class="award-icon" aria-hidden="true">◆</span>
-              <div>
-                <h3>Best Team Award</h3>
-                <p>Recognized as part of the Best Team for collaborative engineering and quality execution.</p>
-              </div>
-            </div>
-            <div class="award-card">
-              <span class="award-icon" aria-hidden="true">✓</span>
-              <div>
-                <h3>Client &amp; Project Manager Appreciations</h3>
-                <p>Received multiple Client and Project Manager appreciation emails for reliable QA delivery.</p>
-              </div>
-            </div>
-            <div class="award-card">
-              <span class="award-icon" aria-hidden="true">◈</span>
-              <div>
-                <h3>Product Owner Demo Appreciation</h3>
-                <p>Received Product Owner appreciation for thorough user story validation and functional demos.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <div class="credential-side">
-          <!-- 12. Education -->
-          <article class="credential-block compact" id="education">
-            <p class="eyebrow">11 / EDUCATION</p>
-            <h2>Academic <span class="muted">Background.</span></h2>
-            <div class="edu-card">
-              <span class="edu-date">AUGUST 2019</span>
-              <h3>Bachelor of Technology (B.Tech) in Computer Science</h3>
-              <p>Chitkara University, Himachal Pradesh</p>
-            </div>
-          </article>
-
-          <!-- 13. Certifications and Activities -->
-          <article class="credential-block compact" id="certifications">
-            <p class="eyebrow">12 / CERTIFICATIONS &amp; ACTIVITIES</p>
-            <h2>Community <span class="muted">&amp; Campus Leadership.</span></h2>
-            <ul class="activity-list">
-              <li>
-                <strong>Computer Society of India (CSI) — Chitkara University</strong>
-                <span>Member of the Govt. Club (2015–2017)</span>
-              </li>
-              <li>
-                <strong>Algorithm 2017 — Organizing Committee</strong>
-                <span>Recognized member, Hospitality Department</span>
-              </li>
-              <li>
-                <strong>Technology Innovation &amp; Robotics Design Workshop</strong>
-                <span>Workshop Participant (January 2016)</span>
-              </li>
-              <li>
-                <strong>Math Pirates Club</strong>
-                <span>Active event participant</span>
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 14. RESUME DOWNLOAD -->
-    <section class="section shell" id="resume">
-      <div class="resume-banner">
-        <div class="resume-copy">
-          <p class="eyebrow">13 / RESUME DOWNLOAD</p>
-          <h2>Need the complete <span class="gradient-text">QA profile offline?</span></h2>
-          <p>
-            Download my up-to-date resume PDF covering 5 years of QA engineering across Apptunix Technology, CQLSYS Technology, and Henceforth Solution — including Geolah, LogiBids, UTG, tools, education, and awards.
-          </p>
-          <div class="resume-actions">
-            <a class="button button-primary" href="assets/resume.pdf" download="Nitesh-Kumar-Senior-QA-Engineer-Resume.pdf">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="contact-actions">
+            <button id="openContactBtn" type="button" class="btn-chamfer btn-primary">
+              <svg width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+                <path d="m476.59 227.05-.16-.07L49.35 49.84A23.56 23.56 0 0 0 27.14 52 24.65 24.65 0 0 0 16 72.59v113.29a24 24 0 0 0 19.52 23.57l232.93 43.07a4 4 0 0 1 0 7.86L35.53 303.45A24 24 0 0 0 16 327v113.31A23.57 23.57 0 0 0 26.59 460a23.94 23.94 0 0 0 13.22 4 24.55 24.55 0 0 0 9.52-1.93L476.4 285.94l.19-.09a32 32 0 0 0 0-58.8z"/>
+              </svg>
+              <span>Send me a message</span>
+            </button>
+            <a
+              href="https://niteshchandel.github.io/assets/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-chamfer btn-secondary"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 20h16"/>
+              </svg>
               <span>Download Resume (PDF)</span>
             </a>
-            <a class="button button-ghost" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
-              <span>View PDF in Browser ↗</span>
-            </a>
-            <a class="button button-ghost" href="documents/sample-test-cases.csv" download>
-              <span>Sample Test Cases (CSV)</span>
-            </a>
           </div>
         </div>
-        <div class="resume-preview-card">
-          <div class="rp-header">
-            <strong>NITESH KUMAR</strong>
-            <span>Software / Senior QA Engineer</span>
-          </div>
-          <div class="rp-rows">
-            <div><small>EXPERIENCE</small><span>5 Years (Mar 2020 – Present)</span></div>
-            <div><small>KEY PROJECTS</small><span>Geolah · LogiBids · UTG · SaaS Suite</span></div>
-            <div><small>PLATFORMS</small><span>Web · Android · iOS · Admin · API</span></div>
-            <div><small>EDUCATION</small><span>B.Tech CSE — Chitkara University</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 15. CONTACT ME -->
-    <section class="contact-section" id="contact">
-      <div class="shell contact-grid">
-        <div class="contact-info">
-          <p class="eyebrow">14 / CONTACT ME</p>
-          <h2>Let's build <span class="gradient-text">dependable software.</span></h2>
-          <p class="contact-lead">
-            Looking for a detail-driven Senior QA Engineer experienced in multi-domain SaaS platforms, mobile &amp; web testing, and Postman API verification? Let's connect.
-          </p>
-
-          <div class="contact-cards">
-            <div class="contact-item">
-              <small>EMAIL</small>
-              <div class="contact-value-row">
-                <a href="mailto:nchandel100@gmail.com">nchandel100@gmail.com</a>
-                <button class="copy-btn" type="button" data-copy="nchandel100@gmail.com" aria-label="Copy email address">Copy</button>
-              </div>
-            </div>
-            <div class="contact-item">
-              <small>PHONE</small>
-              <a href="tel:+918219749127">+91-8219749127</a>
-            </div>
-            <div class="contact-item">
-              <small>LINKEDIN</small>
-              <a href="https://www.linkedin.com/in/nitesh-chandel-559b11210/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nitesh-chandel ↗</a>
-            </div>
-            <div class="contact-item">
-              <small>GITHUB</small>
-              <a href="https://github.com/niteshchandel" target="_blank" rel="noopener noreferrer">github.com/niteshchandel ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <form class="contact-form" id="contactForm" novalidate>
-          <h3>Send a Quick Message</h3>
-          <p class="form-hint">Composes a pre-filled email directly to <code>nchandel100@gmail.com</code> — no external backend needed.</p>
-          <div class="field">
-            <label for="senderName">Your Name</label>
-            <input id="senderName" name="name" type="text" placeholder="e.g., Priya Sharma" required />
-          </div>
-          <div class="field">
-            <label for="senderEmail">Your Email</label>
-            <input id="senderEmail" name="email" type="email" placeholder="e.g., hiring@company.com" required />
-          </div>
-          <div class="field">
-            <label for="senderMessage">Message</label>
-            <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about the QA role, product domain, or collaboration..." required></textarea>
-          </div>
-          <div class="form-footer">
-            <button class="button button-primary" type="submit">Open Email Draft ↗</button>
-            <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
-          </div>
-        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer shell">
-    <div class="footer-left">
-      <a class="brand" href="#home">
-        <span class="brand-mark">NK</span>
-        <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
-      </a>
-      <p>Senior QA Engineer · Web, Android, iOS, Admin &amp; API Testing.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#domains">Domains</a>
-      <a href="#projects">Projects</a>
-      <a href="logibids-customer.html">Logibids Customer QA</a>
-      <a href="#case-studies">Case Studies</a>
-      <a href="#resume">Resume</a>
-    </nav>
-    <div class="footer-right">
-      <span>© <span id="year"></span> Nitesh Kumar</span>
-      <a href="#top" class="back-top" aria-label="Back to top">↑ Top</a>
-    </div>
+  <footer>
+    &copy; <span id="yearNow">2026</span> Nitesh Kumar · Senior QA Engineer. All rights reserved.
   </footer>
+
+  <!-- =========================================================
+       PROJECT STORY & CASE STUDIES MODAL
+       ========================================================= -->
+  <div id="storyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+    <div class="modal-panel">
+      <button id="closeStoryBtn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <p id="storyIndex" class="modal-label">// CASE STUDY</p>
+      <h3 id="storyTitle" class="modal-heading">Project Story</h3>
+      <div id="storyBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTACT FORM MODAL (Opens Pre-filled Email Draft)
+       ========================================================= -->
+  <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-panel">
+      <button id="closeContactBtn" class="modal-close" type="button" aria-label="Close contact form">&times;</button>
+      <p class="modal-label">// CONTACT NITESH KUMAR</p>
+      <h3 id="contactModalTitle" class="modal-heading">Send a Quick Message</h3>
+      <form id="contactForm" class="contact-form">
+        <label>
+          Your Name
+          <input type="text" id="senderName" name="name" placeholder="e.g., Priya Sharma" required />
+        </label>
+        <label>
+          Your Email
+          <input type="email" id="senderEmail" name="email" placeholder="e.g., hiring@company.com" required />
+        </label>
+        <label>
+          Message
+          <textarea
+            id="senderMessage"
+            name="message"
+            rows="4"
+            placeholder="Tell me about the QA role, product domain, or collaboration..."
+            required
+          ></textarea>
+        </label>
+        <button type="submit" class="btn-chamfer btn-primary">Open Email Draft ↗</button>
+        <p id="contactFormStatus" style="font-size:0.9rem;color:var(--color-secondary);display:none;"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add("js-ready");
+
+      const yearEl = document.getElementById("yearNow");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // -------------------------------------------------------
+      // 0A. Hero Vertical Word-Flipping Animation (2.5s cycle)
+      // -------------------------------------------------------
+      const word1El = document.getElementById("heroWord1");
+      const word2El = document.getElementById("heroWord2");
+      if (word1El && word2El) {
+        const pairs = [
+          ["Senior QA", "Engineer."],
+          ["Manual & API", "Tester."],
+          ["Multi-SaaS", "Specialist."]
+        ];
+        let pairIdx = 0;
+
+        function flipSlot(el, nextText) {
+          if (el.textContent === nextText) return;
+          el.classList.add("is-exiting");
+          setTimeout(() => {
+            el.classList.remove("is-exiting");
+            el.classList.add("is-entering");
+            el.textContent = nextText;
+            void el.offsetWidth;
+            el.classList.remove("is-entering");
+          }, 260);
+        }
+
+        setInterval(() => {
+          pairIdx = (pairIdx + 1) % pairs.length;
+          flipSlot(word1El, pairs[pairIdx][0]);
+          flipSlot(word2El, pairs[pairIdx][1]);
+        }, 2500);
+      }
+
+      // -------------------------------------------------------
+      // 0B. Character-Scramble Decode Animation on Scroll-In
+      // -------------------------------------------------------
+      const scrambleGlyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      function runScramble(el) {
+        const target = el.getAttribute("data-scramble");
+        if (!target || el.dataset.scrambling === "1") return;
+        el.dataset.scrambling = "1";
+        let step = 0;
+        const timer = setInterval(() => {
+          let out = "";
+          for (let i = 0; i < target.length; i++) {
+            if (i < step || target[i] === " ") {
+              out += target[i];
+            } else {
+              out += scrambleGlyphs.charAt(Math.floor(Math.random() * scrambleGlyphs.length));
+            }
+          }
+          el.textContent = out;
+          step += 1;
+          if (step > target.length) {
+            clearInterval(timer);
+            el.textContent = target;
+            el.dataset.scrambling = "0";
+          }
+        }, 45);
+      }
+
+      const scrambleEls = document.querySelectorAll("[data-scramble]");
+      const scrambleObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) runScramble(entry.target);
+          });
+        },
+        { threshold: 0.2 }
+      );
+      scrambleEls.forEach((el) => scrambleObserver.observe(el));
+
+      // -------------------------------------------------------
+      // 1. Dark / Light Theme Toggle (persisted)
+      // -------------------------------------------------------
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const sunIcon = document.getElementById("themeIconSun");
+      const moonIcon = document.getElementById("themeIconMoon");
+
+      function applyTheme(isDark) {
+        htmlEl.classList.toggle("dark", isDark);
+        sunIcon.style.display = isDark ? "block" : "none";
+        moonIcon.style.display = isDark ? "none" : "block";
+      }
+
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      applyTheme(savedTheme ? savedTheme === "dark" : true);
+
+      themeToggle.addEventListener("click", function () {
+        const nextDark = !htmlEl.classList.contains("dark");
+        applyTheme(nextDark);
+        localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+      });
+
+      // -------------------------------------------------------
+      // 2. Scroll Reveal & Active Section Highlighting
+      // -------------------------------------------------------
+      const reveals = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("in-view");
+          });
+        },
+        { threshold: 0.1 }
+      );
+      reveals.forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll("main section[id]");
+      const dotLinks = document.querySelectorAll(".section-dots a");
+      const navLinks = document.querySelectorAll(".nav-vertical-links a");
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            dotLinks.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            });
+            navLinks.forEach((a) => {
+              const href = a.getAttribute("href");
+              const isProject = id.startsWith("project") && href === "#project1";
+              a.classList.toggle("active", href === "#" + id || isProject);
+            });
+          });
+        },
+        { threshold: 0.35 }
+      );
+      sections.forEach((s) => sectionObserver.observe(s));
+
+      // -------------------------------------------------------
+      // 3. Multi-Domain SaaS Filter Tabs
+      // -------------------------------------------------------
+      const domainTabs = document.querySelectorAll(".domain-tab");
+      const domainCards = document.querySelectorAll("[data-domain-card]");
+      domainTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const selected = tab.getAttribute("data-domain");
+          domainTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          domainCards.forEach((card) => {
+            const match = selected === "all" || card.getAttribute("data-domain-card") === selected;
+            card.classList.toggle("is-hidden", !match);
+          });
+        });
+      });
+
+      // -------------------------------------------------------
+      // 4. Project Full Stories & 10 QA Case Studies Modal
+      // -------------------------------------------------------
+      const projectStories = {
+        "1": {
+          label: "// PROJECT 01 · APPTUNIX TECHNOLOGY",
+          title: "LogiBids — Bid-Based Logistics QA Story",
+          html: `
+            <p>Led QA across live Web, Android, iOS, and Admin apps for <strong>LogiBids</strong>, a competitive bid-based transport and goods logistics marketplace.</p>
+            <img
+              src="assets/logibids-preview.jpg"
+              alt="LogiBids mobile application preview"
+              style="width:100%;height:auto;border-radius:10px;border:1px solid var(--color-surface-border);"
+            />
+            <ul class="modal-list">
+              <li>Tested transport booking, competitive service provider bidding, offer acceptance, shared rides, and multi-drop route fare recalculation.</li>
+              <li>Verified Service Provider (SP) taxes, platform commissions, commission taxes, and loyalty point redemptions across bid tiers.</li>
+              <li>Cross-checked real-time synchronization between Customer apps, Driver/SP apps, and Admin configuration rules.</li>
+            </ul>
+            <p><strong>Explore Deep QA Docs:</strong>
+              <a href="https://niteshchandel.github.io/logibids-customer.html" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">7-Module Customer App QA Doc ↗</a> ·
+              <a href="https://niteshchandel.github.io/scheduled-taxi-ride.html" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Scheduled Taxi Ride Interactive Flow ↗</a>
+            </p>
+          `
+        },
+        "2": {
+          label: "// PROJECT 02 · APPTUNIX TECHNOLOGY",
+          title: "Geolah — Mobility & Logistics QA Story",
+          html: `
+            <p>Led end-to-end QA for <strong>Geolah</strong>, a B2B and B2C mobility and logistics platform spanning Passenger, Driver/Service Provider, Web, and Admin panels.</p>
+            <img
+              src="assets/geolah-slide-1.jpg"
+              alt="Geolah Book a Ride and Send a Parcel"
+              style="width:100%;height:auto;border-radius:10px;border:1px solid var(--color-surface-border);"
+            />
+            <ul class="modal-list">
+              <li>Validated immediate and scheduled rides, shared rides, delivery lifecycles, and vehicle rental workflows.</li>
+              <li>Built a pricing matrix verifying base fare, per-km/per-min rates, peak surge multipliers, waiting fees, and minimum fare thresholds.</li>
+              <li>Reconciled wallet, cash, and online payment transactions across Customer receipts, Driver payouts, and Admin ledger logs.</li>
+              <li>Verified fare-estimation and booking backend endpoints directly using Postman.</li>
+            </ul>
+            <p><strong>Live Platforms:</strong>
+              <a href="https://geolah.com/" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Website ↗</a> ·
+              <a href="https://play.google.com/store/apps/details?id=com.geolah&hl=en_IN" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Customer App (Google Play) ↗</a> ·
+              <a href="https://play.google.com/store/apps/details?id=com.drivers.geolah&hl=en_IN" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Driver App (Google Play) ↗</a>
+            </p>
+          `
+        },
+        "3": {
+          label: "// PROJECT 03 · CQLSYS TECHNOLOGY",
+          title: "UTG Web Application — E-Commerce QA Story",
+          html: `
+            <p>Owned sprint-by-sprint manual QA for the <strong>UTG</strong> e-commerce web application across multiple Agile release cycles.</p>
+            <ul class="modal-list">
+              <li>Authored and executed structured test cases directly in JIRA for 100% requirement-to-test traceability.</li>
+              <li>Executed Functional, Regression, Smoke, and Sanity testing each sprint against user story acceptance criteria.</li>
+              <li>Validated cart, checkout, promotional rules, and cross-browser UI behavior, driving root-cause defect verification before deployment.</li>
+            </ul>
+          `
+        },
+        "4": {
+          label: "// 10 REAL-WORLD QA CASE STUDIES",
+          title: "Multi-Tenant SaaS & Production QA Scenarios",
+          html: `
+            <p>Core production QA challenges solved across Food Delivery, Grocery, Ride-Hailing, Laundry, E-commerce, and Pharmacy:</p>
+            <ul class="modal-list">
+              <li><strong>01 · Mobility Pricing Engine:</strong> Complex taxi fare, surge window, waiting charge &amp; multi-drop calculation validation.</li>
+              <li><strong>02 · Fintech Checkout:</strong> Split wallet + online payment idempotency, network drop safety &amp; refund reversals.</li>
+              <li><strong>03 · Commerce Promotions:</strong> Promo codes, BOGO rules, loyalty point redemptions &amp; tax/delivery fee math.</li>
+              <li><strong>04 · Multi-Role Ecosystem:</strong> End-to-end state sync across Customer, Merchant, SP, Driver &amp; Admin.</li>
+              <li><strong>05 · Cross-Platform Parity:</strong> Android vs. iOS vs. Web functional and UI consistency checks.</li>
+              <li><strong>06 · Dynamic Admin Config:</strong> Validating live Admin rule toggles propagating immediately to client apps.</li>
+              <li><strong>07 · Logistics Lifecycle:</strong> Order placement, acceptance, dispatch, live tracking &amp; completion gates.</li>
+              <li><strong>08 · Release Safety:</strong> Targeted regression suites safeguarding existing modules after feature updates.</li>
+              <li><strong>09 · API Data Integrity:</strong> Postman request/response reconciliation against frontend UI values.</li>
+              <li><strong>10 · Negative &amp; Edge Cases:</strong> Invalid inputs, expired tokens, duplicate taps &amp; boundary conditions.</li>
+            </ul>
+          `
+        },
+        proof: {
+          label: "// VERIFIED QA ARTIFACTS (ANONYMIZED SAMPLES)",
+          title: "Real Test Cases & Production Bug Reports",
+          html: `
+            <p>
+              Selected anonymized artifacts from production QA suites across Ride-Hailing,
+              Fintech Wallet, Multi-Tenant SaaS (Food / Grocery / E-commerce), Consumer Mobile Apps,
+              and AI Voice Assistant workflows.
+            </p>
+            <div class="proof-tabs" role="tablist">
+              <button type="button" class="proof-tab active" data-proof-pane="tcs">Structured Test Cases (714+)</button>
+              <button type="button" class="proof-tab" data-proof-pane="bugs">Production Bug Reports (1,000+)</button>
+            </div>
+
+            <div class="proof-pane active" data-proof-panel="tcs">
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">TC004 · Ride Cancellation Fee Engine</span>
+                  <span class="proof-badge pass">Pass</span>
+                </div>
+                <div class="proof-title">Transport Immediate (Prepaid) — Cancellation after driver travelled 0.5 km</div>
+                <div class="proof-rows">
+                  <span><strong>Steps:</strong> Book prepaid immediate ride → Driver starts pickup (0.5 km) → User cancels.</span>
+                  <span><strong>Expected vs Actual:</strong> Fee = Base $2.00 + ($0.50 × 0.5 km) = $2.25; remainder refunded to wallet. Validated exact deduction.</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">TC058 · Cash Mode Negative Wallet Ledger</span>
+                  <span class="proof-badge pass">Pass</span>
+                </div>
+                <div class="proof-title">Cash Payment Mode — Insufficient wallet balance deduction &amp; arrears block</div>
+                <div class="proof-rows">
+                  <span><strong>Steps:</strong> Wallet balance $5 → Trigger $20 cancellation penalty on cash ride.</span>
+                  <span><strong>Expected vs Actual:</strong> Wallet settles to -$15.00 negative balance and blocks next booking until dues are cleared.</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">TC071 · Admin Config Boundary Failure</span>
+                  <span class="proof-badge fail">Caught Defect</span>
+                </div>
+                <div class="proof-title">Admin Cancellation Percentage &gt; 100% or Negative Input Validation</div>
+                <div class="proof-rows">
+                  <span><strong>Steps:</strong> Configure Admin cancellation % to 150% or -10% → Cancel scheduled ride.</span>
+                  <span><strong>Actual Caught:</strong> Missing range guard accepted 150%, producing cancellation fee &gt; fare and a negative refund.</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">TC136 &amp; TC291 · Payment Idempotency &amp; Subscription</span>
+                  <span class="proof-badge fail">Caught Defect</span>
+                </div>
+                <div class="proof-title">Duplicate charge on refresh &amp; deleting last active payment method</div>
+                <div class="proof-rows">
+                  <span><strong>Actual Caught:</strong> Refreshing mid-payment triggered double charge (TC136), and removing the sole active card on an ongoing subscription bypassed warning check (TC291).</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">TC170 &amp; TC196 · Security Input Sanitization</span>
+                  <span class="proof-badge critical">Security Caught</span>
+                </div>
+                <div class="proof-title">SQL Injection in promo code &amp; reflected XSS in category search</div>
+                <div class="proof-rows">
+                  <span><strong>Actual Caught:</strong> <code>DROP TABLE</code> crashed promo handler and <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> executed in search; flagged pre-release for strict server-side sanitization.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="proof-pane" data-proof-panel="bugs">
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">LOGIBIDS · USER #134</span>
+                  <span class="proof-badge fixed">Fixed &amp; Verified</span>
+                </div>
+                <div class="proof-title">Enquiry Detail — Incorrect tax tooltip label &amp; typography collision</div>
+                <div class="proof-rows">
+                  <span><strong>Actual:</strong> Clicking the tax info icon showed "logibids service charge" instead of "logibids TAX", while "above including detail" overlapped total payable amount.</span>
+                  <span><strong>Resolution:</strong> Verified updated copy and iOS-matched vertical spacing across User builds.</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">SAAS MERCHANT #96</span>
+                  <span class="proof-badge critical">High Priority</span>
+                </div>
+                <div class="proof-title">Edit Inventory — Negative stock (-5) accepted alongside Purchase Limit (999)</div>
+                <div class="proof-rows">
+                  <span><strong>Steps:</strong> Edit Inventory → Enter Stock -5 &amp; Purchase Limit 999 → Save.</span>
+                  <span><strong>Actual:</strong> Stock clamped to 0 (Out of Stock), yet Purchase Limit 999 saved with zero cross-field validation error.</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">SAAS MERCHANT #101–103</span>
+                  <span class="proof-badge critical">Blocker Repro</span>
+                </div>
+                <div class="proof-title">Operating Hours — Infinite "Saving..." hang &amp; overlapping/inverted slots</div>
+                <div class="proof-rows">
+                  <span><strong>Actual:</strong> Update stalled on "Saving..." indefinitely; duplicate 08:00–20:00 slots and start-after-end times (14:00 to 12:00) were saved without inline guard.</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">SAAS MERCHANT #93 &amp; #100</span>
+                  <span class="proof-badge fail">Validation Gap</span>
+                </div>
+                <div class="proof-title">Negative Selling Price (-50) &amp; Coupon Per-Day vs Use-Limit bypass</div>
+                <div class="proof-rows">
+                  <span><strong>Actual:</strong> Product creation accepted Selling Price -50 with no &gt; 0 validation; Coupon Per-Day Limit 5 &amp; Use Limit 9999 lacked cross-check rules.</span>
+                </div>
+              </div>
+
+              <div class="proof-card">
+                <div class="proof-card-head">
+                  <span class="proof-id">AI VOICE ASSISTANT #15–16</span>
+                  <span class="proof-badge fixed">Fixed &amp; Verified</span>
+                </div>
+                <div class="proof-title">Multilingual locale drift (English → Hindi/Arabic mismatch) &amp; Mic reset</div>
+                <div class="proof-rows">
+                  <span><strong>Actual:</strong> Assistant replied in Hindi despite English preference, failed Arabic locale output (#16), and required manual mic re-enable after every turn (#15).</span>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      };
+
+      const storyModal = document.getElementById("storyModal");
+      const storyIndex = document.getElementById("storyIndex");
+      const storyTitle = document.getElementById("storyTitle");
+      const storyBody = document.getElementById("storyBody");
+      const closeStoryBtn = document.getElementById("closeStoryBtn");
+
+      document.querySelectorAll(".open-story-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-project");
+          const story = projectStories[id];
+          if (!story) return;
+          storyIndex.textContent = story.label;
+          storyTitle.textContent = story.title;
+          storyBody.innerHTML = story.html;
+          storyBody.querySelectorAll(".proof-tab").forEach((tab) => {
+            tab.addEventListener("click", () => {
+              const target = tab.getAttribute("data-proof-pane");
+              storyBody.querySelectorAll(".proof-tab").forEach((t) => t.classList.remove("active"));
+              storyBody.querySelectorAll(".proof-pane").forEach((p) => {
+                p.classList.toggle("active", p.getAttribute("data-proof-panel") === target);
+              });
+              tab.classList.add("active");
+            });
+          });
+          storyModal.classList.add("open");
+        });
+      });
+
+      closeStoryBtn.addEventListener("click", () => storyModal.classList.remove("open"));
+      storyModal.addEventListener("click", (e) => {
+        if (e.target === storyModal) storyModal.classList.remove("open");
+      });
+
+      // -------------------------------------------------------
+      // 5. Contact Modal (mailto draft) & Copy Email
+      // -------------------------------------------------------
+      const contactModal = document.getElementById("contactModal");
+      const openContactBtn = document.getElementById("openContactBtn");
+      const closeContactBtn = document.getElementById("closeContactBtn");
+      const contactForm = document.getElementById("contactForm");
+      const contactStatus = document.getElementById("contactFormStatus");
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+
+      openContactBtn.addEventListener("click", () => contactModal.classList.add("open"));
+      closeContactBtn.addEventListener("click", () => contactModal.classList.remove("open"));
+      contactModal.addEventListener("click", (e) => {
+        if (e.target === contactModal) contactModal.classList.remove("open");
+      });
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const message = document.getElementById("senderMessage").value.trim();
+        if (!name || !email || !message) {
+          contactStatus.style.display = "block";
+          contactStatus.textContent = "Please fill in your name, email, and message.";
+          return;
+        }
+        const subject = encodeURIComponent("Portfolio Inquiry from " + name);
+        const body = encodeURIComponent(
+          "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+        );
+        window.location.href = "mailto:nchandel100@gmail.com?subject=" + subject + "&body=" + body;
+        contactStatus.style.display = "block";
+        contactStatus.textContent = "Opening your default email client with a pre-filled draft to nchandel100@gmail.com.";
+      });
+
+      copyEmailBtn.addEventListener("click", async () => {
+        const email = copyEmailBtn.getAttribute("data-email");
+        try {
+          await navigator.clipboard.writeText(email);
+          const original = copyEmailBtn.textContent;
+          copyEmailBtn.textContent = "Copied!";
+          setTimeout(() => (copyEmailBtn.textContent = original), 1600);
+        } catch {
+          window.location.href = "mailto:" + email;
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          storyModal.classList.remove("open");
+          contactModal.classList.remove("open");
+        }
+      });
+
+      // -------------------------------------------------------
+      // 6. Project Swipe Sliders (3-second delay + touch/drag)
+      // -------------------------------------------------------
+      function initProjectSlider(slider) {
+        const slidesTrack = slider.querySelector(".project-slides");
+        const prevBtn = slider.querySelector(".slider-btn.prev");
+        const nextBtn = slider.querySelector(".slider-btn.next");
+        const dots = slider.querySelectorAll(".slider-dot");
+        if (!slidesTrack || dots.length === 0) return;
+
+        let slideIdx = 0;
+        const totalSlides = dots.length;
+        let autoTimer = null;
+        let dragStartX = null;
+
+        function goToSlide(idx) {
+          slideIdx = (idx + totalSlides) % totalSlides;
+          slidesTrack.style.transform = "translateX(-" + slideIdx * 100 + "%)";
+          dots.forEach((dot, i) => dot.classList.toggle("active", i === slideIdx));
+        }
+
+        function resetAutoSlide() {
+          if (autoTimer) clearInterval(autoTimer);
+          autoTimer = setInterval(() => goToSlide(slideIdx + 1), 3000);
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", () => {
+            goToSlide(slideIdx - 1);
+            resetAutoSlide();
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            goToSlide(slideIdx + 1);
+            resetAutoSlide();
+          });
+        }
+
+        dots.forEach((dot, i) => {
+          dot.addEventListener("click", () => {
+            goToSlide(i);
+            resetAutoSlide();
+          });
+        });
+
+        slider.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          dragStartX = e.clientX;
+        });
+
+        slider.addEventListener("pointerup", (e) => {
+          if (dragStartX === null) return;
+          const diff = e.clientX - dragStartX;
+          dragStartX = null;
+          if (Math.abs(diff) > 35) {
+            goToSlide(diff < 0 ? slideIdx + 1 : slideIdx - 1);
+            resetAutoSlide();
+          }
+        });
+
+        slider.addEventListener("pointercancel", () => {
+          dragStartX = null;
+        });
+
+        slider.addEventListener("mouseenter", () => {
+          if (autoTimer) clearInterval(autoTimer);
+        });
+
+        slider.addEventListener("mouseleave", resetAutoSlide);
+
+        resetAutoSlide();
+      }
+
+      document.querySelectorAll("[data-project-slider]").forEach(initProjectSlider);
+
+      // Clone marquee icons once in JS so the seamless loop stays DRY
+      const techTrack = document.getElementById("techMarqueeTrack");
+      if (techTrack) {
+        techTrack.innerHTML += techTrack.innerHTML;
+      }
+    })();
+  </script>
 </body>
 </html>
