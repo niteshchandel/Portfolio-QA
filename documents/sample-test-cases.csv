@@ -1,0 +1,11 @@
+TC ID,Module,Scenario,Steps,Expected Result,Priority
+QA-001,Authentication,Sign up with valid details,"Open sign up; enter valid details; submit","Account is created and the next configured verification step is shown",High
+QA-002,Authentication,Submit with required fields empty,"Open sign up; leave required fields blank; submit","Required-field validation is displayed and account is not created",High
+QA-003,Cart,Update item quantity,"Add an item; increase and decrease its quantity","Quantity and cart subtotal update correctly",High
+QA-004,Checkout,Apply a valid promo code,"Add eligible items; enter a valid promo code; apply","Discount is calculated according to the configured promotion rules",High
+QA-005,Checkout,Apply an invalid or expired promo code,"Enter an invalid or expired code; apply","A clear validation message is displayed and no unintended discount is applied",Medium
+QA-006,Checkout,Verify tax calculation,"Proceed to checkout with taxable items","Tax is calculated using the configured tax rules and displayed in the order summary",High
+QA-007,Checkout,Redeem loyalty points within the allowed limit,"Select an eligible redemption amount; review the total","Redemption respects minimums, maximums and configured eligibility rules",High
+QA-008,Order,Verify successful order placement,"Complete checkout using a supported payment method","Order is created once and confirmation details match the final payable amount",High
+QA-009,Order,Handle payment failure,"Attempt checkout with a payment method that returns a failure","Failure is communicated and no incorrectly paid order is created",High
+QA-010,Order Details,Verify order summary,"Open a placed order; compare item, discount, tax and payment details","Order details match the values confirmed at checkout",High
