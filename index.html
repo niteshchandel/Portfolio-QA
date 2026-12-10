@@ -395,8 +395,15 @@
     }
 
     .btn-ghost {
-      background: transparent;
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-border);
       color: var(--color-header);
+      justify-content: center;
+    }
+
+    .cv-fixed .btn-ghost {
+      background: transparent;
+      border: none;
       min-width: 12.5rem;
       justify-content: flex-end;
     }
@@ -454,6 +461,16 @@
     /* =========================================================
        1. HERO SECTION (#home)
        ========================================================= */
+    .hero-inner,
+    .project-info,
+    .project-preview,
+    .domain-card,
+    .skill-box,
+    .timeline-row > *,
+    .contact-grid > * {
+      min-width: 0;
+    }
+
     .hero-inner {
       width: 100%;
       max-width: 56rem;
@@ -1759,51 +1776,467 @@
       }
 
       .socials-fixed {
-        left: 1.25rem;
+        left: 1rem;
         right: auto;
-        bottom: 1.15rem;
+        bottom: max(0.85rem, env(safe-area-inset-bottom));
         flex-direction: row;
-        gap: 0.65rem;
+        gap: 0.55rem;
         padding: 0.3rem 0.55rem;
         border-radius: 9999px;
-        background: var(--color-surface);
+        background: color-mix(in srgb, var(--color-primary) 88%, transparent);
         border: 1px solid var(--color-surface-border);
-        backdrop-filter: blur(8px);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       }
 
       .theme-toggle-fixed {
         left: auto;
-        right: 1.25rem;
-        bottom: 1.15rem;
+        right: 1rem;
+        bottom: max(0.85rem, env(safe-area-inset-bottom));
+        height: 46px;
+        padding: 0 0.9rem;
+        background: color-mix(in srgb, var(--color-primary) 88%, transparent);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       }
 
       footer {
-        padding-bottom: 5rem;
+        padding-bottom: 5.5rem;
       }
     }
 
     @media (max-width: 640px) {
-      .section-screen,
-      .section-block,
-      #home.section-screen {
-        padding: 4.75rem 1.15rem 2.5rem;
+      .nav-mobile {
+        top: 0.65rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        padding: 0.45rem 0.8rem;
+        gap: 0.5rem;
       }
 
-      .domains-grid {
-        grid-template-columns: 1fr;
+      .nav-mobile .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 0.8rem;
       }
 
       .nav-mobile-links {
-        gap: 0.52rem;
+        gap: 0.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-mobile-links::-webkit-scrollbar {
+        display: none;
       }
 
       .nav-mobile-links a {
         font-size: 0.64rem;
         letter-spacing: 0.05em;
+        white-space: nowrap;
+        padding: 0.25rem 0.1rem;
+      }
+
+      .section-screen,
+      .section-block,
+      #home.section-screen {
+        padding: 4.5rem 1rem 2.25rem;
+      }
+
+      .section-heading {
+        font-size: clamp(1.65rem, 7vw, 2rem);
+      }
+
+      .section-sub {
+        font-size: 0.92rem;
+        margin-bottom: 1.65rem;
+      }
+
+      .availability-badge {
+        font-size: 0.74rem;
+        padding: 0.34rem 0.72rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-name {
+        font-size: 1.15rem;
+        letter-spacing: 0.09em;
+      }
+
+      .hero-title {
+        font-size: clamp(1.95rem, 8.4vw, 2.45rem);
+        line-height: 1.15;
+        min-height: 2.35em;
+        gap: 0 0.26em;
+      }
+
+      .hero-tagline {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        margin-top: 1rem;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+        gap: 0.65rem;
+        margin-top: 1.35rem;
+        padding-top: 1rem;
+      }
+
+      .hero-stat-item {
+        padding: 0.65rem 0.75rem;
+        border-radius: 10px;
+        border: 1px solid var(--color-surface-border);
+        background: var(--color-surface);
+      }
+
+      .hero-stat-item strong {
+        font-size: 1.08rem;
+      }
+
+      .hero-stat-item span {
+        font-size: 0.75rem;
+        line-height: 1.3;
+        display: block;
+      }
+
+      .hero-actions {
+        margin-top: 1.45rem;
+        gap: 0.75rem;
+      }
+
+      .marquee-wrap {
+        margin-top: 1.25rem;
+        padding: 0.25rem 0 1rem;
+      }
+
+      .marquee-track {
+        gap: 1.3rem;
+      }
+
+      .tech-icon-item {
+        width: 38px;
+        height: 38px;
+      }
+
+      .tech-icon-item svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .project-grid {
+        gap: 1.65rem;
+      }
+
+      .project-index {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.15rem 0.65rem;
+        font-size: 1.05rem;
+        margin-bottom: 0.7rem;
+      }
+
+      .project-index .company-tag {
+        margin-left: 0;
+        font-size: 0.8rem;
+      }
+
+      .project-header {
+        gap: 0.8rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .project-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+      }
+
+      .project-title {
+        font-size: clamp(1.5rem, 6.8vw, 1.9rem);
+      }
+
+      .project-domain-line {
+        font-size: 0.82rem;
+      }
+
+      .project-desc {
+        font-size: 0.94rem;
+        line-height: 1.62;
+      }
+
+      .project-pills {
+        gap: 0.45rem;
+        margin: 1.05rem 0 1.3rem;
+      }
+
+      .pill {
+        font-size: 0.78rem;
+        padding: 0.26rem 0.72rem;
+        border-width: 1.5px;
+      }
+
+      .project-actions {
+        gap: 0.75rem;
+      }
+
+      .project-preview {
+        padding: 0.82rem;
+        border-radius: 14px;
+      }
+
+      .preview-browser-bar {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .preview-badge {
+        font-size: 0.68rem;
+      }
+
+      .slider-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .qa-scope-box {
+        gap: 0.7rem;
+      }
+
+      .qa-scope-group {
+        padding: 0.75rem 0.85rem;
+      }
+
+      .qa-scope-group ul {
+        font-size: 0.83rem;
+      }
+
+      .domain-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .domain-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .domain-tab {
+        flex-shrink: 0;
+        font-size: 0.8rem;
+        padding: 0.44rem 0.88rem;
+      }
+
+      .domains-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .domain-card {
+        padding: 1.05rem;
+      }
+
+      .skills-grid {
+        gap: 1rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .skill-box {
+        padding: 1.05rem;
+      }
+
+      .skill-box-head {
+        flex-wrap: wrap;
+        margin-bottom: 0.8rem;
+      }
+
+      .skill-chips {
+        gap: 0.45rem;
+      }
+
+      .skill-chips span {
+        font-size: 0.76rem;
+        padding: 0.28rem 0.68rem;
+        border-width: 1.5px;
+      }
+
+      .case-studies-banner {
+        padding: 1.15rem;
+        gap: 1rem;
+      }
+
+      .case-studies-banner h3 {
+        font-size: 1.12rem;
+      }
+
+      .case-studies-banner p {
+        font-size: 0.88rem;
+      }
+
+      .case-studies-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .timeline-list {
+        margin-left: 0.25rem;
+        padding-left: 1.35rem;
+        gap: 1.85rem;
+      }
+
+      .timeline-node {
+        left: -1.86rem;
+        width: 14px;
+        height: 14px;
+        border-width: 3px;
+      }
+
+      .timeline-row {
+        gap: 1.15rem;
+      }
+
+      .timeline-desc {
+        font-size: 0.9rem;
+      }
+
+      .timeline-bullets {
+        font-size: 0.85rem;
+      }
+
+      .contact-grid {
+        gap: 1.75rem;
+      }
+
+      .portrait-card {
+        padding: 1.35rem 1.15rem;
+      }
+
+      .portrait-monogram {
+        width: 58px;
+        height: 58px;
+        font-size: 1.45rem;
+        border-radius: 13px;
+        margin-bottom: 0.95rem;
+      }
+
+      .portrait-meta div {
+        flex-wrap: wrap;
+        gap: 0.2rem 0.75rem;
+      }
+
+      .contact-title {
+        font-size: 1.7rem;
+      }
+
+      .contact-bio {
+        font-size: 0.94rem;
+      }
+
+      .direct-links {
+        gap: 0.55rem;
+        margin: 1rem 0 1.25rem;
+      }
+
+      .direct-pill {
+        width: 100%;
+        text-align: center;
+        font-size: 0.8rem;
+        padding: 0.5rem 0.75rem;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-actions {
+        gap: 0.75rem;
       }
 
       .btn-chamfer {
         width: 100%;
+        min-width: 0;
+        padding: 0.72rem 1rem;
+        font-size: 0.92rem;
+      }
+
+      .modal-backdrop {
+        padding: 0.65rem;
+      }
+
+      .modal-panel {
+        padding: 1.3rem 1.05rem;
+        max-height: 90dvh;
+        border-radius: 14px;
+      }
+
+      .modal-close {
+        top: 0.85rem;
+        right: 0.85rem;
+        width: 34px;
+        height: 34px;
+      }
+
+      .modal-heading {
+        font-size: 1.25rem;
+        padding-right: 2.3rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .modal-body {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .proof-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.45rem;
+      }
+
+      .proof-tab {
+        font-size: 0.7rem;
+        padding: 0.48rem 0.45rem;
+        text-align: center;
+      }
+
+      .proof-card {
+        padding: 0.82rem 0.85rem;
+      }
+
+      .proof-rows {
+        font-size: 0.82rem;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-mobile-links {
+        gap: 0.42rem;
+      }
+
+      .nav-mobile-links a {
+        font-size: 0.59rem;
+        letter-spacing: 0.03em;
+      }
+
+      .socials-fixed a {
+        width: 32px;
+        height: 32px;
+      }
+
+      .theme-toggle-fixed {
+        height: 40px;
+        padding: 0 0.72rem;
+        font-size: 0.76rem;
       }
     }
   </style>
