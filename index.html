@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/portfolio.css" />
+  <link rel="stylesheet" href="css/portfolio.css?v=20261211b" />
 </head>
 <body>
   <!-- Ambient Aurora + Dotted Grid Backgrounds -->
@@ -1144,50 +1144,17 @@
   </div>
 
   <!-- =========================================================
-       CONTACT FORM MODAL (Direct Email Delivery + Fallback)
+       CONTACT US MODAL (Redesigned Split UI — Auto-opens on URL load + Button)
        ========================================================= -->
   <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-    <div class="modal-panel">
+    <div class="modal-panel contact-panel-pro">
       <button id="closeContactBtn" class="modal-close" type="button" aria-label="Close contact form">&times;</button>
-      <p class="modal-label">// CONTACT NITESH KUMAR</p>
-      <h3 id="contactModalTitle" class="modal-heading">Send a Quick Message</h3>
-      <form id="contactForm" class="contact-form">
-        <label>
-          Your Name
-          <input type="text" id="senderName" name="name" placeholder="e.g., Priya Sharma" required />
-        </label>
-        <label>
-          Your Email
-          <input type="email" id="senderEmail" name="email" placeholder="e.g., hiring@company.com" required />
-        </label>
-        <label>
-          Message
-          <textarea
-            id="senderMessage"
-            name="message"
-            rows="4"
-            placeholder="Tell me about the QA role, product domain, or collaboration..."
-            required
-          ></textarea>
-        </label>
-        <button type="submit" id="contactSubmitBtn" class="btn-chamfer btn-primary"><span>Send Message ↗</span></button>
-        <p id="contactFormStatus" class="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       VISITOR CONTACT POPUP (Auto-opens on every portfolio load)
-       ========================================================= -->
-  <div id="visitorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="visitorModalTitle">
-    <div class="modal-panel visitor-panel-pro">
-      <button id="closeVisitorBtn" class="modal-close" type="button" aria-label="Close popup">&times;</button>
       <div class="visitor-split">
         <!-- Left Brand & Trust Column -->
         <div class="visitor-aside">
           <div class="visitor-status-pill">
             <span class="availability-dot" aria-hidden="true"></span>
-            <span>AVAILABLE FOR QA ROLES &amp; PROJECTS</span>
+            <span>OPEN FOR QA ROLES &amp; PROJECTS</span>
           </div>
 
           <div class="visitor-profile-row">
@@ -1198,17 +1165,17 @@
             </div>
           </div>
 
-          <h3 id="visitorModalTitle" class="visitor-aside-title">
-            Let's ship <span class="visitor-accent">reliable, bug-free</span> releases.
+          <h3 class="visitor-aside-title">
+            Let's ship <span class="visitor-accent">bug-free, reliable</span> software.
           </h3>
           <p class="visitor-aside-copy">
-            Exploring my portfolio for a QA role, product audit, or freelance testing? Drop your email and I'll reply directly.
+            Hiring for Senior QA, API/Pricing validation, or multi-platform testing? Send a quick message and I'll reply within 24 hours.
           </p>
 
           <ul class="visitor-highlights">
             <li>Web, Android, iOS &amp; Admin Panel End-to-End QA</li>
             <li>Postman API, Fare Engines &amp; Payment Gateways</li>
-            <li>Direct response within 24 hours</li>
+            <li>Direct delivery to nchandel100@gmail.com</li>
           </ul>
 
           <div class="visitor-quick-links">
@@ -1219,49 +1186,50 @@
 
         <!-- Right Interactive Form Column -->
         <div class="visitor-form-col">
-          <p class="modal-label">// QUICK CONNECT</p>
-          <h4 class="visitor-form-heading">Start a Conversation</h4>
+          <p class="modal-label contact-accent-label">// CONTACT NITESH KUMAR</p>
+          <h3 id="contactModalTitle" class="visitor-form-heading">Send a Quick Message</h3>
           <p class="visitor-subtitle">
-            Choose a topic or just leave your email — no long forms required.
+            Pick a topic and drop your message — I'll get back to you directly.
           </p>
 
-          <div class="intent-chips" id="visitorIntentChips" role="radiogroup" aria-label="Inquiry topic">
+          <div class="intent-chips" id="contactIntentChips" role="radiogroup" aria-label="Inquiry topic">
             <button type="button" class="intent-chip active" data-intent="Hiring / QA Role" role="radio" aria-checked="true">Hiring / QA Role</button>
-            <button type="button" class="intent-chip" data-intent="Project / Freelance QA" role="radio" aria-checked="false">Project QA</button>
+            <button type="button" class="intent-chip" data-intent="Project QA" role="radio" aria-checked="false">Project QA</button>
             <button type="button" class="intent-chip" data-intent="Collaboration" role="radio" aria-checked="false">Collaboration</button>
           </div>
 
-          <form id="visitorForm" class="contact-form">
+          <form id="contactForm" class="contact-form">
             <label>
-              Work or Personal Email *
-              <input type="email" id="visitorEmail" name="email" placeholder="you@company.com" required />
+              Your Name *
+              <input type="text" id="senderName" name="name" placeholder="e.g., Jack Reacher" required />
             </label>
             <label>
-              Name &amp; Company (optional)
-              <input type="text" id="visitorName" name="name" placeholder="e.g., Priya Sharma · Acme Tech" />
+              Your Email *
+              <input type="email" id="senderEmail" name="email" placeholder="e.g., jack.reacher@company.com" required />
             </label>
             <label>
-              Quick Note (optional)
+              Message *
               <textarea
-                id="visitorNote"
-                name="note"
-                rows="2"
-                placeholder="Role, product link, or best time to connect..."
+                id="senderMessage"
+                name="message"
+                rows="3"
+                placeholder="Tell me about the QA role, product domain, or collaboration..."
+                required
               ></textarea>
             </label>
             <div class="visitor-actions">
-              <button type="submit" id="visitorSubmitBtn" class="btn-chamfer btn-primary">
-                <span>Send &amp; Connect ↗</span>
+              <button type="submit" id="contactSubmitBtn" class="btn-pro-cta">
+                <span>Send Message ↗</span>
               </button>
-              <button type="button" id="skipVisitorBtn" class="visitor-skip">Maybe later</button>
+              <button type="button" id="skipContactBtn" class="visitor-skip">Maybe later</button>
             </div>
-            <p id="visitorFormStatus" class="form-status" role="status" aria-live="polite"></p>
+            <p id="contactFormStatus" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="js/portfolio.js"></script>
+  <script src="js/portfolio.js?v=20261211b"></script>
 </body>
 </html>

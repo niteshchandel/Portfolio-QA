@@ -574,106 +574,52 @@
   const contactModal = document.getElementById("contactModal");
   const openContactBtn = document.getElementById("openContactBtn");
   const closeContactBtn = document.getElementById("closeContactBtn");
+  const skipContactBtn = document.getElementById("skipContactBtn");
   const contactForm = document.getElementById("contactForm");
   const contactSubmitBtn = document.getElementById("contactSubmitBtn");
   const contactStatus = document.getElementById("contactFormStatus");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
+  const contactIntentChips = document.querySelectorAll("#contactIntentChips .intent-chip");
+  let selectedContactIntent = "Hiring / QA Role";
 
-  const visitorModal = document.getElementById("visitorModal");
-  const closeVisitorBtn = document.getElementById("closeVisitorBtn");
-  const skipVisitorBtn = document.getElementById("skipVisitorBtn");
-  const visitorForm = document.getElementById("visitorForm");
-  const visitorSubmitBtn = document.getElementById("visitorSubmitBtn");
-  const visitorStatus = document.getElementById("visitorFormStatus");
-  const visitorIntentChips = document.querySelectorAll("#visitorIntentChips .intent-chip");
-  let selectedVisitorIntent = "Hiring / QA Role";
-
-  function dismissVisitorModal() {
-    if (!visitorModal) return;
-    visitorModal.classList.remove("open");
+  function openContactModal() {
+    if (!contactModal) return;
+    contactModal.classList.add("open");
   }
 
-  openContactBtn.addEventListener("click", () => contactModal.classList.add("open"));
-  closeContactBtn.addEventListener("click", () => contactModal.classList.remove("open"));
-  contactModal.addEventListener("click", (e) => {
-    if (e.target === contactModal) contactModal.classList.remove("open");
+  function closeContactModal() {
+    if (!contactModal) return;
+    contactModal.classList.remove("open");
+  }
+
+  openContactBtn?.addEventListener("click", openContactModal);
+  closeContactBtn?.addEventListener("click", closeContactModal);
+  skipContactBtn?.addEventListener("click", closeContactModal);
+  contactModal?.addEventListener("click", (e) => {
+    if (e.target === contactModal) closeContactModal();
   });
 
-  if (visitorModal) {
-    closeVisitorBtn.addEventListener("click", dismissVisitorModal);
-    skipVisitorBtn.addEventListener("click", dismissVisitorModal);
-    visitorModal.addEventListener("click", (e) => {
-      if (e.target === visitorModal) dismissVisitorModal();
-    });
-
-    visitorIntentChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        selectedVisitorIntent = chip.getAttribute("data-intent") || "Hiring / QA Role";
-        visitorIntentChips.forEach((c) => {
-          const isCurrent = c === chip;
-          c.classList.toggle("active", isCurrent);
-          c.setAttribute("aria-checked", String(isCurrent));
-        });
+  contactIntentChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      selectedContactIntent = chip.getAttribute("data-intent") || "Hiring / QA Role";
+      contactIntentChips.forEach((c) => {
+        const isCurrent = c === chip;
+        c.classList.toggle("active", isCurrent);
+        c.setAttribute("aria-checked", String(isCurrent));
       });
     });
+  });
 
-    // Always show Contact / Quick Connect popup on every portfolio URL open
+  // Always show the redesigned Contact Us popup every time anyone opens the portfolio URL
+  if (contactModal) {
     setTimeout(() => {
-      if (
-        !storyModal.classList.contains("open") &&
-        !contactModal.classList.contains("open")
-      ) {
-        visitorModal.classList.add("open");
+      if (!storyModal?.classList.contains("open")) {
+        openContactModal();
       }
-    }, 1200);
-
-    visitorForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const email = document.getElementById("visitorEmail").value.trim();
-      const name = document.getElementById("visitorName").value.trim();
-      const note = document.getElementById("visitorNote")?.value.trim() || "";
-
-      if (!EMAIL_REGEX.test(email)) {
-        setFormStatus(visitorStatus, "Please enter a valid email address.", true);
-        return;
-      }
-
-      const fallbackSubject = encodeURIComponent(
-        `[${selectedVisitorIntent}] Portfolio Connect` + (name ? " - " + name : "")
-      );
-      const fallbackBody = encodeURIComponent(
-        `Topic: ${selectedVisitorIntent}\nVisitor Email: ${email}` +
-          (name ? `\nName/Company: ${name}` : "") +
-          (note ? `\nNote: ${note}` : "")
-      );
-      const mailtoFallback =
-        "mailto:" + PORTFOLIO_EMAIL + "?subject=" + fallbackSubject + "&body=" + fallbackBody;
-
-      await submitPortfolioForm({
-        form: visitorForm,
-        submitBtn: visitorSubmitBtn,
-        statusEl: visitorStatus,
-        pendingText: "Sending your details...",
-        successText: "Thanks! Your details have been sent to Nitesh. I'll reply within 24 hours.",
-        payload: {
-          subject: `[${selectedVisitorIntent}] Portfolio Visitor: ${email}`,
-          name: name || "Portfolio Visitor",
-          email,
-          message:
-            `Topic: ${selectedVisitorIntent}\n` +
-            (note
-              ? `Note: ${note}`
-              : "A visitor viewed your portfolio and shared their email so you can reach out."),
-          source: "Visitor Quick Connect Popup"
-        },
-        mailtoFallback,
-        onSuccess: () => setTimeout(() => visitorModal.classList.remove("open"), 1800)
-      });
-    });
+    }, 650);
   }
 
-  contactForm.addEventListener("submit", async (e) => {
+  contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const name = document.getElementById("senderName").value.trim();
@@ -688,9 +634,9 @@
       return;
     }
 
-    const subject = encodeURIComponent("Portfolio Inquiry from " + name);
+    const subject = encodeURIComponent(`[${selectedContactIntent}] Portfolio Inquiry from ${name}`);
     const body = encodeURIComponent(
-      "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+      `Topic: ${selectedContactIntent}\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     );
     const mailtoFallback = "mailto:" + PORTFOLIO_EMAIL + "?subject=" + subject + "&body=" + body;
 
@@ -701,17 +647,18 @@
       pendingText: "Sending message...",
       successText: "Message sent! Nitesh received your email and will reply shortly.",
       payload: {
-        subject: "Portfolio Inquiry from " + name,
+        subject: `[${selectedContactIntent}] Portfolio Inquiry from ${name}`,
         name,
         email,
-        message,
-        source: "Contact Modal Form"
+        message: `Topic: ${selectedContactIntent}\n\n${message}`,
+        source: "Contact Popup Modal"
       },
-      mailtoFallback
+      mailtoFallback,
+      onSuccess: () => setTimeout(closeContactModal, 1800)
     });
   });
 
-  copyEmailBtn.addEventListener("click", async () => {
+  copyEmailBtn?.addEventListener("click", async () => {
     const email = copyEmailBtn.getAttribute("data-email");
     try {
       await navigator.clipboard.writeText(email);
@@ -725,11 +672,8 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      storyModal.classList.remove("open");
-      contactModal.classList.remove("open");
-      if (visitorModal && visitorModal.classList.contains("open")) {
-        dismissVisitorModal();
-      }
+      storyModal?.classList.remove("open");
+      closeContactModal();
     }
   });
 
