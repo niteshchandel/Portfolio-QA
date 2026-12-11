@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#080c14" />
   <meta
     name="description"
-    content="LogiBids Fare &amp; Pricing QA Strategy — Risk-based testing approach, 3-way API/Admin/App reconciliation, boundary traps, and live QA oracle simulators for Immediate, Shared, Drop-off &amp; Bidding flows by Nitesh Kumar."
+    content="LogiBids Fare &amp; Pricing QA Strategy — Risk-based test strategy, boundary value analysis, stateful multi-rider testing, 3-way Postman API/Admin/App reconciliation, and defect prevention by Nitesh Kumar."
   />
   <meta name="author" content="Nitesh Kumar" />
   <title>LogiBids Fare &amp; Pricing QA Strategy — Immediate, Shared, Drop &amp; Bid | Nitesh Kumar</title>
@@ -28,7 +28,7 @@
 
   <!-- Sticky Navigation -->
   <header class="site-header" id="top">
-    <nav class="nav shell" aria-label="Fare Logic documentation navigation">
+    <nav class="nav shell" aria-label="Fare QA Strategy navigation">
       <a class="brand" href="index.html" aria-label="Back to Nitesh Kumar Portfolio">
         <span class="brand-mark">NK</span>
         <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
@@ -46,10 +46,10 @@
 
       <div class="nav-links" id="navLinks">
         <a href="#overview">Overview</a>
-        <a href="#immediate-ride">Immediate Ride</a>
-        <a href="#shared-ride">Shared Ride</a>
-        <a href="#drop-fare">Drop Fare</a>
-        <a href="#bidding-flow">Bidding Flow</a>
+        <a href="#immediate-ride">Immediate Ride QA</a>
+        <a href="#shared-ride">Shared Ride QA</a>
+        <a href="#drop-fare">Drop-off QA</a>
+        <a href="#bidding-flow">Bidding QA</a>
         <a href="#fare-qa-cases">QA Matrix</a>
         <a class="nav-cta" href="logibids-customer.html">LogiBids Docs</a>
       </div>
@@ -58,15 +58,15 @@
 
   <main id="main-content">
     <!-- =======================================================
-         01. HERO / CORE PRICING OVERVIEW
+         01. HERO / OVERALL QA STRATEGY OVERVIEW
          ======================================================= -->
     <section class="doc-hero shell" id="overview">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="index.html">Portfolio</a>
         <span aria-hidden="true">/</span>
-        <a href="logibids-customer.html">Logibids – Customer App</a>
+        <a href="logibids-customer.html">LogiBids – Customer App</a>
         <span aria-hidden="true">/</span>
-        <span>Core Fare &amp; Pricing QA Logic</span>
+        <span>Fare &amp; Pricing QA Strategy</span>
       </nav>
 
       <div class="doc-hero-grid">
@@ -77,33 +77,34 @@
           </div>
           <h1>Fare &amp; Pricing <span class="gradient-text">QA Strategy.</span></h1>
           <p class="doc-subtitle">
-            How I Test Immediate Rides, Shared Ride Splitting, Drop-offs &amp; Competitive Bidding for Zero Revenue Leakage
+            How I Safeguard Revenue Integrity Across Immediate Rides, Shared Rides, Drop-offs &amp; Competitive Bidding
           </p>
           <p class="hero-description">
-            In <strong>LogiBids</strong>, pricing bugs directly cause revenue leakage, driver payout
-            disputes, and failed payment reconciliations. My QA strategy goes beyond happy-path checks:
-            I combine <strong>Boundary Value Analysis</strong>, <strong>Tax-Base Isolation</strong>,
-            <strong>Stateful Multi-Rider Permutation Testing</strong>, and <strong>3-Way Parity Audits</strong>
-            (Customer App ↔ Postman API ↔ Admin Ledger)—backed by custom <strong>QA Oracle Simulators</strong>
-            I built below to catch 1-paisa rounding or regression defects before release.
+            In a live mobility and logistics marketplace like <strong>LogiBids</strong>, a single
+            pricing defect causes immediate revenue leakage, driver payout disputes, and broken payment
+            reconciliations. Rather than testing only happy-path estimates, I execute a structured
+            <strong>Risk-Based QA Strategy</strong> built on <strong>Boundary Value Analysis</strong>,
+            <strong>Stateful Multi-Rider Permutation Testing</strong>, <strong>Tax-Base Isolation</strong>,
+            and <strong>3-Way Parity Audits</strong> across Customer Apps (Web, Android, iOS),
+            Postman REST APIs, and the Admin Settlement Ledger.
           </p>
 
           <div class="doc-meta-grid">
             <div class="doc-meta-box">
-              <small>QA APPROACH</small>
+              <small>METHODOLOGY</small>
               <strong>Risk &amp; Boundary</strong>
             </div>
             <div class="doc-meta-box">
-              <small>ORACLE PRECISION</small>
-              <strong>3-Decimal Audit</strong>
+              <small>VERIFICATION</small>
+              <strong>3-Way Parity</strong>
             </div>
             <div class="doc-meta-box">
               <small>CORE FOCUS</small>
               <strong>Immediate &amp; Shared</strong>
             </div>
             <div class="doc-meta-box">
-              <small>RECONCILIATION</small>
-              <strong>App · Admin · API</strong>
+              <small>PLATFORMS</small>
+              <strong>Web · iOS · Android</strong>
             </div>
           </div>
 
@@ -128,66 +129,66 @@
             <a class="journey-step journey-step-link" href="#immediate-ride">
               <span>01</span>
               <div>
-                <strong>Boundary &amp; Ceil Rounding QA</strong>
-                <p>Catching fractional-minute timer drift, waiting interval cutoffs, and loyalty zero-floor leaks.</p>
+                <strong>Boundary &amp; Timing Precision QA</strong>
+                <p>Catching ceiling timer drift, waiting grace cutoffs, and loyalty zero-floor leaks.</p>
               </div>
             </a>
             <a class="journey-step journey-step-link" href="#shared-ride">
               <span>02</span>
               <div>
-                <strong>Stateful Multi-Rider Splitting QA</strong>
-                <p>Testing staggered join/exit permutations, solo tail isolation, and mid-trip cancel faults.</p>
+                <strong>Stateful Multi-Rider Split QA</strong>
+                <p>Validating staggered join/exit permutations, solo tail isolation, and cancel fault containment.</p>
               </div>
             </a>
             <a class="journey-step journey-step-link" href="#drop-fare">
               <span>03</span>
               <div>
-                <strong>Config Propagation &amp; Mode Switching</strong>
-                <p>Validating Single vs. Multi-drop state resets and live Admin rate updates without stale cache.</p>
+                <strong>Admin Config &amp; Mode-Switch QA</strong>
+                <p>Testing live Admin rule propagation and Single vs. Multi-drop state resets without stale cache.</p>
               </div>
             </a>
             <a class="journey-step journey-step-link" href="#bidding-flow">
               <span>04</span>
               <div>
-                <strong>3-Ledger Payout &amp; Loyalty Isolation</strong>
-                <p>Ensuring customer loyalty discounts never silently deduct from Service Provider payouts.</p>
+                <strong>3-Ledger Settlement &amp; Race QA</strong>
+                <p>Protecting Service Provider payouts during loyalty redemptions and concurrent bid updates.</p>
               </div>
             </a>
           </div>
         </aside>
       </div>
 
-      <!-- Quick Fare-Wise Jump Grid -->
-      <div class="fare-overview-grid" aria-label="Fare Type Quick Jump">
+      <!-- Quick Fare-Wise Strategy Jump Grid -->
+      <div class="fare-overview-grid" aria-label="Fare Strategy Quick Jump">
         <a class="module-summary-card" href="#immediate-ride">
           <span class="mod-code">STRATEGY 01 · IMMEDIATE</span>
           <h3>Immediate Ride QA</h3>
-          <p>Independent component risk, ceil timer boundaries, tax-base isolation &amp; QA Oracle meter.</p>
-          <span class="mod-link">View Strategy &amp; Oracle →</span>
+          <p>Timer boundary analysis, component tax-base isolation, waiting cutoffs &amp; Postman API parity.</p>
+          <span class="mod-link">View QA Strategy →</span>
         </a>
         <a class="module-summary-card" href="#shared-ride">
           <span class="mod-code">STRATEGY 02 · SHARED</span>
           <h3>Shared Ride QA</h3>
-          <p>Segment occupancy permutations, pooled commission parity, cancel fault isolation &amp; Oracle.</p>
-          <span class="mod-link">View Strategy &amp; Oracle →</span>
+          <p>Occupancy segment permutations, route-envelope commission audit &amp; single-rider fault isolation.</p>
+          <span class="mod-link">View QA Strategy →</span>
         </a>
         <a class="module-summary-card" href="#drop-fare">
           <span class="mod-code">STRATEGY 03 · DROP-OFF</span>
           <h3>Delivery / Drop QA</h3>
-          <p>Base-coverage boundary crossings, Single/Multi mode switching &amp; Admin sync checks.</p>
-          <span class="mod-link">View Strategy &amp; Oracle →</span>
+          <p>Coverage boundary crossings, Single/Multi mode-switch guards &amp; live Admin config propagation.</p>
+          <span class="mod-link">View QA Strategy →</span>
         </a>
         <a class="module-summary-card" href="#bidding-flow">
           <span class="mod-code">STRATEGY 04 · BIDDING</span>
           <h3>Bidding Flow QA</h3>
-          <p>SP vs. Platform vs. User ledger integrity, race-condition checks &amp; loyalty isolation.</p>
-          <span class="mod-link">View Strategy &amp; Oracle →</span>
+          <p>3-ledger payout protection, concurrent bid locking &amp; gateway webhook reconciliation.</p>
+          <span class="mod-link">View QA Strategy →</span>
         </a>
       </div>
     </section>
 
     <!-- =======================================================
-         02. FARE TYPE 01 — IMMEDIATE RIDE
+         02. QA STRATEGY 01 — IMMEDIATE RIDE
          ======================================================= -->
     <section class="section section-alt" id="immediate-ride">
       <div class="shell">
@@ -197,53 +198,59 @@
             <h2>Immediate Ride <span class="muted">Risk &amp; Verification Strategy.</span></h2>
           </div>
           <p class="section-subtitle">
-            Immediate rides fail most often on timer rounding drift, surge-on-waiting leakage, and
-            double-taxed platform fees—so I test each component independently against an automated QA oracle.
+            Immediate rides fail most often on client-vs-server timer drift, surge-on-waiting leakage,
+            and over-taxed platform fees—so my strategy isolates every billing layer under boundary and negative conditions.
           </p>
         </div>
 
-        <!-- QA Strategy Cards -->
         <div class="fare-logic-grid">
           <article class="panel-card">
             <span class="proficiency-pill strong">RISK &amp; BOUNDARY TESTING STRATEGY</span>
-            <h3>Where Immediate Rides Break</h3>
+            <h3>High-Risk Failure Modes I Target</h3>
             <ul class="bullet-list">
               <li>
-                <strong>Timer &amp; Traffic Ceil Boundaries:</strong> Test rides crossing exact integer
-                minute boundaries (e.g. <code>3m 59s</code> vs <code>4m 01s</code>) with traffic delays
-                to ensure UI timer and backend billing agree on ceiling roll-ups.
+                <strong>Duration &amp; Traffic Boundary Transitions:</strong> Test trips crossing exact
+                integer minute thresholds alongside traffic delays to catch rounding drift between the
+                driver app stopwatch, backend billing service, and customer receipt.
               </li>
               <li>
-                <strong>Surge Isolation Checks:</strong> Verify surge applies strictly to Trip Fare and
-                never bleeds onto Waiting Charges or Loyalty discounts.
+                <strong>Waiting Grace &amp; Interval Cutoffs:</strong> Validate zero-wait trips, exact
+                grace-period exits, partial intervals, and Admin-updated interval rules to prevent
+                premature or phantom waiting fees.
               </li>
               <li>
-                <strong>Waiting Grace &amp; Interval Edge Cases:</strong> Test zero wait, partial
-                intervals, and custom Admin interval updates across iOS, Android, and Web.
+                <strong>Surge Scope Containment:</strong> Verify peak surge multipliers affect strictly
+                the core ride component and never compound onto waiting charges or promo discounts.
               </li>
               <li>
-                <strong>Negative &amp; Zero-Floor Clamping:</strong> Redeem loyalty points exceeding the
-                invoice total to confirm payable floors at zero without negative wallet side effects.
+                <strong>Loyalty Over-Redemption Guard:</strong> Apply loyalty points above the payable
+                amount to verify invoices floor cleanly at zero without negative wallet credits or
+                payment gateway rejections.
               </li>
             </ul>
           </article>
 
           <article class="panel-card">
-            <span class="proficiency-pill modern">3-WAY RECONCILIATION &amp; QA ORACLE</span>
-            <h3>How I Guarantee Accuracy</h3>
+            <span class="proficiency-pill modern">3-WAY RECONCILIATION &amp; RELEASE GATES</span>
+            <h3>How I Verify Production Readiness</h3>
             <ul class="bullet-list">
               <li>
-                <strong>Tax-Base Isolation Audit:</strong> Verify Platform Tax is levied strictly on the
-                Commission tier rather than the gross ride total—a classic high-severity production defect.
+                <strong>Tax-Base Isolation Audit:</strong> Confirm Service Provider tax and Platform
+                tax read strictly from their intended bases—catching regressions where platform tax is
+                accidentally applied to the gross fare.
               </li>
               <li>
-                <strong>Postman ↔ App ↔ Admin Parity:</strong> Capture live <code>estimate</code> and
-                <code>complete</code> API responses in Postman and reconcile all three component cards
-                against Customer receipts and Admin settlements.
+                <strong>Postman ↔ Mobile UI ↔ Admin Parity:</strong> Inspect live fare-estimation and
+                trip-completion JSON responses in Postman and reconcile line items across Android,
+                iOS, Web, and Admin settlement logs.
               </li>
               <li>
-                <strong>Independent QA Oracle Tool:</strong> Built the interactive Immediate Ride Oracle
-                below to validate new staging builds in seconds without manual calculation errors.
+                <strong>Cross-Platform Precision Parity:</strong> Check decimal rounding consistency
+                across iOS, Android, and Web receipts so displayed estimates match final charged totals.
+              </li>
+              <li>
+                <strong>Regression Smoke Suite:</strong> Re-run core immediate-ride scenarios whenever
+                Admin tax, commission, or surge configurations are modified.
               </li>
             </ul>
           </article>
@@ -251,162 +258,16 @@
 
         <div class="qa-focus-strip">
           <strong>Key QA Techniques:</strong>
-          <span>Boundary Value Analysis (Ceil Timers)</span>
+          <span>Boundary Value Analysis (Timers &amp; Intervals)</span>
           <span>Tax-Base Isolation Audit</span>
           <span>Postman API Payload Reconciliation</span>
-          <span>Loyalty Over-Redemption Negative Testing</span>
-        </div>
-
-        <!-- Immediate Ride Interactive Simulator -->
-        <div class="sim-shell" aria-label="Immediate Ride QA Oracle Simulator">
-          <div class="sim-shell-head">
-            <div>
-              <span class="proficiency-pill strong">QA ORACLE TOOL · IMMEDIATE RIDE</span>
-              <h3>Immediate Ride Verification Simulator</h3>
-            </div>
-            <div class="sim-preset-row">
-              <button type="button" class="filter-btn active" id="immPresetDefault">Default (Base ₹200 · 1.188 km)</button>
-              <button type="button" class="filter-btn" id="immPresetQa">QA Case (Base ₹100 · 4.269 km · 13m)</button>
-            </div>
-          </div>
-
-          <div class="calc-layout">
-            <div class="calc-inputs-panel">
-              <div class="calc-divider">Rates</div>
-              <div class="calc-field-grid">
-                <div class="field">
-                  <label for="immBaseFare">Base Fare (₹)</label>
-                  <input type="number" id="immBaseFare" value="200" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immPerKm">Per KM Rate (₹/km)</label>
-                  <input type="number" id="immPerKm" value="22" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immPerMin">Per Min Rate (₹/min)</label>
-                  <input type="number" id="immPerMin" value="10" step="0.01" />
-                </div>
-              </div>
-
-              <div class="calc-divider">Trip &amp; Waiting</div>
-              <div class="calc-field-grid">
-                <div class="field">
-                  <label for="immDistance">Distance (km)</label>
-                  <input type="number" id="immDistance" value="1.188" step="0.001" />
-                </div>
-                <div class="field">
-                  <label for="immDuration">Duration (min)</label>
-                  <input type="number" id="immDuration" value="4" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immTrafficDuration">Traffic Duration (min)</label>
-                  <input type="number" id="immTrafficDuration" value="0" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immFinalDuration">Final Duration (ceil)</label>
-                  <input type="number" id="immFinalDuration" value="4" readonly class="calc-readonly" />
-                </div>
-                <div class="field">
-                  <label for="immWaitingSeconds">Waiting Time (sec)</label>
-                  <input type="number" id="immWaitingSeconds" value="60" step="1" />
-                </div>
-                <div class="field">
-                  <label for="immWaitInterval">Waiting Interval (sec)</label>
-                  <input type="number" id="immWaitInterval" value="60" step="1" />
-                </div>
-                <div class="field">
-                  <label for="immWaitRate">Rate / Interval (₹)</label>
-                  <input type="number" id="immWaitRate" value="10" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immWaiting">Waiting Charge (₹)</label>
-                  <input type="number" id="immWaiting" value="10" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immSurgePct">Surge Charge (%)</label>
-                  <input type="number" id="immSurgePct" value="10" step="0.01" />
-                </div>
-              </div>
-
-              <div class="calc-divider">Tax, Commission &amp; Loyalty</div>
-              <div class="calc-field-grid">
-                <div class="field">
-                  <label for="immSpTax">SP Tax Rate (%)</label>
-                  <input type="number" id="immSpTax" value="10" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immCommission">Commission Rate (%)</label>
-                  <input type="number" id="immCommission" value="10" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immPlatformTax">Platform Tax (%)</label>
-                  <input type="number" id="immPlatformTax" value="10" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="immLoyalty">Loyalty Redeemed (₹)</label>
-                  <input type="number" id="immLoyalty" value="0" step="0.01" />
-                </div>
-              </div>
-            </div>
-
-            <div class="calc-results-col">
-              <div class="calc-meters-grid">
-                <div class="meter-card">
-                  <div class="meter-head"><span>01 · TRIP FARE</span><span class="meter-idx">INDEPENDENT</span></div>
-                  <div class="meter-value"><span>₹</span><strong id="immTripTotal">0.000</strong></div>
-                  <div class="meter-breakdown">
-                    <span>Trip Base</span><span id="immTripBase">0.000</span>
-                    <span>SP Tax</span><span id="immTripSp">0.000</span>
-                    <span>Commission</span><span id="immTripComm">0.000</span>
-                    <span>Platform Tax (on Comm.)</span><span id="immTripTax">0.000</span>
-                    <span class="row-total">Trip Total</span><span class="row-total" id="immTripFinal">0.000</span>
-                  </div>
-                </div>
-
-                <div class="meter-card">
-                  <div class="meter-head"><span>02 · SURGE CHARGE</span><span class="meter-idx">% OF TRIP</span></div>
-                  <div class="meter-value"><span>₹</span><strong id="immSurgeTotal">0.000</strong></div>
-                  <div class="meter-breakdown">
-                    <span>Surge Base</span><span id="immSurgeBase">0.000</span>
-                    <span>SP Tax</span><span id="immSurgeSp">0.000</span>
-                    <span>Commission</span><span id="immSurgeComm">0.000</span>
-                    <span>Platform Tax (on Comm.)</span><span id="immSurgeTax">0.000</span>
-                    <span class="row-total">Surge Total</span><span class="row-total" id="immSurgeFinal">0.000</span>
-                  </div>
-                </div>
-
-                <div class="meter-card">
-                  <div class="meter-head"><span>03 · WAITING CHARGE</span><span class="meter-idx">INTERVAL</span></div>
-                  <div class="meter-value"><span>₹</span><strong id="immWaitTotal">0.000</strong></div>
-                  <div class="meter-breakdown">
-                    <span>Waiting Base</span><span id="immWaitBase">0.000</span>
-                    <span>SP Tax</span><span id="immWaitSp">0.000</span>
-                    <span>Commission</span><span id="immWaitComm">0.000</span>
-                    <span>Platform Tax (on Comm.)</span><span id="immWaitTax">0.000</span>
-                    <span class="row-total">Waiting Total</span><span class="row-total" id="immWaitFinal">0.000</span>
-                  </div>
-                </div>
-
-                <div class="meter-card meter-grand">
-                  <div class="meter-head"><span>Σ · GRAND TOTAL PAYABLE</span><span class="meter-idx">USER BILL</span></div>
-                  <div class="meter-value"><span>₹</span><strong id="immGrandTotal">0.000</strong></div>
-                  <div class="meter-breakdown">
-                    <span>Trip Fare (with tax)</span><span id="immGrandTrip">0.000</span>
-                    <span>Surge Charge (with tax)</span><span id="immGrandSurge">0.000</span>
-                    <span>Waiting Charge (with tax)</span><span id="immGrandWait">0.000</span>
-                    <span class="text-danger">Loyalty Redeemed</span><span class="text-danger" id="immGrandLoyalty">− 0.000</span>
-                    <span class="row-total">Total Payable</span><span class="row-total" id="immGrandFinal">0.000</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <span>Zero-Floor Negative Testing</span>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         03. FARE TYPE 02 — SHARED RIDE
+         03. QA STRATEGY 02 — SHARED RIDE
          ======================================================= -->
     <section class="section shell" id="shared-ride">
       <div class="section-heading heading-split">
@@ -415,8 +276,8 @@
           <h2>Shared Ride <span class="muted">Stateful Split &amp; Permutation QA.</span></h2>
         </div>
         <p class="section-subtitle">
-          Shared rides introduce multi-passenger state transitions—my strategy targets rider ordering,
-          overlapping occupancy fairness, pooled commission integrity, and isolated cancellation faults.
+          Shared rides are stateful multi-actor workflows—my strategy stress-tests passenger join/exit
+          sequences, route-overlap fairness, commission pool integrity, and single-rider cancellation containment.
         </p>
       </div>
 
@@ -426,16 +287,19 @@
           <h3>Multi-Rider Scenarios I Design</h3>
           <ul class="bullet-list">
             <li>
-              <strong>Asymmetric Drop-Off Matrices:</strong> Test 2-rider and 3-rider trips with
-              staggered exits to confirm early-exit passengers are never billed for solo tail legs.
+              <strong>Staggered Join &amp; Exit Permutations:</strong> Execute 2-rider and 3-rider
+              test matrices with unequal trip lengths to confirm early-exit riders pay only for
+              co-occupied segments and are never billed for solo tail legs.
             </li>
             <li>
-              <strong>Out-of-Order &amp; Tie Boundaries:</strong> Verify chronological drop-off sorting
-              when riders book out of distance order or share identical drop-off coordinates.
+              <strong>Out-of-Order &amp; Tie Boundaries:</strong> Test riders boarding out of
+              drop-off order or exiting at identical distances to verify chronological segment
+              partitioning never drops or double-bills a leg.
             </li>
             <li>
-              <strong>Fault Isolation on Mid-Ride Cancel:</strong> Trigger a cancellation penalty on one
-              passenger and verify co-passengers' segment splits and receipts remain completely unaffected.
+              <strong>Mid-Ride Cancellation Fault Isolation:</strong> Trigger a cancellation penalty on
+              one participant and verify co-passengers' fare splits, taxes, and receipts remain
+              completely unaffected.
             </li>
           </ul>
         </article>
@@ -445,18 +309,19 @@
           <h3>Platform &amp; Settlement Safeguards</h3>
           <ul class="bullet-list">
             <li>
-              <strong>Route-Envelope Commission Audit:</strong> Verify the platform commission pool scales
-              from the true maximum route footprint rather than double-counting shared legs, then divides
-              cleanly across riders.
+              <strong>Route-Envelope Commission Audit:</strong> Verify the platform commission pool
+              scales from the true combined route footprint without double-charging overlapping legs,
+              and splits cleanly across active passengers.
             </li>
             <li>
-              <strong>Loyalty Cap Enforcement:</strong> Test selective loyalty redemption (e.g. 1 of 3
-              riders redeems) to confirm discount caps at 50% of that rider's commission share without
-              altering co-riders' totals or driver earnings.
+              <strong>Selective Loyalty Abuse Testing:</strong> Test 1-of-N riders redeeming loyalty
+              points to ensure discounts stay capped within that rider's commission share and never
+              erode driver payouts or alter co-riders' invoices.
             </li>
             <li>
-              <strong>Surge &amp; Vehicle Class Stacking:</strong> Validate percentage + fixed surge
-              alongside vehicle multipliers across Driver, Customer, and Admin ledgers.
+              <strong>Surge &amp; Vehicle Multiplier Parity:</strong> Validate combined percentage
+              surges, fixed surcharges, and vehicle-class multipliers across Driver earnings,
+              Customer receipts, and Admin reports.
             </li>
           </ul>
         </article>
@@ -469,48 +334,10 @@
         <span>Commission Pool Parity Check</span>
         <span>Fault Isolation (Single-Rider Cancel)</span>
       </div>
-
-      <!-- Shared Ride Interactive Simulator -->
-      <div class="sim-shell" aria-label="Shared Ride QA Oracle Simulator">
-        <div class="sim-shell-head">
-          <div>
-            <span class="proficiency-pill strong">QA ORACLE TOOL · SHARED RIDE</span>
-            <h3>Shared Ride Split Verification Engine</h3>
-          </div>
-          <div class="sim-preset-row">
-            <button type="button" class="filter-btn" id="srAddUserBtn">+ Add Passenger</button>
-            <button type="button" class="filter-btn" id="srResetSampleBtn">Reset 2-Rider Sample</button>
-            <button type="button" class="button button-primary btn-sm" id="srCalcBtn">Recalculate Split</button>
-          </div>
-        </div>
-
-        <div class="shared-config-panel">
-          <div class="calc-divider">Price Configuration (Auto-Saved Locally)</div>
-          <div class="shared-config-grid">
-            <div class="field"><label for="srBaseFare">Base Fare</label><input type="number" id="srBaseFare" value="2" step="0.01" /></div>
-            <div class="field"><label for="srPerKmRate">Per KM Rate</label><input type="number" id="srPerKmRate" value="0.5" step="0.01" /></div>
-            <div class="field"><label for="srPerMinRate">Per Min Rate</label><input type="number" id="srPerMinRate" value="0.2" step="0.01" /></div>
-            <div class="field"><label for="srMultiplier">Surge Multiplier (%)</label><input type="number" id="srMultiplier" value="0" step="0.01" /></div>
-            <div class="field"><label for="srFixedCharge">Fixed Surge</label><input type="number" id="srFixedCharge" value="0" step="0.01" /></div>
-            <div class="field"><label for="srVehicleMultiplier">Vehicle Multiplier (%)</label><input type="number" id="srVehicleMultiplier" value="0" step="0.01" /></div>
-            <div class="field"><label for="srVehicleFixedCharge">Vehicle Fixed Charge</label><input type="number" id="srVehicleFixedCharge" value="0" step="0.01" /></div>
-            <div class="field"><label for="srCommission">Commission (%)</label><input type="number" id="srCommission" value="10" step="0.01" /></div>
-            <div class="field"><label for="srPlatformTax">Platform Tax (%)</label><input type="number" id="srPlatformTax" value="0" step="0.01" /></div>
-            <div class="field"><label for="srSpTax">SP Tax (%)</label><input type="number" id="srSpTax" value="0" step="0.01" /></div>
-          </div>
-        </div>
-
-        <div class="shared-users-wrap">
-          <div class="calc-divider">Passengers in Shared Ride</div>
-          <div id="srUsersContainer" class="sr-users-list"></div>
-        </div>
-
-        <div id="srResult" class="sr-result-wrap" aria-live="polite"></div>
-      </div>
     </section>
 
     <!-- =======================================================
-         04. FARE TYPE 03 — DELIVERY / DROP-OFF FARE
+         04. QA STRATEGY 03 — DELIVERY / DROP-OFF
          ======================================================= -->
     <section class="section section-alt" id="drop-fare">
       <div class="shell">
@@ -520,8 +347,8 @@
             <h2>Single &amp; Multi Drop-off <span class="muted">Boundary &amp; Config QA.</span></h2>
           </div>
           <p class="section-subtitle">
-            Validating base-coverage distance thresholds, dynamic rate switching between Single and Multi
-            drop-offs, and real-time Admin configuration propagation.
+            Validating base-coverage distance thresholds, clean state transitions between Single and
+            Multi drop-off modes, and real-time Admin configuration propagation.
           </p>
         </div>
 
@@ -531,12 +358,14 @@
             <h3>Distance &amp; State Transition Checks</h3>
             <ul class="bullet-list">
               <li>
-                <strong>Base-Coverage Thresholds:</strong> Test trips just under, exactly at, and
-                <code>0.001 km</code> above Base Coverage to confirm covered trips incur zero extra-km fees.
+                <strong>Base-Coverage Thresholds:</strong> Test delivery routes just under, exactly at,
+                and marginally above the Base Coverage limit to confirm covered deliveries never incur
+                unexpected extra-distance charges.
               </li>
               <li>
-                <strong>Single ↔ Multi Mode Switching:</strong> Toggle drop-off types mid-flow to catch
-                stale First-Drop values or accidental drop-off surcharge leakage onto Single-drop bookings.
+                <strong>Single ↔ Multi Mode Switching:</strong> Toggle between Single Drop-off and
+                Multi Drop-off mid-booking to catch stale first-drop values or accidental drop-off
+                surcharge carry-over onto Single-drop orders.
               </li>
             </ul>
           </article>
@@ -546,120 +375,31 @@
             <h3>End-to-End Integration Verification</h3>
             <ul class="bullet-list">
               <li>
-                <strong>Live Admin Rule Sync:</strong> Modify coverage km, extra rates, or tax % in the
-                Admin Panel and verify new bookings pick up updated rules immediately without stale cache.
+                <strong>Live Admin Rule Sync:</strong> Update base coverage, extra-distance rates, and
+                commission settings in the Admin Panel and verify new estimates pick up updated rules
+                immediately without stale cache.
               </li>
               <li>
-                <strong>Dual Tax-Base Integrity:</strong> Confirm SP Tax and Platform Tax read from
-                their separate bases across Customer quotes, Postman APIs, and Admin invoice reports.
+                <strong>Dual Tax-Base Integrity:</strong> Confirm Service Provider tax and Platform tax
+                remain cleanly separated across Customer quotes, Postman API responses, and Admin
+                invoice exports.
               </li>
             </ul>
           </article>
         </div>
 
-        <!-- Drop Fare Interactive Simulator -->
-        <div class="sim-shell" aria-label="Drop Fare QA Oracle Simulator">
-          <div class="sim-shell-head">
-            <div>
-              <span class="proficiency-pill strong">QA ORACLE TOOL · DROP-OFF FARE</span>
-              <h3>Single &amp; Multi Drop Verification Simulator</h3>
-            </div>
-          </div>
-
-          <div class="calc-layout">
-            <div class="calc-inputs-panel">
-              <div class="calc-divider">Trip Type &amp; Base</div>
-              <div class="calc-field-grid">
-                <div class="field calc-field-full">
-                  <label for="dfTripType">Drop Type</label>
-                  <select id="dfTripType">
-                    <option value="single" selected>Single Drop-off</option>
-                    <option value="multi">Multi Drop-off</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="dfBasePrice">Base Price B (₹)</label>
-                  <input type="number" id="dfBasePrice" value="50" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="dfBaseCoverageKm">Base Covers (0–X km)</label>
-                  <input type="number" id="dfBaseCoverageKm" value="5" step="0.01" />
-                </div>
-              </div>
-              <p class="calc-hint" id="dfTripTypeHint"></p>
-
-              <div class="calc-divider">Distances &amp; Rates</div>
-              <div class="calc-field-grid">
-                <div class="field">
-                  <label for="dfTotalDistance">Total Distance TD (km)</label>
-                  <input type="number" id="dfTotalDistance" value="5.074" step="0.001" />
-                </div>
-                <div class="field">
-                  <label for="dfFirstDropDistance">First Drop D1 (km)</label>
-                  <input type="number" id="dfFirstDropDistance" value="4.073" step="0.001" />
-                </div>
-                <div class="field">
-                  <label for="dfExtraPrice">Extra Price E (₹/km)</label>
-                  <input type="number" id="dfExtraPrice" value="10" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="dfDropOffPrice">Drop-off Price S (₹/km)</label>
-                  <input type="number" id="dfDropOffPrice" value="5" step="0.01" />
-                </div>
-              </div>
-
-              <div class="calc-divider">Commission &amp; Tax</div>
-              <div class="calc-field-grid">
-                <div class="field">
-                  <label for="dfCommissionRate">Commission C (%)</label>
-                  <input type="number" id="dfCommissionRate" value="12" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="dfSpTaxRate">SP Tax Rate (%)</label>
-                  <input type="number" id="dfSpTaxRate" value="10" step="0.01" />
-                </div>
-                <div class="field">
-                  <label for="dfPlatformTaxRate">Platform Tax Rate (%)</label>
-                  <input type="number" id="dfPlatformTaxRate" value="10" step="0.01" />
-                </div>
-              </div>
-            </div>
-
-            <div class="calc-results-col">
-              <div class="calc-meters-grid calc-meters-two">
-                <div class="meter-card">
-                  <div class="meter-head"><span>01 · FARE &amp; COMMISSION</span><span class="meter-idx">SUBTOTAL</span></div>
-                  <div class="meter-value"><span>₹</span><strong id="dfTotalAmount">0.000</strong></div>
-                  <div class="meter-breakdown">
-                    <span>Base Price (B)</span><span id="dfOutBase">0.000</span>
-                    <span>Extra Distance (TD − D1)</span><span id="dfOutExtraDist">0.000</span>
-                    <span>Rate Applied (Single: E · Multi: E+S)</span><span id="dfOutRate">0.000</span>
-                    <span>Extra Amount</span><span id="dfOutExtraAmt">0.000</span>
-                    <span>Subtotal (B + Extra)</span><span id="dfOutSubtotal">0.000</span>
-                    <span>Commission (Subtotal × C%)</span><span id="dfOutCommission">0.000</span>
-                    <span class="row-total">Total Amount</span><span class="row-total" id="dfOutFinal">0.000</span>
-                  </div>
-                </div>
-
-                <div class="meter-card meter-grand">
-                  <div class="meter-head"><span>02 · TAX BREAKDOWN &amp; GRAND TOTAL</span><span class="meter-idx">PAYABLE</span></div>
-                  <div class="meter-value"><span>₹</span><strong id="dfGrandTotal">0.000</strong></div>
-                  <div class="meter-breakdown">
-                    <span>Subtotal</span><span id="dfTaxTotalAmount">0.000</span>
-                    <span>SP Tax (Subtotal × sp_tax%)</span><span id="dfOutSpTax">0.000</span>
-                    <span>Platform Tax (Comm. × plat_tax%)</span><span id="dfOutPlatformTax">0.000</span>
-                    <span class="row-total">Grand Total</span><span class="row-total" id="dfOutGrandFinal">0.000</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="qa-focus-strip">
+          <strong>Key QA Techniques:</strong>
+          <span>Coverage Boundary Testing</span>
+          <span>Mode-Switch State Reset Checks</span>
+          <span>Live Admin Config Propagation</span>
+          <span>Cross-Channel Invoice Parity</span>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         05. FARE TYPE 04 — BIDDING FLOW PRICING
+         05. QA STRATEGY 04 — BIDDING FLOW
          ======================================================= -->
     <section class="section shell" id="bidding-flow">
       <div class="section-heading heading-split">
@@ -668,8 +408,8 @@
           <h2>Bidding Flow <span class="muted">3-Ledger Payout &amp; Concurrency QA.</span></h2>
         </div>
         <p class="section-subtitle">
-          In bid-based bookings, three parties view different totals simultaneously—my QA strategy
-          validates cross-app ledger parity, loyalty isolation, and race-condition safety.
+          In competitive bid bookings, Service Provider, Platform, and Customer each view distinct
+          financial totals—my QA strategy validates 3-ledger integrity, loyalty isolation, and concurrency safety.
         </p>
       </div>
 
@@ -678,8 +418,15 @@
           <span class="proficiency-pill strong">CROSS-APP LEDGER RECONCILIATION</span>
           <h3>SP vs. Platform vs. User Parity</h3>
           <ul class="bullet-list">
-            <li><strong>SP Payout Protection:</strong> Verify Service Provider "SP Sees" payout matches Admin settlement logs even when the customer applies promo or loyalty discounts.</li>
-            <li><strong>Service Charge Audit:</strong> Confirm LogiBids Service Charge reconciles cleanly between backend transaction records and Gateway payout splits.</li>
+            <li>
+              <strong>Service Provider Payout Protection:</strong> Verify the payout displayed on the
+              Service Provider app matches Admin settlement logs even when the customer applies promo
+              codes or loyalty redemptions at checkout.
+            </li>
+            <li>
+              <strong>Platform Service Charge Audit:</strong> Reconcile LogiBids commission and
+              commission-tax entries across backend transaction tables and Gateway payout reports.
+            </li>
           </ul>
         </article>
 
@@ -687,86 +434,26 @@
           <span class="proficiency-pill modern">NEGATIVE &amp; RACE-CONDITION TESTING</span>
           <h3>High-Risk Marketplace Edge Cases</h3>
           <ul class="bullet-list">
-            <li><strong>Bid Acceptance Locking:</strong> Test concurrent driver bid updates and rapid customer taps to confirm checkout locks strictly onto the accepted bid amount.</li>
-            <li><strong>Zero-Payable Checkout Safety:</strong> Validate full loyalty coverage with payment gateway bypass/wallet fallback without dropping SP payout triggers.</li>
+            <li>
+              <strong>Bid Acceptance Locking:</strong> Test multiple competing driver bids, rapid bid
+              updates, and duplicate acceptance taps to ensure checkout locks onto the exact accepted
+              bid amount.
+            </li>
+            <li>
+              <strong>Webhook &amp; Zero-Payable Checkout Safety:</strong> Validate full loyalty
+              coverage, payment gateway drops, and webhook replay idempotency without double-charging
+              customers or dropping SP payout triggers.
+            </li>
           </ul>
         </article>
       </div>
 
-      <!-- Bidding Flow Interactive Simulator -->
-      <div class="sim-shell" aria-label="Bidding Flow QA Oracle Simulator">
-        <div class="sim-shell-head">
-          <div>
-            <span class="proficiency-pill strong">QA ORACLE TOOL · BIDDING FLOW</span>
-            <h3>3-Ledger Bid Verification Simulator</h3>
-          </div>
-        </div>
-
-        <div class="calc-layout">
-          <div class="calc-inputs-panel">
-            <div class="calc-divider">Bid &amp; Tax Rates</div>
-            <div class="calc-field-grid">
-              <div class="field">
-                <label for="bfBidAmount">Bid Amount (₹)</label>
-                <input type="number" id="bfBidAmount" value="555" step="0.01" />
-              </div>
-              <div class="field">
-                <label for="bfSpTaxRate">SP Tax (%)</label>
-                <input type="number" id="bfSpTaxRate" value="10" step="0.01" />
-              </div>
-              <div class="field">
-                <label for="bfCommissionRate">Commission (%)</label>
-                <input type="number" id="bfCommissionRate" value="10" step="0.01" />
-              </div>
-              <div class="field">
-                <label for="bfLogibidsTaxRate">LogiBids Tax (% on Comm.)</label>
-                <input type="number" id="bfLogibidsTaxRate" value="10" step="0.01" />
-              </div>
-              <div class="field calc-field-full">
-                <label for="bfLoyaltyPoints">Loyalty Points Redeemed (₹)</label>
-                <input type="number" id="bfLoyaltyPoints" value="0" step="0.01" />
-              </div>
-            </div>
-            <p class="calc-hint">SP Tax applies on Bid; LogiBids Tax applies on Commission; Loyalty affects User Payable only.</p>
-          </div>
-
-          <div class="calc-results-col">
-            <div class="calc-meters-grid">
-              <div class="meter-card meter-sp">
-                <div class="meter-head"><span>01 · PAY TO SERVICE PROVIDER</span><span class="meter-idx" id="bfSpSeesLine">SP Sees: ₹0.000</span></div>
-                <div class="meter-value"><span>₹</span><strong id="bfSpTotal">0.000</strong></div>
-                <div class="meter-breakdown">
-                  <span>Bid Amount</span><span id="bfSpBid">0.000</span>
-                  <span>SP Tax</span><span id="bfSpTax">0.000</span>
-                  <span class="row-total">Pay To SP</span><span class="row-total" id="bfSpFinal">0.000</span>
-                </div>
-              </div>
-
-              <div class="meter-card meter-service">
-                <div class="meter-head"><span>02 · LOGIBIDS SERVICE CHARGE</span><span class="meter-idx">PLATFORM</span></div>
-                <div class="meter-value"><span>₹</span><strong id="bfServiceTotal">0.000</strong></div>
-                <div class="meter-breakdown">
-                  <span>Commission</span><span id="bfServiceComm">0.000</span>
-                  <span>LogiBids Tax (on Comm.)</span><span id="bfServiceTax">0.000</span>
-                  <span class="row-total">Service Charge</span><span class="row-total" id="bfServiceFinal">0.000</span>
-                </div>
-              </div>
-
-              <div class="meter-card meter-grand calc-meter-full">
-                <div class="meter-head"><span>03 · USER PAYABLE</span><span class="meter-idx">CHECKOUT</span></div>
-                <div class="meter-value"><span>₹</span><strong id="bfUserTotal">0.000</strong></div>
-                <div class="meter-breakdown">
-                  <span>Bid Amount</span><span id="bfUserBid">0.000</span>
-                  <span>User Tax</span><span id="bfUserTax">0.000</span>
-                  <span>Commission</span><span id="bfUserComm">0.000</span>
-                  <span>LogiBids Tax (on Comm.)</span><span id="bfUserCommTax">0.000</span>
-                  <span class="text-danger">Loyalty Points Redeemed</span><span class="text-danger" id="bfUserLoyalty">− 0.000</span>
-                  <span class="row-total">Total Payable by User</span><span class="row-total" id="bfUserFinal">0.000</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="qa-focus-strip">
+        <strong>Key QA Techniques:</strong>
+        <span>3-Ledger Settlement Parity</span>
+        <span>Loyalty Payout Isolation</span>
+        <span>Bid Concurrency &amp; Double-Tap Guards</span>
+        <span>Gateway Webhook Idempotency</span>
       </div>
     </section>
 
@@ -778,17 +465,17 @@
         <div class="section-heading heading-split">
           <div>
             <p class="eyebrow">QA VERIFICATION MATRIX</p>
-            <h2>Core Fare &amp; Pricing <span class="muted">Test Scenarios.</span></h2>
+            <h2>Core Pricing <span class="muted">QA Strategy &amp; Test Scenarios.</span></h2>
           </div>
           <p class="section-subtitle">
-            Key positive, boundary, and negative scenarios executed across Customer App, Admin Config,
-            and Postman fare-estimation APIs.
+            Risk-based test scenarios executed across Customer Apps, Service Provider Apps, Admin
+            Configuration, and Postman REST APIs.
           </p>
         </div>
 
         <div class="tc-table-wrap">
           <div class="tc-table-header">
-            <h4>LogiBids Fare Engine — Core QA Test Case Matrix</h4>
+            <h4>LogiBids Pricing QA — Strategy &amp; Verification Matrix</h4>
             <span>Scroll horizontally on smaller screens →</span>
           </div>
           <div class="table-scroll">
@@ -807,15 +494,15 @@
                   <td class="tc-id-cell"><strong>IMM-01</strong><span class="cov-pill confirmed">BVA</span></td>
                   <td>Immediate Ride</td>
                   <td>Fractional duration + traffic crossing integer minute boundary</td>
-                  <td>Boundary Value Analysis (<code>3.99</code> vs <code>4.01 min</code>)</td>
-                  <td>App timer, API payload, and invoice match ceil roll-up with zero discrepancy.</td>
+                  <td>Boundary Value Analysis (client timer vs. server billing)</td>
+                  <td>App stopwatch, API payload, and customer invoice match with zero rounding drift.</td>
                 </tr>
                 <tr>
                   <td class="tc-id-cell"><strong>IMM-02</strong><span class="cov-pill confirmed">Tax Audit</span></td>
                   <td>Immediate Ride</td>
                   <td>Tax &amp; commission isolation across Trip, Surge &amp; Waiting</td>
                   <td>Tax-Base Isolation &amp; 3-Way Parity</td>
-                  <td>Platform Tax hits Commission only; Surge never compounds on Waiting; Receipt = Postman API.</td>
+                  <td>Platform tax hits commission only; surge never compounds on waiting; Receipt = Postman API.</td>
                 </tr>
                 <tr>
                   <td class="tc-id-cell"><strong>IMM-03</strong><span class="cov-pill confirmed">Negative</span></td>
@@ -829,14 +516,14 @@
                   <td>Shared Ride</td>
                   <td>Staggered multi-rider join/exit with solo tail segment</td>
                   <td>Stateful Segment Partitioning</td>
-                  <td>Early-exit rider pays only shared legs; solo tail bills 100% to remaining rider.</td>
+                  <td>Early-exit rider pays only shared legs; solo tail bills solely to remaining rider.</td>
                 </tr>
                 <tr>
                   <td class="tc-id-cell"><strong>SHR-02</strong><span class="cov-pill confirmed">Parity</span></td>
                   <td>Shared Ride</td>
                   <td>Commission pool &amp; selective 1-of-N loyalty redemption</td>
                   <td>Commission Pool Parity &amp; Cap Check</td>
-                  <td>Total commission scales off max route envelope and loyalty caps without skewing co-riders.</td>
+                  <td>Total commission scales off route envelope and loyalty caps without skewing co-riders.</td>
                 </tr>
                 <tr>
                   <td class="tc-id-cell"><strong>SHR-03</strong><span class="cov-pill confirmed">Isolation</span></td>
@@ -850,13 +537,13 @@
                   <td>Drop-off Fare</td>
                   <td>Base coverage crossing &amp; Single vs. Multi-drop toggle</td>
                   <td>Mode-Switch State &amp; BVA</td>
-                  <td>Covered trips incur zero extra-km charge; mode switch clears stale drop-off rates.</td>
+                  <td>Covered trips incur zero extra-distance charge; mode switch clears stale drop-off rates.</td>
                 </tr>
                 <tr>
                   <td class="tc-id-cell"><strong>BID-01</strong><span class="cov-pill confirmed">Ledger</span></td>
                   <td>Bidding Flow</td>
-                  <td>Max loyalty redemption on accepted bid checkout</td>
-                  <td>3-Ledger Payout Integrity</td>
+                  <td>Max loyalty redemption &amp; concurrent bid acceptance</td>
+                  <td>3-Ledger Payout &amp; Concurrency QA</td>
                   <td>Customer payable reduces while Service Provider payout &amp; Admin ledger stay 100% protected.</td>
                 </tr>
               </tbody>
@@ -885,13 +572,13 @@
         <span class="brand-mark">NK</span>
         <span class="brand-text">NITESH KUMAR<span class="brand-dot">.</span></span>
       </a>
-      <p>LogiBids Core Fare &amp; Pricing Logic — QA Documentation &amp; Live Simulators.</p>
+      <p>LogiBids Fare &amp; Pricing QA Strategy — Risk-Based Verification Case Study.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="#immediate-ride">Immediate Ride</a>
-      <a href="#shared-ride">Shared Ride</a>
-      <a href="#drop-fare">Drop Fare</a>
-      <a href="#bidding-flow">Bidding Flow</a>
+      <a href="#immediate-ride">Immediate Ride QA</a>
+      <a href="#shared-ride">Shared Ride QA</a>
+      <a href="#drop-fare">Drop-off QA</a>
+      <a href="#bidding-flow">Bidding QA</a>
       <a href="logibids-customer.html">7-Module QA Doc</a>
     </nav>
     <div class="footer-right">
