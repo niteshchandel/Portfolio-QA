@@ -376,6 +376,15 @@
       z-index: 1;
     }
 
+    .btn-chamfer:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-chamfer:disabled:hover::before {
+      width: 0%;
+    }
+
     .btn-primary {
       background: var(--color-secondary);
       color: var(--color-btn-text);
@@ -1680,6 +1689,67 @@
     .contact-form textarea:focus {
       outline: 2px solid var(--color-secondary);
       border-color: transparent;
+    }
+
+    .form-status {
+      font-family: var(--font-inter);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--color-secondary);
+      display: none;
+    }
+
+    .form-status.error {
+      color: #fb7185;
+    }
+
+    .form-status a {
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .visitor-panel {
+      max-width: 30rem;
+    }
+
+    .visitor-subtitle {
+      font-family: var(--font-inter);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--color-cfgray);
+      margin-bottom: 1rem;
+    }
+
+    .visitor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .visitor-skip {
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-cfgray);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .visitor-skip:hover {
+      color: var(--color-header);
+      background: var(--color-surface);
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     /* =========================================================
@@ -3269,7 +3339,7 @@
   </div>
 
   <!-- =========================================================
-       CONTACT FORM MODAL (Opens Pre-filled Email Draft)
+       CONTACT FORM MODAL (Direct Email Delivery + Fallback)
        ========================================================= -->
   <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
     <div class="modal-panel">
@@ -3277,6 +3347,7 @@
       <p class="modal-label">// CONTACT NITESH KUMAR</p>
       <h3 id="contactModalTitle" class="modal-heading">Send a Quick Message</h3>
       <form id="contactForm" class="contact-form">
+        <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label>
           Your Name
           <input type="text" id="senderName" name="name" placeholder="e.g., Priya Sharma" required />
@@ -3295,8 +3366,38 @@
             required
           ></textarea>
         </label>
-        <button type="submit" class="btn-chamfer btn-primary">Open Email Draft ↗</button>
-        <p id="contactFormStatus" style="font-size:0.9rem;color:var(--color-secondary);display:none;"></p>
+        <button type="submit" id="contactSubmitBtn" class="btn-chamfer btn-primary">Send Message ↗</button>
+        <p id="contactFormStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VISITOR EMAIL CAPTURE MODAL (Auto-prompt on portfolio view)
+       ========================================================= -->
+  <div id="visitorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="visitorModalTitle">
+    <div class="modal-panel visitor-panel">
+      <button id="closeVisitorBtn" class="modal-close" type="button" aria-label="Close popup">&times;</button>
+      <p class="modal-label">// LET'S CONNECT</p>
+      <h3 id="visitorModalTitle" class="modal-heading">Exploring my portfolio?</h3>
+      <p class="visitor-subtitle">
+        Leave your email so I can reach out directly regarding QA roles, projects, or collaborations.
+      </p>
+      <form id="visitorForm" class="contact-form">
+        <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label>
+          Your Email *
+          <input type="email" id="visitorEmail" name="email" placeholder="e.g., hiring@company.com" required />
+        </label>
+        <label>
+          Name / Company (optional)
+          <input type="text" id="visitorName" name="name" placeholder="e.g., Priya · Acme Tech" />
+        </label>
+        <div class="visitor-actions">
+          <button type="submit" id="visitorSubmitBtn" class="btn-chamfer btn-primary">Send My Email ↗</button>
+          <button type="button" id="skipVisitorBtn" class="visitor-skip">Skip for now</button>
+        </div>
+        <p id="visitorFormStatus" class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -3708,14 +3809,141 @@
       });
 
       // -------------------------------------------------------
-      // 5. Contact Modal (mailto draft) & Copy Email
+      // 5. Direct Email Delivery (Contact Form + Visitor Popup)
       // -------------------------------------------------------
+      const PORTFOLIO_EMAIL = "nchandel100@gmail.com";
+      // Optional: paste a Web3Forms access key here to use Web3Forms instead of FormSubmit
+      const WEB3FORMS_ACCESS_KEY = "";
+      const LEAD_SUBMITTED_KEY = "nk_portfolio_lead_submitted";
+      const POPUP_DISMISSED_KEY = "nk_visitor_popup_dismissed";
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function setFormStatus(statusEl, message, isError, mailtoHref) {
+        if (!statusEl) return;
+        statusEl.style.display = "block";
+        statusEl.classList.toggle("error", Boolean(isError));
+        statusEl.textContent = message;
+        if (mailtoHref) {
+          const link = document.createElement("a");
+          link.href = mailtoHref;
+          link.textContent = " Open email app instead";
+          statusEl.appendChild(link);
+        }
+      }
+
+      async function sendPortfolioEmail(payload) {
+        const meta = {
+          page: window.location.href,
+          referrer: document.referrer || "Direct visit",
+          submittedAt: new Date().toISOString()
+        };
+
+        if (WEB3FORMS_ACCESS_KEY) {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: payload.subject,
+              from_name: payload.name || "Portfolio Visitor",
+              email: payload.email,
+              message: payload.message,
+              ...meta
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.message || "Submission failed");
+          }
+          return data;
+        }
+
+        const res = await fetch("https://formsubmit.co/ajax/" + PORTFOLIO_EMAIL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: payload.subject,
+            _replyto: payload.email,
+            _template: "table",
+            name: payload.name || "Portfolio Visitor",
+            email: payload.email,
+            message: payload.message,
+            source: payload.source,
+            ...meta
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || (data.success !== true && data.success !== "true")) {
+          throw new Error(data.message || "Submission failed");
+        }
+        return data;
+      }
+
+      async function submitPortfolioForm({
+        form,
+        submitBtn,
+        statusEl,
+        pendingText,
+        successText,
+        payload,
+        mailtoFallback,
+        onSuccess
+      }) {
+        if (window.location.protocol === "file:") {
+          setFormStatus(
+            statusEl,
+            "Direct sending requires an http(s) site (not file://).",
+            true,
+            mailtoFallback
+          );
+          return;
+        }
+
+        submitBtn.disabled = true;
+        setFormStatus(statusEl, pendingText, false);
+
+        try {
+          await sendPortfolioEmail(payload);
+          try {
+            localStorage.setItem(LEAD_SUBMITTED_KEY, "1");
+          } catch {}
+          form.reset();
+          setFormStatus(statusEl, successText, false);
+          if (typeof onSuccess === "function") onSuccess();
+        } catch {
+          setFormStatus(
+            statusEl,
+            "Could not send directly right now. Please try again or",
+            true,
+            mailtoFallback
+          );
+        } finally {
+          submitBtn.disabled = false;
+        }
+      }
+
       const contactModal = document.getElementById("contactModal");
       const openContactBtn = document.getElementById("openContactBtn");
       const closeContactBtn = document.getElementById("closeContactBtn");
       const contactForm = document.getElementById("contactForm");
+      const contactSubmitBtn = document.getElementById("contactSubmitBtn");
       const contactStatus = document.getElementById("contactFormStatus");
       const copyEmailBtn = document.getElementById("copyEmailBtn");
+
+      const visitorModal = document.getElementById("visitorModal");
+      const closeVisitorBtn = document.getElementById("closeVisitorBtn");
+      const skipVisitorBtn = document.getElementById("skipVisitorBtn");
+      const visitorForm = document.getElementById("visitorForm");
+      const visitorSubmitBtn = document.getElementById("visitorSubmitBtn");
+      const visitorStatus = document.getElementById("visitorFormStatus");
+
+      function dismissVisitorModal() {
+        if (!visitorModal) return;
+        visitorModal.classList.remove("open");
+        try {
+          sessionStorage.setItem(POPUP_DISMISSED_KEY, "1");
+        } catch {}
+      }
 
       openContactBtn.addEventListener("click", () => contactModal.classList.add("open"));
       closeContactBtn.addEventListener("click", () => contactModal.classList.remove("open"));
@@ -3723,23 +3951,110 @@
         if (e.target === contactModal) contactModal.classList.remove("open");
       });
 
-      contactForm.addEventListener("submit", (e) => {
+      if (visitorModal) {
+        closeVisitorBtn.addEventListener("click", dismissVisitorModal);
+        skipVisitorBtn.addEventListener("click", dismissVisitorModal);
+        visitorModal.addEventListener("click", (e) => {
+          if (e.target === visitorModal) dismissVisitorModal();
+        });
+
+        let alreadyDone = false;
+        try {
+          alreadyDone =
+            localStorage.getItem(LEAD_SUBMITTED_KEY) === "1" ||
+            sessionStorage.getItem(POPUP_DISMISSED_KEY) === "1";
+        } catch {}
+
+        if (!alreadyDone) {
+          setTimeout(() => {
+            if (
+              !storyModal.classList.contains("open") &&
+              !contactModal.classList.contains("open")
+            ) {
+              visitorModal.classList.add("open");
+            }
+          }, 4500);
+        }
+
+        visitorForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const honey = visitorForm.querySelector('input[name="_honey"]');
+          if (honey && honey.value) return;
+
+          const email = document.getElementById("visitorEmail").value.trim();
+          const name = document.getElementById("visitorName").value.trim();
+
+          if (!EMAIL_REGEX.test(email)) {
+            setFormStatus(visitorStatus, "Please enter a valid email address.", true);
+            return;
+          }
+
+          const fallbackSubject = encodeURIComponent(
+            "Portfolio Visitor Connect" + (name ? " - " + name : "")
+          );
+          const fallbackBody = encodeURIComponent(
+            "Visitor Email: " + email + (name ? "\nName/Company: " + name : "")
+          );
+          const mailtoFallback =
+            "mailto:" + PORTFOLIO_EMAIL + "?subject=" + fallbackSubject + "&body=" + fallbackBody;
+
+          await submitPortfolioForm({
+            form: visitorForm,
+            submitBtn: visitorSubmitBtn,
+            statusEl: visitorStatus,
+            pendingText: "Sending your email...",
+            successText: "Thanks! Your email has been sent to Nitesh. I'll be in touch soon.",
+            payload: {
+              subject: "New Portfolio Visitor Email: " + email,
+              name: name || "Portfolio Visitor",
+              email,
+              message: "A visitor viewed your portfolio and shared their email so you can reach out.",
+              source: "Visitor Auto-Popup"
+            },
+            mailtoFallback,
+            onSuccess: () => setTimeout(() => visitorModal.classList.remove("open"), 1800)
+          });
+        });
+      }
+
+      contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const honey = contactForm.querySelector('input[name="_honey"]');
+        if (honey && honey.value) return;
+
         const name = document.getElementById("senderName").value.trim();
         const email = document.getElementById("senderEmail").value.trim();
         const message = document.getElementById("senderMessage").value.trim();
         if (!name || !email || !message) {
-          contactStatus.style.display = "block";
-          contactStatus.textContent = "Please fill in your name, email, and message.";
+          setFormStatus(contactStatus, "Please fill in your name, email, and message.", true);
           return;
         }
+        if (!EMAIL_REGEX.test(email)) {
+          setFormStatus(contactStatus, "Please enter a valid email address.", true);
+          return;
+        }
+
         const subject = encodeURIComponent("Portfolio Inquiry from " + name);
         const body = encodeURIComponent(
           "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
         );
-        window.location.href = "mailto:nchandel100@gmail.com?subject=" + subject + "&body=" + body;
-        contactStatus.style.display = "block";
-        contactStatus.textContent = "Opening your default email client with a pre-filled draft to nchandel100@gmail.com.";
+        const mailtoFallback = "mailto:" + PORTFOLIO_EMAIL + "?subject=" + subject + "&body=" + body;
+
+        await submitPortfolioForm({
+          form: contactForm,
+          submitBtn: contactSubmitBtn,
+          statusEl: contactStatus,
+          pendingText: "Sending message...",
+          successText: "Message sent! Nitesh received your email and will reply shortly.",
+          payload: {
+            subject: "Portfolio Inquiry from " + name,
+            name,
+            email,
+            message,
+            source: "Contact Modal Form"
+          },
+          mailtoFallback
+        });
       });
 
       copyEmailBtn.addEventListener("click", async () => {
@@ -3758,6 +4073,9 @@
         if (e.key === "Escape") {
           storyModal.classList.remove("open");
           contactModal.classList.remove("open");
+          if (visitorModal && visitorModal.classList.contains("open")) {
+            dismissVisitorModal();
+          }
         }
       });
 
