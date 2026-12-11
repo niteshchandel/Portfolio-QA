@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#080c14" />
   <meta
     name="description"
-    content="LogiBids Core Fare &amp; Pricing Logic QA Documentation — Interactive simulators and business-rule breakdowns for Immediate Ride, Shared Ride, Delivery Drop-off, and Bidding Flow calculations tested by Nitesh Kumar."
+    content="LogiBids Fare &amp; Pricing QA Strategy — Risk-based testing approach, 3-way API/Admin/App reconciliation, boundary traps, and live QA oracle simulators for Immediate, Shared, Drop-off &amp; Bidding flows by Nitesh Kumar."
   />
   <meta name="author" content="Nitesh Kumar" />
-  <title>LogiBids Fare &amp; Pricing Logic — Immediate, Shared, Drop &amp; Bid QA | Nitesh Kumar</title>
+  <title>LogiBids Fare &amp; Pricing QA Strategy — Immediate, Shared, Drop &amp; Bid | Nitesh Kumar</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,84 +73,84 @@
         <div class="doc-hero-copy">
           <div class="eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>CORE PRICING &amp; CALCULATION QA · LOGIBIDS</span>
+            <span>RISK-BASED QA STRATEGY · LOGIBIDS PRICING ENGINE</span>
           </div>
-          <h1>Fare &amp; Pricing <span class="gradient-text">Core Logic.</span></h1>
+          <h1>Fare &amp; Pricing <span class="gradient-text">QA Strategy.</span></h1>
           <p class="doc-subtitle">
-            Immediate Ride, Shared Ride Segment Splitting, Delivery Drop-off &amp; Bidding Flow Math
+            How I Test Immediate Rides, Shared Ride Splitting, Drop-offs &amp; Competitive Bidding for Zero Revenue Leakage
           </p>
           <p class="hero-description">
-            In <strong>LogiBids</strong>, fare calculation is one of the highest-risk backend and UI
-            validation areas. Rather than applying a flat tax to one grand total, LogiBids splits
-            <strong>SP Tax</strong>, <strong>Commission</strong>, and <strong>Platform Tax (calculated
-            on Commission, not on base fare)</strong> differently across Immediate Rides, Shared Rides,
-            Single/Multi Drop-offs, and Competitive Bids. This page documents every formula I validate
-            and includes live interactive simulators I built to cross-check production receipts and APIs.
+            In <strong>LogiBids</strong>, pricing bugs directly cause revenue leakage, driver payout
+            disputes, and failed payment reconciliations. My QA strategy goes beyond happy-path checks:
+            I combine <strong>Boundary Value Analysis</strong>, <strong>Tax-Base Isolation</strong>,
+            <strong>Stateful Multi-Rider Permutation Testing</strong>, and <strong>3-Way Parity Audits</strong>
+            (Customer App ↔ Postman API ↔ Admin Ledger)—backed by custom <strong>QA Oracle Simulators</strong>
+            I built below to catch 1-paisa rounding or regression defects before release.
           </p>
 
           <div class="doc-meta-grid">
             <div class="doc-meta-box">
-              <small>FARE MODELS</small>
-              <strong>4 Core Engines</strong>
+              <small>QA APPROACH</small>
+              <strong>Risk &amp; Boundary</strong>
             </div>
             <div class="doc-meta-box">
-              <small>PRECISION</small>
-              <strong>3-Decimal (₹0.000)</strong>
+              <small>ORACLE PRECISION</small>
+              <strong>3-Decimal Audit</strong>
             </div>
             <div class="doc-meta-box">
-              <small>KEY FOCUS</small>
+              <small>CORE FOCUS</small>
               <strong>Immediate &amp; Shared</strong>
             </div>
             <div class="doc-meta-box">
-              <small>VERIFICATION</small>
+              <small>RECONCILIATION</small>
               <strong>App · Admin · API</strong>
             </div>
           </div>
 
           <div class="hero-actions">
             <a class="button button-primary" href="#immediate-ride">
-              <span>Test Immediate Ride Math</span>
+              <span>Explore Immediate Ride QA</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M5 12h14m-6-6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a class="button button-ghost" href="#shared-ride">Test Shared Ride Split</a>
+            <a class="button button-ghost" href="#shared-ride">Explore Shared Ride QA</a>
           </div>
         </div>
 
-        <aside class="journey-card" aria-label="Four LogiBids Fare Models">
+        <aside class="journey-card" aria-label="4-Pillar Pricing QA Strategy">
           <div class="terminal-bar">
             <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="terminal-title">logibids-pricing-models.spec</span>
-            <span class="live-badge"><b></b> 4 FARE ENGINES</span>
+            <span class="terminal-title">logibids-qa-strategy.spec</span>
+            <span class="live-badge"><b></b> 4 QA PILLARS</span>
           </div>
           <div class="journey-steps">
             <a class="journey-step journey-step-link" href="#immediate-ride">
               <span>01</span>
               <div>
-                <strong>Immediate Ride Fare</strong>
-                <p>Trip, Surge &amp; Waiting taxed independently · ceil(duration + traffic) · Platform Tax on Commission.</p>
+                <strong>Boundary &amp; Ceil Rounding QA</strong>
+                <p>Catching fractional-minute timer drift, waiting interval cutoffs, and loyalty zero-floor leaks.</p>
               </div>
             </a>
             <a class="journey-step journey-step-link" href="#shared-ride">
               <span>02</span>
               <div>
-                <strong>Shared Ride Segment Split</strong>
-                <p>Base split across all riders; distance &amp; time segments split only among riders currently in cab.</p>
+                <strong>Stateful Multi-Rider Splitting QA</strong>
+                <p>Testing staggered join/exit permutations, solo tail isolation, and mid-trip cancel faults.</p>
               </div>
             </a>
             <a class="journey-step journey-step-link" href="#drop-fare">
               <span>03</span>
               <div>
-                <strong>Delivery / Drop-off Fare</strong>
-                <p>Single vs. Multi drop rate switching (Extra vs. Extra + Drop-off) beyond base coverage km.</p>
+                <strong>Config Propagation &amp; Mode Switching</strong>
+                <p>Validating Single vs. Multi-drop state resets and live Admin rate updates without stale cache.</p>
               </div>
             </a>
             <a class="journey-step journey-step-link" href="#bidding-flow">
               <span>04</span>
               <div>
-                <strong>Bidding Flow Breakdown</strong>
-                <p>Pay to SP vs. Service Charge vs. User Payable; Loyalty reduces user total without cutting SP payout.</p>
+                <strong>3-Ledger Payout &amp; Loyalty Isolation</strong>
+                <p>Ensuring customer loyalty discounts never silently deduct from Service Provider payouts.</p>
               </div>
             </a>
           </div>
@@ -160,28 +160,28 @@
       <!-- Quick Fare-Wise Jump Grid -->
       <div class="fare-overview-grid" aria-label="Fare Type Quick Jump">
         <a class="module-summary-card" href="#immediate-ride">
-          <span class="mod-code">FARE TYPE 01 · CORE</span>
-          <h3>Immediate Ride</h3>
-          <p>Component-wise tax &amp; commission on Trip, Surge, and Waiting Charge with ceil duration &amp; loyalty clamp.</p>
-          <span class="mod-link">Open Immediate Ride Simulator →</span>
+          <span class="mod-code">STRATEGY 01 · IMMEDIATE</span>
+          <h3>Immediate Ride QA</h3>
+          <p>Independent component risk, ceil timer boundaries, tax-base isolation &amp; QA Oracle meter.</p>
+          <span class="mod-link">View Strategy &amp; Oracle →</span>
         </a>
         <a class="module-summary-card" href="#shared-ride">
-          <span class="mod-code">FARE TYPE 02 · CORE</span>
-          <h3>Shared Ride</h3>
-          <p>Progressive drop-off segment splitting, pooled max-route commission, and 50% commission loyalty rule.</p>
-          <span class="mod-link">Open Shared Ride Simulator →</span>
+          <span class="mod-code">STRATEGY 02 · SHARED</span>
+          <h3>Shared Ride QA</h3>
+          <p>Segment occupancy permutations, pooled commission parity, cancel fault isolation &amp; Oracle.</p>
+          <span class="mod-link">View Strategy &amp; Oracle →</span>
         </a>
         <a class="module-summary-card" href="#drop-fare">
-          <span class="mod-code">FARE TYPE 03 · LOGISTICS</span>
-          <h3>Delivery / Drop-off</h3>
-          <p>Single Drop auto-lock at Base Coverage km vs. Multi Drop combined Extra + Drop-off per-km billing.</p>
-          <span class="mod-link">Open Drop Fare Simulator →</span>
+          <span class="mod-code">STRATEGY 03 · DROP-OFF</span>
+          <h3>Delivery / Drop QA</h3>
+          <p>Base-coverage boundary crossings, Single/Multi mode switching &amp; Admin sync checks.</p>
+          <span class="mod-link">View Strategy &amp; Oracle →</span>
         </a>
         <a class="module-summary-card" href="#bidding-flow">
-          <span class="mod-code">FARE TYPE 04 · MARKETPLACE</span>
-          <h3>Bidding Flow</h3>
-          <p>3-ledger bid math separating Service Provider payout, LogiBids commission + tax, and Customer payable.</p>
-          <span class="mod-link">Open Bidding Simulator →</span>
+          <span class="mod-code">STRATEGY 04 · BIDDING</span>
+          <h3>Bidding Flow QA</h3>
+          <p>SP vs. Platform vs. User ledger integrity, race-condition checks &amp; loyalty isolation.</p>
+          <span class="mod-link">View Strategy &amp; Oracle →</span>
         </a>
       </div>
     </section>
@@ -193,77 +193,76 @@
       <div class="shell">
         <div class="section-heading heading-split">
           <div>
-            <p class="eyebrow">FARE TYPE 01 / IMMEDIATE RIDE</p>
-            <h2>Immediate Ride <span class="muted">Component-Wise Fare Logic.</span></h2>
+            <p class="eyebrow">QA STRATEGY 01 / IMMEDIATE RIDE</p>
+            <h2>Immediate Ride <span class="muted">Risk &amp; Verification Strategy.</span></h2>
           </div>
           <p class="section-subtitle">
-            Trip Fare, Surge Charge, and Waiting Charge are each taxed and commissioned
-            <strong>independently</strong>, then summed into Grand Total before Loyalty deduction.
+            Immediate rides fail most often on timer rounding drift, surge-on-waiting leakage, and
+            double-taxed platform fees—so I test each component independently against an automated QA oracle.
           </p>
         </div>
 
-        <!-- Core Logic Explanation Cards -->
+        <!-- QA Strategy Cards -->
         <div class="fare-logic-grid">
           <article class="panel-card">
-            <span class="proficiency-pill strong">STEP 1 · COMPONENT BASES &amp; CEIL RULES</span>
-            <h3>Base Calculation Rules</h3>
+            <span class="proficiency-pill strong">RISK &amp; BOUNDARY TESTING STRATEGY</span>
+            <h3>Where Immediate Rides Break</h3>
             <ul class="bullet-list">
               <li>
-                <strong>Final Duration (Ceil):</strong>
-                <code>Final Duration = Math.ceil(Duration + Traffic Duration)</code> — any fractional
-                minute (e.g., <code>4.01 min</code>) rounds up to the next whole minute.
+                <strong>Timer &amp; Traffic Ceil Boundaries:</strong> Test rides crossing exact integer
+                minute boundaries (e.g. <code>3m 59s</code> vs <code>4m 01s</code>) with traffic delays
+                to ensure UI timer and backend billing agree on ceiling roll-ups.
               </li>
               <li>
-                <strong>Trip Fare Base:</strong>
-                <code>Base Fare + (Per KM × Distance) + (Per Min × Final Duration)</code>
+                <strong>Surge Isolation Checks:</strong> Verify surge applies strictly to Trip Fare and
+                never bleeds onto Waiting Charges or Loyalty discounts.
               </li>
               <li>
-                <strong>Surge Base:</strong>
-                <code>(Surge % / 100) × Trip Fare Base</code> (applied strictly on Trip Base, excluding Waiting).
+                <strong>Waiting Grace &amp; Interval Edge Cases:</strong> Test zero wait, partial
+                intervals, and custom Admin interval updates across iOS, Android, and Web.
               </li>
               <li>
-                <strong>Waiting Charge Base:</strong>
-                <code>(Waiting Seconds / Waiting Interval) × Rate Per Interval</code>
+                <strong>Negative &amp; Zero-Floor Clamping:</strong> Redeem loyalty points exceeding the
+                invoice total to confirm payable floors at zero without negative wallet side effects.
               </li>
             </ul>
           </article>
 
           <article class="panel-card">
-            <span class="proficiency-pill modern">STEP 2 · INDEPENDENT TAX &amp; LOYALTY</span>
-            <h3>How Each Component Is Taxed</h3>
+            <span class="proficiency-pill modern">3-WAY RECONCILIATION &amp; QA ORACLE</span>
+            <h3>How I Guarantee Accuracy</h3>
             <ul class="bullet-list">
               <li>
-                <strong>Per-Component Formula:</strong> For each base component <code>C</code>
-                (Trip, Surge, Waiting):
-                <div class="formula-box">
-                  SP Tax = (SP Tax % / 100) × C<br />
-                  Commission = (Commission % / 100) × C<br />
-                  Platform Tax = (Platform Tax % / 100) × Commission &nbsp;<em>(on Commission, NOT C)</em><br />
-                  Component Total = C + SP Tax + Commission + Platform Tax
-                </div>
+                <strong>Tax-Base Isolation Audit:</strong> Verify Platform Tax is levied strictly on the
+                Commission tier rather than the gross ride total—a classic high-severity production defect.
               </li>
               <li>
-                <strong>Grand Total &amp; Zero Floor:</strong>
-                <code>max(0, Trip Total + Surge Total + Waiting Total − Loyalty Points)</code>
+                <strong>Postman ↔ App ↔ Admin Parity:</strong> Capture live <code>estimate</code> and
+                <code>complete</code> API responses in Postman and reconcile all three component cards
+                against Customer receipts and Admin settlements.
+              </li>
+              <li>
+                <strong>Independent QA Oracle Tool:</strong> Built the interactive Immediate Ride Oracle
+                below to validate new staging builds in seconds without manual calculation errors.
               </li>
             </ul>
           </article>
         </div>
 
         <div class="qa-focus-strip">
-          <strong>What I Verify in QA:</strong>
-          <span>Ceil rounding boundary on Duration + Traffic</span>
-          <span>Platform Tax applied strictly on Commission (e.g. 10% of 10% = 1%)</span>
-          <span>Trip, Surge &amp; Waiting parity vs. Postman API response</span>
-          <span>Loyalty point clamping at ₹0.000 (no negative payable)</span>
+          <strong>Key QA Techniques:</strong>
+          <span>Boundary Value Analysis (Ceil Timers)</span>
+          <span>Tax-Base Isolation Audit</span>
+          <span>Postman API Payload Reconciliation</span>
+          <span>Loyalty Over-Redemption Negative Testing</span>
         </div>
 
         <!-- Immediate Ride Interactive Simulator -->
-        <div class="sim-shell" aria-label="Immediate Ride Fare Simulator">
+        <div class="sim-shell" aria-label="Immediate Ride QA Oracle Simulator">
           <div class="sim-shell-head">
             <div>
-              <span class="proficiency-pill strong">LIVE SIMULATOR · IMMEDIATE RIDE</span>
-              <h3>Immediate Ride Fare Meter</h3>
+              <span class="proficiency-pill strong">QA ORACLE TOOL · IMMEDIATE RIDE</span>
+              <h3>Immediate Ride Verification Simulator</h3>
             </div>
             <div class="sim-preset-row">
               <button type="button" class="filter-btn active" id="immPresetDefault">Default (Base ₹200 · 1.188 km)</button>
@@ -412,82 +411,71 @@
     <section class="section shell" id="shared-ride">
       <div class="section-heading heading-split">
         <div>
-          <p class="eyebrow">FARE TYPE 02 / SHARED RIDE</p>
-          <h2>Shared Ride <span class="muted">Segment-by-Segment Split Logic.</span></h2>
+          <p class="eyebrow">QA STRATEGY 02 / SHARED RIDE</p>
+          <h2>Shared Ride <span class="muted">Stateful Split &amp; Permutation QA.</span></h2>
         </div>
         <p class="section-subtitle">
-          Passengers share Base Fare equally, split each distance &amp; time segment only among
-          active riders on board, and divide pooled max-route Commission equally.
+          Shared rides introduce multi-passenger state transitions—my strategy targets rider ordering,
+          overlapping occupancy fairness, pooled commission integrity, and isolated cancellation faults.
         </p>
       </div>
 
       <div class="fare-logic-grid">
         <article class="panel-card">
-          <span class="proficiency-pill strong">STEP 1 · OCCUPANCY SEGMENT SPLITTING</span>
-          <h3>Distance &amp; Time Split Algorithm</h3>
+          <span class="proficiency-pill strong">STATEFUL PERMUTATION &amp; OCCUPANCY QA</span>
+          <h3>Multi-Rider Scenarios I Design</h3>
           <ul class="bullet-list">
             <li>
-              <strong>Sort by Distance:</strong> All passengers are sorted ascending by trip distance
-              so drop-off boundaries are processed chronologically.
+              <strong>Asymmetric Drop-Off Matrices:</strong> Test 2-rider and 3-rider trips with
+              staggered exits to confirm early-exit passengers are never billed for solo tail legs.
             </li>
             <li>
-              <strong>Base Fare Share:</strong> <code>Base Fare ÷ Total Passengers</code> added to
-              every passenger.
+              <strong>Out-of-Order &amp; Tie Boundaries:</strong> Verify chronological drop-off sorting
+              when riders book out of distance order or share identical drop-off coordinates.
             </li>
             <li>
-              <strong>Incremental Segment Split:</strong> For each drop-off leg:
-              <div class="formula-box">
-                segDist = (u.distance / 1000) − prevDist<br />
-                segDur  = ceil(u.duration / 60) − prevDur<br />
-                Each active rider pays (segDist × PerKM) / remainingRiders + (segDur × PerMin) / remainingRiders
-              </div>
-            </li>
-            <li>
-              <strong>Solo Tail Segment:</strong> After earlier riders exit, remaining passengers pay
-              higher shares (or 100% when riding solo on the final leg).
+              <strong>Fault Isolation on Mid-Ride Cancel:</strong> Trigger a cancellation penalty on one
+              passenger and verify co-passengers' segment splits and receipts remain completely unaffected.
             </li>
           </ul>
         </article>
 
         <article class="panel-card">
-          <span class="proficiency-pill modern">STEP 2 · POOLED COMMISSION, TAXES &amp; LOYALTY</span>
-          <h3>Surge, Commission Pool &amp; 50% Loyalty</h3>
+          <span class="proficiency-pill modern">COMMISSION POOL &amp; LOYALTY ABUSE CHECKS</span>
+          <h3>Platform &amp; Settlement Safeguards</h3>
           <ul class="bullet-list">
             <li>
-              <strong>Individual Traffic &amp; Surge:</strong>
-              <code>Traffic = ceil(traffic_sec / 60) × Per Min</code>;
-              <code>Surge = (Ride × Surge% / 100) + Fixed + (Ride × Vehicle% / 100) + Vehicle Fixed</code>.
+              <strong>Route-Envelope Commission Audit:</strong> Verify the platform commission pool scales
+              from the true maximum route footprint rather than double-counting shared legs, then divides
+              cleanly across riders.
             </li>
             <li>
-              <strong>Pooled Commission Base:</strong> Computed on the ride's overall maximums
-              (<code>maxDist</code>, <code>maxCeilDur</code>, <code>maxCeilTraffic</code> + surge/vehicle
-              charges on base commission fare), then split evenly:
-              <code>perUserCommission = commissionTotal ÷ users.length</code>.
+              <strong>Loyalty Cap Enforcement:</strong> Test selective loyalty redemption (e.g. 1 of 3
+              riders redeems) to confirm discount caps at 50% of that rider's commission share without
+              altering co-riders' totals or driver earnings.
             </li>
             <li>
-              <strong>Taxes &amp; Loyalty Cap:</strong>
-              <code>Platform Tax = perUserCommission × Platform Tax %</code> ·
-              <code>SP Tax = (Ride + Traffic + Surge) × SP Tax %</code> ·
-              <code>Loyalty = 50% of perUserCommission</code> (when enabled).
+              <strong>Surge &amp; Vehicle Class Stacking:</strong> Validate percentage + fixed surge
+              alongside vehicle multipliers across Driver, Customer, and Admin ledgers.
             </li>
           </ul>
         </article>
       </div>
 
       <div class="qa-focus-strip">
-        <strong>What I Verify in QA:</strong>
-        <span>2-rider &amp; 3-rider overlapping vs. solo segment fare split</span>
-        <span>Seconds-to-minutes ceil() for duration and traffic per user</span>
-        <span>Pooled Commission parity across all receipts</span>
-        <span>50% commission loyalty cap &amp; per-rider cancel fee isolation</span>
+        <strong>Key QA Techniques:</strong>
+        <span>Stateful Pairwise Rider Permutations</span>
+        <span>Solo Tail vs. Shared Leg Audit</span>
+        <span>Commission Pool Parity Check</span>
+        <span>Fault Isolation (Single-Rider Cancel)</span>
       </div>
 
       <!-- Shared Ride Interactive Simulator -->
-      <div class="sim-shell" aria-label="Shared Ride Pricing Simulator">
+      <div class="sim-shell" aria-label="Shared Ride QA Oracle Simulator">
         <div class="sim-shell-head">
           <div>
-            <span class="proficiency-pill strong">LIVE SIMULATOR · SHARED RIDE</span>
-            <h3>Shared Ride Fare Split Engine</h3>
+            <span class="proficiency-pill strong">QA ORACLE TOOL · SHARED RIDE</span>
+            <h3>Shared Ride Split Verification Engine</h3>
           </div>
           <div class="sim-preset-row">
             <button type="button" class="filter-btn" id="srAddUserBtn">+ Add Passenger</button>
@@ -528,52 +516,53 @@
       <div class="shell">
         <div class="section-heading heading-split">
           <div>
-            <p class="eyebrow">FARE TYPE 03 / DELIVERY &amp; DROP-OFF</p>
-            <h2>Single &amp; Multi Drop-off <span class="muted">Distance Fare Logic.</span></h2>
+            <p class="eyebrow">QA STRATEGY 03 / DELIVERY &amp; DROP-OFF</p>
+            <h2>Single &amp; Multi Drop-off <span class="muted">Boundary &amp; Config QA.</span></h2>
           </div>
           <p class="section-subtitle">
-            Base Price covers the first <code>0..X km</code>; distances beyond First Drop Distance
-            switch rate between <strong>Extra only</strong> (Single Drop) and
-            <strong>Extra + Drop-off</strong> (Multi Drop).
+            Validating base-coverage distance thresholds, dynamic rate switching between Single and Multi
+            drop-offs, and real-time Admin configuration propagation.
           </p>
         </div>
 
         <div class="fare-logic-grid">
           <article class="panel-card">
-            <span class="proficiency-pill strong">SINGLE VS. MULTI DROP-OFF RULES</span>
-            <h3>Distance &amp; Rate Switching</h3>
+            <span class="proficiency-pill strong">COVERAGE BOUNDARY &amp; MODE-SWITCH QA</span>
+            <h3>Distance &amp; State Transition Checks</h3>
             <ul class="bullet-list">
               <li>
-                <strong>Single Drop-off:</strong> First Drop Distance (<code>D1</code>) locks to
-                <code>min(Total Distance, Base Coverage km)</code>. Extra Distance is billed at
-                <code>Extra Price / km (E)</code> only.
+                <strong>Base-Coverage Thresholds:</strong> Test trips just under, exactly at, and
+                <code>0.001 km</code> above Base Coverage to confirm covered trips incur zero extra-km fees.
               </li>
               <li>
-                <strong>Multi Drop-off:</strong> First Drop Distance (<code>D1</code>) is entered
-                explicitly; Extra Distance <code>(TD − D1)</code> is billed at
-                <code>E + Drop-off Price / km (S)</code>.
+                <strong>Single ↔ Multi Mode Switching:</strong> Toggle drop-off types mid-flow to catch
+                stale First-Drop values or accidental drop-off surcharge leakage onto Single-drop bookings.
               </li>
             </ul>
           </article>
 
           <article class="panel-card">
-            <span class="proficiency-pill modern">SUBTOTAL, COMMISSION &amp; DUAL TAX</span>
-            <h3>Subtotal-Driven Tax Formula</h3>
-            <div class="formula-box">
-              Subtotal = Base Price + ((TD − D1) × Rate)<br />
-              Commission = Subtotal × C% &nbsp;|&nbsp; Total Amount = Subtotal + Commission<br />
-              SP Tax = Subtotal × SP Tax % &nbsp;|&nbsp; Platform Tax = Commission × Platform Tax %<br />
-              Grand Total = Total Amount + SP Tax + Platform Tax
-            </div>
+            <span class="proficiency-pill modern">ADMIN CONFIG &amp; DUAL TAX AUDIT</span>
+            <h3>End-to-End Integration Verification</h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>Live Admin Rule Sync:</strong> Modify coverage km, extra rates, or tax % in the
+                Admin Panel and verify new bookings pick up updated rules immediately without stale cache.
+              </li>
+              <li>
+                <strong>Dual Tax-Base Integrity:</strong> Confirm SP Tax and Platform Tax read from
+                their separate bases across Customer quotes, Postman APIs, and Admin invoice reports.
+              </li>
+            </ul>
           </article>
         </div>
 
         <!-- Drop Fare Interactive Simulator -->
-        <div class="sim-shell" aria-label="Drop Fare Simulator">
+        <div class="sim-shell" aria-label="Drop Fare QA Oracle Simulator">
           <div class="sim-shell-head">
             <div>
-              <span class="proficiency-pill strong">LIVE SIMULATOR · DROP-OFF FARE</span>
-              <h3>Single &amp; Multi Drop Fare Calculator</h3>
+              <span class="proficiency-pill strong">QA ORACLE TOOL · DROP-OFF FARE</span>
+              <h3>Single &amp; Multi Drop Verification Simulator</h3>
             </div>
           </div>
 
@@ -675,44 +664,41 @@
     <section class="section shell" id="bidding-flow">
       <div class="section-heading heading-split">
         <div>
-          <p class="eyebrow">FARE TYPE 04 / COMPETITIVE BIDDING</p>
-          <h2>Bidding Flow <span class="muted">3-Ledger Payout &amp; User Payable.</span></h2>
+          <p class="eyebrow">QA STRATEGY 04 / COMPETITIVE BIDDING</p>
+          <h2>Bidding Flow <span class="muted">3-Ledger Payout &amp; Concurrency QA.</span></h2>
         </div>
         <p class="section-subtitle">
-          Separates <strong>Pay To Service Provider</strong>, <strong>LogiBids Service Charge</strong>,
-          and <strong>User Payable</strong>—ensuring Loyalty deductions never reduce the SP's payout.
+          In bid-based bookings, three parties view different totals simultaneously—my QA strategy
+          validates cross-app ledger parity, loyalty isolation, and race-condition safety.
         </p>
       </div>
 
       <div class="fare-logic-grid">
         <article class="panel-card">
-          <span class="proficiency-pill strong">SP PAYOUT &amp; SERVICE CHARGE</span>
-          <h3>3-Ledger Separation Rule</h3>
+          <span class="proficiency-pill strong">CROSS-APP LEDGER RECONCILIATION</span>
+          <h3>SP vs. Platform vs. User Parity</h3>
           <ul class="bullet-list">
-            <li><strong>Pay To SP:</strong> <code>Bid Amount + SP Tax (on Bid)</code> — SP sees and receives this full amount.</li>
-            <li><strong>Service Charge:</strong> <code>Commission (on Bid) + LogiBids Tax (on Commission)</code>.</li>
+            <li><strong>SP Payout Protection:</strong> Verify Service Provider "SP Sees" payout matches Admin settlement logs even when the customer applies promo or loyalty discounts.</li>
+            <li><strong>Service Charge Audit:</strong> Confirm LogiBids Service Charge reconciles cleanly between backend transaction records and Gateway payout splits.</li>
           </ul>
         </article>
 
         <article class="panel-card">
-          <span class="proficiency-pill modern">CUSTOMER PAYABLE &amp; LOYALTY ISOLATION</span>
-          <h3>User Checkout Math</h3>
+          <span class="proficiency-pill modern">NEGATIVE &amp; RACE-CONDITION TESTING</span>
+          <h3>High-Risk Marketplace Edge Cases</h3>
           <ul class="bullet-list">
-            <li>
-              <strong>User Payable:</strong>
-              <code>max(0, Bid + User Tax + Commission + LogiBids Tax − Loyalty Points)</code>
-            </li>
-            <li><strong>QA Guardrail:</strong> Loyalty discount subtracts solely from User Payable; SP Payout stays untouched.</li>
+            <li><strong>Bid Acceptance Locking:</strong> Test concurrent driver bid updates and rapid customer taps to confirm checkout locks strictly onto the accepted bid amount.</li>
+            <li><strong>Zero-Payable Checkout Safety:</strong> Validate full loyalty coverage with payment gateway bypass/wallet fallback without dropping SP payout triggers.</li>
           </ul>
         </article>
       </div>
 
       <!-- Bidding Flow Interactive Simulator -->
-      <div class="sim-shell" aria-label="Bidding Flow Simulator">
+      <div class="sim-shell" aria-label="Bidding Flow QA Oracle Simulator">
         <div class="sim-shell-head">
           <div>
-            <span class="proficiency-pill strong">LIVE SIMULATOR · BIDDING FLOW</span>
-            <h3>Full Bid Breakdown Calculator</h3>
+            <span class="proficiency-pill strong">QA ORACLE TOOL · BIDDING FLOW</span>
+            <h3>3-Ledger Bid Verification Simulator</h3>
           </div>
         </div>
 
@@ -811,67 +797,67 @@
                 <tr>
                   <th>TC ID</th>
                   <th>Fare Type</th>
-                  <th>Test Scenario</th>
-                  <th>Calculation Rule Verified</th>
-                  <th>Expected Outcome</th>
+                  <th>Risk-Based Test Scenario</th>
+                  <th>QA Technique &amp; Focus</th>
+                  <th>Pass Criteria Verified</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="tc-id-cell"><strong>IMM-01</strong><span class="cov-pill confirmed">Core</span></td>
+                  <td class="tc-id-cell"><strong>IMM-01</strong><span class="cov-pill confirmed">BVA</span></td>
                   <td>Immediate Ride</td>
-                  <td>Fractional duration + traffic minutes rounding</td>
-                  <td><code>Final Duration = ceil(duration + traffic)</code></td>
-                  <td>Any fractional minute rounds up to next whole minute before multiplying by Per Min rate.</td>
+                  <td>Fractional duration + traffic crossing integer minute boundary</td>
+                  <td>Boundary Value Analysis (<code>3.99</code> vs <code>4.01 min</code>)</td>
+                  <td>App timer, API payload, and invoice match ceil roll-up with zero discrepancy.</td>
                 </tr>
                 <tr>
-                  <td class="tc-id-cell"><strong>IMM-02</strong><span class="cov-pill confirmed">Core</span></td>
+                  <td class="tc-id-cell"><strong>IMM-02</strong><span class="cov-pill confirmed">Tax Audit</span></td>
                   <td>Immediate Ride</td>
-                  <td>Independent tax &amp; commission across Trip, Surge &amp; Waiting</td>
-                  <td><code>Platform Tax = Platform% × Commission</code> (per component)</td>
-                  <td>Platform Tax is never levied on base fare; sum of 3 component totals matches Grand Total.</td>
+                  <td>Tax &amp; commission isolation across Trip, Surge &amp; Waiting</td>
+                  <td>Tax-Base Isolation &amp; 3-Way Parity</td>
+                  <td>Platform Tax hits Commission only; Surge never compounds on Waiting; Receipt = Postman API.</td>
                 </tr>
                 <tr>
-                  <td class="tc-id-cell"><strong>IMM-03</strong><span class="cov-pill confirmed">Boundary</span></td>
+                  <td class="tc-id-cell"><strong>IMM-03</strong><span class="cov-pill confirmed">Negative</span></td>
                   <td>Immediate Ride</td>
-                  <td>Loyalty points exceeding Grand Total</td>
-                  <td><code>max(0, Grand Total − Loyalty)</code></td>
-                  <td>User payable clamps cleanly at ₹0.000; never produces negative invoice or credit leak.</td>
+                  <td>Loyalty points redeemed exceed total invoice payable</td>
+                  <td>Zero-Floor Boundary Clamping</td>
+                  <td>Payable clamps cleanly to zero; prevents negative invoices or credit leakage.</td>
                 </tr>
                 <tr>
-                  <td class="tc-id-cell"><strong>SHR-01</strong><span class="cov-pill confirmed">Core</span></td>
+                  <td class="tc-id-cell"><strong>SHR-01</strong><span class="cov-pill confirmed">Stateful</span></td>
                   <td>Shared Ride</td>
-                  <td>2-passenger unequal drop-off segment splitting</td>
-                  <td>Shared segment ÷ <code>remaining</code>; solo tail ÷ 1</td>
-                  <td>Shorter rider pays only 50% of shared segment; longer rider pays 100% of solo tail distance/time.</td>
+                  <td>Staggered multi-rider join/exit with solo tail segment</td>
+                  <td>Stateful Segment Partitioning</td>
+                  <td>Early-exit rider pays only shared legs; solo tail bills 100% to remaining rider.</td>
                 </tr>
                 <tr>
-                  <td class="tc-id-cell"><strong>SHR-02</strong><span class="cov-pill confirmed">Core</span></td>
+                  <td class="tc-id-cell"><strong>SHR-02</strong><span class="cov-pill confirmed">Parity</span></td>
                   <td>Shared Ride</td>
-                  <td>Pooled commission &amp; 50% commission loyalty cap</td>
-                  <td><code>perUserComm = (MaxRoute × Comm%) ÷ N</code>; Loyalty = <code>0.5 × perUserComm</code></td>
-                  <td>Total commission scales off max distance/duration/traffic and splits evenly across riders.</td>
+                  <td>Commission pool &amp; selective 1-of-N loyalty redemption</td>
+                  <td>Commission Pool Parity &amp; Cap Check</td>
+                  <td>Total commission scales off max route envelope and loyalty caps without skewing co-riders.</td>
                 </tr>
                 <tr>
-                  <td class="tc-id-cell"><strong>SHR-03</strong><span class="cov-pill confirmed">Negative</span></td>
+                  <td class="tc-id-cell"><strong>SHR-03</strong><span class="cov-pill confirmed">Isolation</span></td>
                   <td>Shared Ride</td>
-                  <td>Per-rider cancel fee injection</td>
-                  <td><code>+ u.cancel</code> on target rider only</td>
-                  <td>Cancel fee adds strictly to the cancelling rider's final total without altering co-riders' splits.</td>
+                  <td>Mid-ride cancellation fee triggered by one passenger</td>
+                  <td>Fault Isolation Testing</td>
+                  <td>Penalty applies strictly to cancelling rider's receipt; co-passengers' fares stay unchanged.</td>
                 </tr>
                 <tr>
-                  <td class="tc-id-cell"><strong>DRP-01</strong><span class="cov-pill confirmed">Core</span></td>
+                  <td class="tc-id-cell"><strong>DRP-01</strong><span class="cov-pill confirmed">Mode QA</span></td>
                   <td>Drop-off Fare</td>
-                  <td>Single Drop vs. Multi Drop rate switching</td>
-                  <td>Single: <code>E</code> &amp; <code>D1 = min(TD, BaseCov)</code> · Multi: <code>E + S</code></td>
-                  <td>Single drop enforces Base Coverage cap; Multi drop applies combined Extra + Drop-off rate.</td>
+                  <td>Base coverage crossing &amp; Single vs. Multi-drop toggle</td>
+                  <td>Mode-Switch State &amp; BVA</td>
+                  <td>Covered trips incur zero extra-km charge; mode switch clears stale drop-off rates.</td>
                 </tr>
                 <tr>
-                  <td class="tc-id-cell"><strong>BID-01</strong><span class="cov-pill confirmed">Core</span></td>
+                  <td class="tc-id-cell"><strong>BID-01</strong><span class="cov-pill confirmed">Ledger</span></td>
                   <td>Bidding Flow</td>
-                  <td>Loyalty redemption isolation between SP and User</td>
-                  <td>SP = <code>Bid + SP Tax</code> · User = <code>Bid + Tax + Comm + LogiTax − Loyalty</code></td>
-                  <td>SP payout remains unaffected when customer redeems loyalty points at checkout.</td>
+                  <td>Max loyalty redemption on accepted bid checkout</td>
+                  <td>3-Ledger Payout Integrity</td>
+                  <td>Customer payable reduces while Service Provider payout &amp; Admin ledger stay 100% protected.</td>
                 </tr>
               </tbody>
             </table>
