@@ -460,11 +460,18 @@
   }
 
   async function sendPortfolioEmail(payload) {
-    const meta = {
-      page: window.location.href,
-      referrer: document.referrer || "Direct visit",
-      submittedAt: new Date().toISOString()
-    };
+    const submittedLocal = new Date().toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    }) + " IST";
+
+    const cleanPage = window.location.origin + window.location.pathname;
+    const referrer = document.referrer || "Direct Visit";
 
     if (WEB3FORMS_ACCESS_KEY) {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -473,13 +480,20 @@
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: payload.subject,
-          from_name: "Nitesh Portfolio",
-          name: payload.name || "Portfolio Visitor",
+          from_name: "Nitesh Kumar · QA Portfolio",
+          botcheck: false,
+          Inquiry_Topic: payload.intent || "General Inquiry",
+          Sender_Name: payload.name || "Portfolio Visitor",
           email: payload.email,
-          replyto: payload.email,
-          source: payload.source,
-          message: payload.message,
-          ...meta
+          Message:
+            payload.message +
+            "\n\n──────────────────────────────\n" +
+            "Submitted via: " +
+            payload.source +
+            "\nReceived: " +
+            submittedLocal,
+          Portfolio_URL: cleanPage,
+          Referrer: referrer
         })
       });
       const data = await parseJsonSafe(res);
@@ -494,14 +508,13 @@
     formData.append("_replyto", payload.email);
     formData.append("_template", "table");
     formData.append("_captcha", "false");
-    formData.append("_url", window.location.href);
-    formData.append("name", payload.name || "Portfolio Visitor");
-    formData.append("email", payload.email);
-    formData.append("message", payload.message);
-    formData.append("source", payload.source);
-    formData.append("page", meta.page);
-    formData.append("referrer", meta.referrer);
-    formData.append("submittedAt", meta.submittedAt);
+    formData.append("_url", cleanPage);
+    formData.append("Inquiry Topic", payload.intent || "General Inquiry");
+    formData.append("Sender Name", payload.name || "Portfolio Visitor");
+    formData.append("Email", payload.email);
+    formData.append("Message", payload.message);
+    formData.append("Received", submittedLocal);
+    formData.append("Referrer", referrer);
 
     const res = await fetch("https://formsubmit.co/ajax/" + PORTFOLIO_EMAIL, {
       method: "POST",
@@ -647,11 +660,12 @@
       pendingText: "Sending message...",
       successText: "Message sent! Nitesh received your email and will reply shortly.",
       payload: {
-        subject: `[${selectedContactIntent}] Portfolio Inquiry from ${name}`,
+        subject: `📩 [${selectedContactIntent}] New Inquiry from ${name}`,
+        intent: selectedContactIntent,
         name,
         email,
-        message: `Topic: ${selectedContactIntent}\n\n${message}`,
-        source: "Contact Popup Modal"
+        message,
+        source: "Contact Quick Connect Popup"
       },
       mailtoFallback,
       onSuccess: () => setTimeout(closeContactModal, 1800)
