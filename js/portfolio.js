@@ -585,13 +585,12 @@
   const visitorForm = document.getElementById("visitorForm");
   const visitorSubmitBtn = document.getElementById("visitorSubmitBtn");
   const visitorStatus = document.getElementById("visitorFormStatus");
+  const visitorIntentChips = document.querySelectorAll("#visitorIntentChips .intent-chip");
+  let selectedVisitorIntent = "Hiring / QA Role";
 
   function dismissVisitorModal() {
     if (!visitorModal) return;
     visitorModal.classList.remove("open");
-    try {
-      sessionStorage.setItem(POPUP_DISMISSED_KEY, "1");
-    } catch {}
   }
 
   openContactBtn.addEventListener("click", () => contactModal.classList.add("open"));
@@ -607,29 +606,33 @@
       if (e.target === visitorModal) dismissVisitorModal();
     });
 
-    let alreadyDone = false;
-    try {
-      alreadyDone =
-        localStorage.getItem(LEAD_SUBMITTED_KEY) === "1" ||
-        sessionStorage.getItem(POPUP_DISMISSED_KEY) === "1";
-    } catch {}
+    visitorIntentChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        selectedVisitorIntent = chip.getAttribute("data-intent") || "Hiring / QA Role";
+        visitorIntentChips.forEach((c) => {
+          const isCurrent = c === chip;
+          c.classList.toggle("active", isCurrent);
+          c.setAttribute("aria-checked", String(isCurrent));
+        });
+      });
+    });
 
-    if (!alreadyDone) {
-      setTimeout(() => {
-        if (
-          !storyModal.classList.contains("open") &&
-          !contactModal.classList.contains("open")
-        ) {
-          visitorModal.classList.add("open");
-        }
-      }, 4500);
-    }
+    // Always show Contact / Quick Connect popup on every portfolio URL open
+    setTimeout(() => {
+      if (
+        !storyModal.classList.contains("open") &&
+        !contactModal.classList.contains("open")
+      ) {
+        visitorModal.classList.add("open");
+      }
+    }, 1200);
 
     visitorForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const email = document.getElementById("visitorEmail").value.trim();
       const name = document.getElementById("visitorName").value.trim();
+      const note = document.getElementById("visitorNote")?.value.trim() || "";
 
       if (!EMAIL_REGEX.test(email)) {
         setFormStatus(visitorStatus, "Please enter a valid email address.", true);
@@ -637,10 +640,12 @@
       }
 
       const fallbackSubject = encodeURIComponent(
-        "Portfolio Visitor Connect" + (name ? " - " + name : "")
+        `[${selectedVisitorIntent}] Portfolio Connect` + (name ? " - " + name : "")
       );
       const fallbackBody = encodeURIComponent(
-        "Visitor Email: " + email + (name ? "\nName/Company: " + name : "")
+        `Topic: ${selectedVisitorIntent}\nVisitor Email: ${email}` +
+          (name ? `\nName/Company: ${name}` : "") +
+          (note ? `\nNote: ${note}` : "")
       );
       const mailtoFallback =
         "mailto:" + PORTFOLIO_EMAIL + "?subject=" + fallbackSubject + "&body=" + fallbackBody;
@@ -649,14 +654,18 @@
         form: visitorForm,
         submitBtn: visitorSubmitBtn,
         statusEl: visitorStatus,
-        pendingText: "Sending your email...",
-        successText: "Thanks! Your email has been sent to Nitesh. I'll be in touch soon.",
+        pendingText: "Sending your details...",
+        successText: "Thanks! Your details have been sent to Nitesh. I'll reply within 24 hours.",
         payload: {
-          subject: "New Portfolio Visitor Email: " + email,
+          subject: `[${selectedVisitorIntent}] Portfolio Visitor: ${email}`,
           name: name || "Portfolio Visitor",
           email,
-          message: "A visitor viewed your portfolio and shared their email so you can reach out.",
-          source: "Visitor Auto-Popup"
+          message:
+            `Topic: ${selectedVisitorIntent}\n` +
+            (note
+              ? `Note: ${note}`
+              : "A visitor viewed your portfolio and shared their email so you can reach out."),
+          source: "Visitor Quick Connect Popup"
         },
         mailtoFallback,
         onSuccess: () => setTimeout(() => visitorModal.classList.remove("open"), 1800)

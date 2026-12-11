@@ -1177,31 +1177,88 @@
   </div>
 
   <!-- =========================================================
-       VISITOR EMAIL CAPTURE MODAL (Auto-prompt on portfolio view)
+       VISITOR CONTACT POPUP (Auto-opens on every portfolio load)
        ========================================================= -->
   <div id="visitorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="visitorModalTitle">
-    <div class="modal-panel visitor-panel">
+    <div class="modal-panel visitor-panel-pro">
       <button id="closeVisitorBtn" class="modal-close" type="button" aria-label="Close popup">&times;</button>
-      <p class="modal-label">// LET'S CONNECT</p>
-      <h3 id="visitorModalTitle" class="modal-heading">Exploring my portfolio?</h3>
-      <p class="visitor-subtitle">
-        Leave your email so I can reach out directly regarding QA roles, projects, or collaborations.
-      </p>
-      <form id="visitorForm" class="contact-form">
-        <label>
-          Your Email *
-          <input type="email" id="visitorEmail" name="email" placeholder="e.g., hiring@company.com" required />
-        </label>
-        <label>
-          Name / Company (optional)
-          <input type="text" id="visitorName" name="name" placeholder="e.g., Priya · Acme Tech" />
-        </label>
-        <div class="visitor-actions">
-          <button type="submit" id="visitorSubmitBtn" class="btn-chamfer btn-primary"><span>Send My Email ↗</span></button>
-          <button type="button" id="skipVisitorBtn" class="visitor-skip">Skip for now</button>
+      <div class="visitor-split">
+        <!-- Left Brand & Trust Column -->
+        <div class="visitor-aside">
+          <div class="visitor-status-pill">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>AVAILABLE FOR QA ROLES &amp; PROJECTS</span>
+          </div>
+
+          <div class="visitor-profile-row">
+            <div class="visitor-avatar" aria-hidden="true">NK</div>
+            <div>
+              <strong>Nitesh Kumar</strong>
+              <span>Senior QA Engineer · 5 Years Exp.</span>
+            </div>
+          </div>
+
+          <h3 id="visitorModalTitle" class="visitor-aside-title">
+            Let's ship <span class="visitor-accent">reliable, bug-free</span> releases.
+          </h3>
+          <p class="visitor-aside-copy">
+            Exploring my portfolio for a QA role, product audit, or freelance testing? Drop your email and I'll reply directly.
+          </p>
+
+          <ul class="visitor-highlights">
+            <li>Web, Android, iOS &amp; Admin Panel End-to-End QA</li>
+            <li>Postman API, Fare Engines &amp; Payment Gateways</li>
+            <li>Direct response within 24 hours</li>
+          </ul>
+
+          <div class="visitor-quick-links">
+            <a href="mailto:nchandel100@gmail.com">nchandel100@gmail.com ↗</a>
+            <a href="assets/resume.pdf" download="Nitesh-Kumar-Senior-QA-Engineer-Resume.pdf">Download CV ↓</a>
+          </div>
         </div>
-        <p id="visitorFormStatus" class="form-status" role="status" aria-live="polite"></p>
-      </form>
+
+        <!-- Right Interactive Form Column -->
+        <div class="visitor-form-col">
+          <p class="modal-label">// QUICK CONNECT</p>
+          <h4 class="visitor-form-heading">Start a Conversation</h4>
+          <p class="visitor-subtitle">
+            Choose a topic or just leave your email — no long forms required.
+          </p>
+
+          <div class="intent-chips" id="visitorIntentChips" role="radiogroup" aria-label="Inquiry topic">
+            <button type="button" class="intent-chip active" data-intent="Hiring / QA Role" role="radio" aria-checked="true">Hiring / QA Role</button>
+            <button type="button" class="intent-chip" data-intent="Project / Freelance QA" role="radio" aria-checked="false">Project QA</button>
+            <button type="button" class="intent-chip" data-intent="Collaboration" role="radio" aria-checked="false">Collaboration</button>
+          </div>
+
+          <form id="visitorForm" class="contact-form">
+            <label>
+              Work or Personal Email *
+              <input type="email" id="visitorEmail" name="email" placeholder="you@company.com" required />
+            </label>
+            <label>
+              Name &amp; Company (optional)
+              <input type="text" id="visitorName" name="name" placeholder="e.g., Priya Sharma · Acme Tech" />
+            </label>
+            <label>
+              Quick Note (optional)
+              <textarea
+                id="visitorNote"
+                name="note"
+                rows="2"
+                placeholder="Role, product link, or best time to connect..."
+              ></textarea>
+            </label>
+            <div class="visitor-actions">
+              <button type="submit" id="visitorSubmitBtn" class="btn-chamfer btn-primary">
+                <span>Send &amp; Connect ↗</span>
+              </button>
+              <button type="button" id="skipVisitorBtn" class="visitor-skip">Maybe later</button>
+            </div>
+            <p id="visitorFormStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 
