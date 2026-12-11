@@ -176,7 +176,8 @@
         </ul>
         <p><strong>Explore Deep QA Docs:</strong>
           <a href="logibids-customer.html" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">7-Module Customer App QA Doc ↗</a> ·
-          <a href="scheduled-taxi-ride.html" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Scheduled Taxi Ride Interactive Flow ↗</a>
+          <a href="scheduled-taxi-ride.html" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Scheduled Taxi Ride Interactive Flow ↗</a> ·
+          <a href="logibids-fare-logic.html" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Immediate &amp; Shared Fare Logic Lab ↗</a>
         </p>
       `
     },
