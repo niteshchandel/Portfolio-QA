@@ -407,8 +407,8 @@
   // 5. Direct Email Delivery (Contact Form + Visitor Popup)
   // -------------------------------------------------------
   const PORTFOLIO_EMAIL = "nchandel100@gmail.com";
-  // Optional: paste a Web3Forms access key here to use Web3Forms instead of FormSubmit
-  const WEB3FORMS_ACCESS_KEY = "";
+  // Web3Forms access key for direct delivery to nchandel100@gmail.com
+  const WEB3FORMS_ACCESS_KEY = "18eb68c9-3224-4805-97df-f02f07eed470";
   const LEAD_SUBMITTED_KEY = "nk_portfolio_lead_submitted";
   const POPUP_DISMISSED_KEY = "nk_visitor_popup_dismissed";
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -449,8 +449,11 @@
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: payload.subject,
-          from_name: payload.name || "Portfolio Visitor",
+          from_name: "Nitesh Portfolio",
+          name: payload.name || "Portfolio Visitor",
           email: payload.email,
+          replyto: payload.email,
+          source: payload.source,
           message: payload.message,
           ...meta
         })
