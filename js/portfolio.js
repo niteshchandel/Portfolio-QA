@@ -235,6 +235,29 @@
         </ul>
       `
     },
+    "5": {
+      label: "// PROJECT 03 · iOS & ANDROID AI KEYBOARD",
+      title: "Tone Keyboard — DCE, Rewrite API & Extension QA Story",
+      html: `
+        <p>Owned end-to-end QA for <strong>Tone Keyboard</strong>, a custom keyboard extension and companion host app that evaluates message tone on-device before calling an AI rewrite service.</p>
+        <img
+          src="assets/tone-keyboard-slide-1.jpg"
+          alt="Tone Keyboard — Tone Intelligence for written communication"
+          style="width:100%;height:auto;border-radius:10px;border:1px solid var(--color-surface-border);"
+        />
+        <ul class="modal-list">
+          <li><strong>Deterministic Control Engine (DCE):</strong> Tested on-device linguistic scoring across profanity, threats, accusations, passive-aggression, urgency, and caps/punctuation signals, verifying <code>0–2</code> silent, <code>3–4</code> suggestion chip, and <code>5+</code> auto-suggest thresholds.</li>
+          <li><strong>10 Context Multipliers:</strong> Verified sensitivity weighting across Boss (1.6×), Client (1.6×), Public/Partner (1.5×), Peer (1.3×), Parent (1.2×), Dating, Close/Casual Friend, and Sibling contexts.</li>
+          <li><strong>Extension, Full Access &amp; Privacy:</strong> Validated Host App ↔ Extension App Group sync, "Allow Full Access" gating, 3s cooldown/debounce throttling, single-sentence payload minimization, email/password PII filtering, and zero persistent message storage.</li>
+          <li><strong>Multilingual RTL &amp; StoreKit 2:</strong> Tested English, Spanish, and Arabic (RTL mirroring + Unicode direction marks) plus StoreKit 2 14-day free trial and monthly/yearly subscription entitlements.</li>
+        </ul>
+        <p><strong>Explore Live Apps &amp; Full QA Doc:</strong>
+          <a href="https://apps.apple.com/in/app/tonekeyboard/id6762438123" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">iOS App Store ↗</a> ·
+          <a href="https://play.google.com/store/search?q=tone%20keyboard&c=apps&hl=en" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Google Play ↗</a> ·
+          <a href="tone-keyboard-qa.html" target="_blank" rel="noopener noreferrer" style="color:var(--color-secondary);text-decoration:underline;">Complete Tone Keyboard QA Case Study ↗</a>
+        </p>
+      `
+    },
     proof: {
       label: "// VERIFIED QA ARTIFACTS (ANONYMIZED SAMPLES)",
       title: "Real Test Cases & Production Bug Reports",
