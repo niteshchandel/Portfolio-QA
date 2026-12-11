@@ -466,6 +466,38 @@ main {
   max-width: 56rem;
 }
 
+.hero-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero-avatar-frame {
+  width: 86px;
+  height: 86px;
+  padding: 2.5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-third));
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.hero-avatar-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+}
+
+.hero-identity-meta {
+  min-width: 0;
+}
+
 .availability-badge {
   display: inline-flex;
   align-items: center;
@@ -479,7 +511,7 @@ main {
   background: var(--color-surface);
   border: 1px solid var(--color-surface-border);
   color: var(--color-header);
-  margin-bottom: 1.4rem;
+  margin-bottom: 0.65rem;
 }
 
 .availability-dot {
@@ -1333,10 +1365,10 @@ html:not(.dark) .pill-cyan { color: #0e7490; }
 .portrait-avatar-ring {
   width: 96px;
   height: 96px;
-  padding: 3px;
+  padding: 2.5px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-secondary), #a855f7 55%, #f59e0b 100%);
-  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-secondary) 24%, transparent);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-third));
+  box-shadow: none;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -1347,8 +1379,8 @@ html:not(.dark) .pill-cyan { color: #0e7490; }
   display: block;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 20%;
-  transform: scale(1.12);
+  object-position: center;
+  transform: scale(1.06);
 }
 
 .portrait-live-pill {
@@ -1855,10 +1887,10 @@ html:not(.dark) .visitor-status-pill {
 .visitor-avatar-ring {
   width: 52px;
   height: 52px;
-  padding: 2.5px;
+  padding: 2px;
   border-radius: 50%;
   background: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #f59e0b 100%);
-  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.38);
+  box-shadow: none;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -1869,8 +1901,8 @@ html:not(.dark) .visitor-status-pill {
   display: block;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 20%;
-  transform: scale(1.12);
+  object-position: center;
+  transform: scale(1.06);
 }
 
 .visitor-profile-row strong {
@@ -2275,10 +2307,20 @@ html:not(.dark) .visitor-form-col .contact-form textarea {
     margin-bottom: 1.65rem;
   }
 
+  .hero-identity-row {
+    gap: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-avatar-frame {
+    width: 66px;
+    height: 66px;
+  }
+
   .availability-badge {
-    font-size: 0.74rem;
-    padding: 0.34rem 0.72rem;
-    margin-bottom: 1rem;
+    font-size: 0.72rem;
+    padding: 0.32rem 0.7rem;
+    margin-bottom: 0.5rem;
   }
 
   .hero-name {
